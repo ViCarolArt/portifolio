@@ -1,0 +1,41 @@
+/* Design tokens. Troque cores aqui e o site inteiro muda. */
+:root {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+  --bg: linear-gradient(135deg, #FFEBD2 0, #FBD9DE 55%, #EFBDD0 100%);
+  --sidebar: rgba(255, 255, 255, .58);
+  --card: rgba(255, 255, 255, .66);
+  --card-solid: #FFFFFF;
+  --text: #3A0F22;
+  --muted: #6E4452;
+  --accent: #A91D4F;
+  --on-accent: #FFF6E6;
+  --soft: #F5EBC3;
+  --chip: #C9D27E;
+  --on-chip: #3A0F22;
+  --border: rgba(255, 255, 255, .85);
+  --shadow: 0 18px 40px rgba(169, 29, 79, .16);
+  --track: rgba(169, 29, 79, .12);
+  --danger: #B3261E;
+  --radius: 28px;
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #1A1A1C;
+  --sidebar: #1F1F22;
+  --card: #252528;
+  --card-solid: #252528;
+  --text: #ECECEC;
+  --muted: #A3A3AA;
+  --accent: #FF3D71;
+  --on-accent: #1A1A1C;
+  --soft: #2E2A2C;
+  --chip: #FF3D71;
+  --on-chip: #1A1A1C;
+  --border: #3A3A3F;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --track: rgba(255, 61, 113, .18);
+  --danger: #FF8A80;
+  --radius: 10px;
+  color-scheme: dark;
+}
