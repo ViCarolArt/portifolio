@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://portfolio-vitoria.onrender.com/api/:path*"
+    }
+  ]
+}
