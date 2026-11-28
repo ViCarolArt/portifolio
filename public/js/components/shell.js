@@ -18,10 +18,10 @@ const icon = (name) => { const s = el('span'); s.innerHTML = `<svg class="i" vie
 // href = página já construída; sem href = módulo das próximas etapas (aparece como "Em breve", sem link quebrado).
 const NAV = [
   ['Início', [['Dashboard', 'home', '/dashboard'], ['Sobre mim', 'user'], ['Formação acadêmica', 'cap']]],
-  ['Acadêmico', [['Matérias', 'book', '/materias'], ['Caderno DSM', 'note'], ['Aulas', 'list'], ['Atividades', 'box'], ['Projetos', 'flag'], ['Projeto Integrador', 'flag'], ['Artigos científicos', 'note'], ['Eventos', 'pin']]],
+  ['Acadêmico', [['Matérias', 'book'], ['Caderno DSM', 'note', '/caderno'], ['Aulas', 'list'], ['Atividades', 'box'], ['Projetos', 'flag'], ['Projeto Integrador', 'flag'], ['Artigos científicos', 'note'], ['Eventos', 'pin']]],
   ['Desenvolvimento', [['Cursos e conhecimentos', 'star'], ['Blog', 'pen']]],
   ['Organização', [['Calendário acadêmico', 'cal'], ['Minha agenda pessoal', 'lock', null, 'ADMIN']]],
-  ['Outros', [['Contato', 'mail'], ['Configurações', 'gear']]],
+  ['Outros', [['Contato', 'mail'], ['Configurações', 'gear'], ['Painel administrativo', 'gear', '/admin', 'ADMIN']]],
 ];
 
 export function renderShell({ root, title, user, active }) {
