@@ -2,6 +2,7 @@ const crud = require('./crud');
 const Subject = require('../models/Subject');
 const Class = require('../models/Class');
 const Activity = require('../models/Activity');
+const Event = require('../models/Event');
 const Comment = require('../models/Comment');
 const Like = require('../models/Like');
 const { ApiError, slugify } = require('../utils');
@@ -49,4 +50,9 @@ const activities = crud(Activity, {
   populate: { path: 'subject', select: 'nome sigla slug' },
 });
 
-module.exports = { subjects, classes, activities };
+const events = crud(Event, {
+  targetType: 'Event',
+  sort: { data: -1, createdAt: -1 },
+});
+
+module.exports = { subjects, classes, activities, events };

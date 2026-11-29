@@ -14,15 +14,18 @@ const activitySchema = new mongoose.Schema(
     data: Date,
     subject: { type: mongoose.Schema.Types.ObjectId, ref: 'Subject' },
     class: { type: mongoose.Schema.Types.ObjectId, ref: 'Class' },
+    categoria: { type: String, trim: true, maxlength: 60 },
+    tags: [{ type: String, trim: true, maxlength: 80 }],
     capaUrl: { type: String, trim: true, maxlength: 600 },
     links: [linkSchema],
     progresso: { type: String, enum: ['pendente', 'em_andamento', 'concluida'], default: 'pendente' },
-    status: { type: String, enum: ['draft', 'published'], default: 'draft' },
-    legacyId: { type: String, sparse: true },
+    status: { type: String, enum: ['draft', 'published'], default: 'draft', index: true },
+    legacyId: { type: String, index: true, sparse: true },
+    legacyData: { type: mongoose.Schema.Types.Mixed, select: false },
   },
   { timestamps: true }
 );
 
 activitySchema.index({ subject: 1, data: -1 });
 
-module.exports = mongoose.model('Activity', activitySchema);
+module.exports = mongoose.models.Activity || mongoose.model('Activity', activitySchema);

@@ -28,7 +28,7 @@ async function materiasPanel(panel) {
     descricao: el('textarea', { id: 'm-desc', maxlength: 2000 }),
     professor: el('input', { id: 'm-prof', maxlength: 140 }),
     periodo: el('input', { id: 'm-per', maxlength: 40, placeholder: 'Ex.: 2026.2' }),
-    icone: select('m-ico', { layout: 'Interface (IHC)', kanban: 'Quadro (Gestão)', code: 'Código (POO)', book: 'Livro' }, 'book'),
+    icone: select('m-ico', { layers: 'Interface (IHC)', trending: 'Quadro (Gestão)', code: 'Código (POO)', book: 'Livro' }, 'book'),
     capa: el('input', { id: 'm-capa', list: 'capas', placeholder: '/assets/capas/… ou link https' }),
     status: select('m-st', { published: 'Publicada (visível no site)', draft: 'Rascunho (só você vê)' }, 'published'),
   };
@@ -137,15 +137,15 @@ async function aulasPanel(panel) {
     const { itens } = await api('/classes', { query: { subject: filtro.value } });
     list.replaceChildren(...(itens.length ? itens.map((a) => el('div', { class: 'row-item' },
       el('div', { class: 'info' }, el('b', { text: `${fmtDate(a.data).slice(0, 5)} — ${a.titulo}` }),
-        el('span', {}, el('span', { class: 'chip', text: TIPOS[a.tipo] || 'Aula' }), ' ',
+        el('span', {}, el('span', { class: 'chip', text: TIPOS[a.categoria] || 'Aula' }), ' ',
           el('span', { class: `chip${a.status === 'published' ? ' soft' : ''}`, text: a.status === 'published' ? 'Publicada' : 'Rascunho' }),
           (a.links || []).length ? el('span', { class: 'muted', text: `  · ${a.links.length} link(s)` }) : null)),
       el('div', { class: 'row-actions' },
         el('button', { class: 'btn small', type: 'button', text: 'Editar', onclick: () => {
           editing = a;
           f.subject.value = a.subject && a.subject._id ? a.subject._id : filtro.value; f.titulo.value = a.titulo || '';
-          f.data.value = new Date(a.data).toISOString().slice(0, 10); f.tipo.value = a.tipo || 'aula';
-          f.topicos.value = (a.topicos || []).join('\n'); f.status.value = a.status;
+          f.data.value = new Date(a.data).toISOString().slice(0, 10); f.tipo.value = a.categoria || 'aula';
+          f.topicos.value = (a.tags || []).join('\n'); f.status.value = a.status;
           linksBox.replaceChildren(...(a.links || []).map((l) => linkRow(l)));
           title.textContent = `Editando: ${a.titulo}`; title.classList.add('editing'); cancel.hidden = false; f.titulo.focus();
         } }),
@@ -160,8 +160,8 @@ async function aulasPanel(panel) {
     ev.preventDefault(); err.textContent = '';
     if (!f.titulo.value.trim() || !f.data.value) { err.textContent = 'Preencha o título e a data.'; return; }
     const body = {
-      subject: f.subject.value, titulo: f.titulo.value.trim(), data: f.data.value, tipo: f.tipo.value, status: f.status.value,
-      topicos: f.topicos.value.split('\n').map((t) => t.trim()).filter(Boolean), links: readLinks(),
+      subject: f.subject.value, titulo: f.titulo.value.trim(), data: f.data.value, categoria: f.tipo.value, status: f.status.value,
+      tags: f.topicos.value.split('\n').map((t) => t.trim()).filter(Boolean), links: readLinks(),
     };
     submit.disabled = true;
     try {

@@ -10,7 +10,7 @@ window.PORTAL_DATA = {
     nome: "Vitória Caroline",
     curso: "Desenvolvimento de Software Multiplataforma",
     instituicao: "FATEC",
-    semestre: "2º Semestre — 2026"
+    semestre: "3º Semestre — 2026"
   },
 
   materias: [

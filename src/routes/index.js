@@ -32,6 +32,7 @@ function mount(path, ctrl, schema) {
 mount('/subjects', content.subjects, v.subject);
 mount('/classes', content.classes, v.klass);
 mount('/activities', content.activities, v.activity);
+mount('/events', content.events, v.event);
 
 // ---- Comentários e curtidas (precisam de conta)
 router.get('/comments', optionalAuth, inter.listComments);

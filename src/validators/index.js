@@ -2,6 +2,11 @@ const { z } = require('zod');
 
 const objectId = z.string().regex(/^[a-f\d]{24}$/i, 'Identificador inválido');
 const url = z.string().trim().url().max(600);
+// Aceita URL https e caminhos locais iniciados por / (ex.: /assets/capas/ihc.svg).
+const urlOrLocalPath = z.string().trim().max(600).refine((value) => {
+  if (value.startsWith('/') && !value.startsWith('//')) return true;
+  try { new URL(value); return true; } catch { return false; }
+}, 'Informe uma URL válida ou um caminho local iniciado por /.');
 const links = z.array(z.object({ label: z.string().trim().max(120).optional(), url })).max(50);
 const status = z.enum(['draft', 'published']);
 const text = (max) => z.string().max(max);
@@ -33,10 +38,12 @@ const subject = z
     nome: z.string().trim().min(2).max(140),
     sigla: z.string().trim().max(30).optional(),
     descricao: text(2000).optional(),
+    icone: z.string().trim().max(60).optional(),
+    cor: z.string().trim().max(40).optional(),
     semester: objectId.optional(),
     professor: z.string().trim().max(140).optional(),
     periodoLetivo: z.string().trim().max(40).optional(),
-    capaUrl: url.optional(),
+    capaUrl: urlOrLocalPath.optional(),
     conteudo: text(50000).optional(),
     links: links.optional(),
     status: status.optional(),
@@ -52,6 +59,10 @@ const klass = z
     resumo: text(3000).optional(),
     anotacoes: text(20000).optional(),
     categoria: z.string().trim().max(60).optional(),
+    tags: z.array(z.string().trim().max(80)).max(50).optional(),
+    destaque: z.boolean().optional(),
+    prova: z.boolean().optional(),
+    exercicio: z.boolean().optional(),
     links: links.optional(),
     concluida: z.boolean().optional(),
     revisarDepois: z.boolean().optional(),
@@ -68,9 +79,25 @@ const activity = z
     data: z.coerce.date().optional(),
     subject: objectId.optional(),
     class: objectId.optional(),
-    capaUrl: url.optional(),
+    categoria: z.string().trim().max(60).optional(),
+    tags: z.array(z.string().trim().max(80)).max(50).optional(),
+    capaUrl: urlOrLocalPath.optional(),
     links: links.optional(),
     progresso: z.enum(['pendente', 'em_andamento', 'concluida']).optional(),
+    status: status.optional(),
+  })
+  .strict();
+
+const event = z
+  .object({
+    titulo: z.string().trim().min(2).max(200),
+    data: z.coerce.date().optional(),
+    resumo: text(10000).optional(),
+    avaliacao: text(10000).optional(),
+    link: z.string().trim().max(2000).optional(),
+    imagem: z.string().max(5000000).optional(),
+    documento: z.string().max(5000000).optional(),
+    documentoNome: z.string().max(500).optional(),
     status: status.optional(),
   })
   .strict();
@@ -95,7 +122,7 @@ const theme = z.object({ theme: z.enum(['light', 'dark']) }).strict();
 const userStatus = z.object({ status: z.enum(['active', 'pending', 'blocked']) }).strict();
 
 module.exports = {
-  register, login, subject, klass, activity, personalTask,
+  register, login, subject, klass, activity, event, personalTask,
   target, commentCreate, commentUpdate, theme, userStatus,
   partial: (schema) => schema.partial(),
 };

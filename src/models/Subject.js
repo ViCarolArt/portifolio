@@ -11,6 +11,8 @@ const subjectSchema = new mongoose.Schema(
     sigla: { type: String, trim: true, maxlength: 30 },
     slug: { type: String, required: true, unique: true, lowercase: true },
     descricao: { type: String, trim: true, maxlength: 2000 },
+    icone: { type: String, trim: true, maxlength: 60 },
+    cor: { type: String, trim: true, maxlength: 40 },
     semester: { type: mongoose.Schema.Types.ObjectId, ref: 'Semester', index: true },
     professor: { type: String, trim: true, maxlength: 140 },
     periodoLetivo: { type: String, trim: true, maxlength: 40 },
@@ -19,8 +21,9 @@ const subjectSchema = new mongoose.Schema(
     links: [linkSchema],
     status: { type: String, enum: ['draft', 'published'], default: 'draft', index: true },
     legacyId: { type: String, index: true, sparse: true },
+    legacyData: { type: mongoose.Schema.Types.Mixed, select: false },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model('Subject', subjectSchema);
+module.exports = mongoose.models.Subject || mongoose.model('Subject', subjectSchema);
