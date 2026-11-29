@@ -27,7 +27,7 @@ themeBtn.addEventListener('click', async () => {
 // ==========================================
 
 const stats = el('section', {
-  class: 'stats',
+  class: 'stats stats-row',
   'aria-label': 'Números do portfólio'
 });
 
@@ -36,7 +36,7 @@ api('/stats')
     const card = (value, label) =>
       el(
         'div',
-        { class: 'card stat' },
+        { class: 'card stat stat-card' },
         el('span', {
           class: 'v',
           text: String(value)
@@ -70,7 +70,7 @@ const createTag = (name) =>
 const createCard = (category, title, description) =>
   el(
     'article',
-    { class: 'card' },
+    { class: 'card info-card' },
     el('span', {
       class: 'kicker',
       text: category
@@ -85,7 +85,7 @@ const createCard = (category, title, description) =>
 const createSkillCard = (title, description, skills) =>
   el(
     'article',
-    { class: 'card' },
+    { class: 'card skill-card' },
     el('h3', {}, title),
     el('p', {
       class: 'muted',
@@ -181,7 +181,7 @@ const photoFrame = el(
 const hero = el(
   'section',
   {
-    class: 'hr',
+    class: 'hr landing-hero',
     'aria-label': 'Apresentação'
   },
 
@@ -238,7 +238,7 @@ const aboutSection = el(
   'section',
   {
     id: 'sobre',
-    class: 'card hero',
+    class: 'card hero about-panel',
     'aria-labelledby': 'about-title'
   },
 
@@ -291,7 +291,7 @@ const formationSection = el(
 
   el(
     'div',
-    { class: 'hero' },
+    { class: 'section-heading' },
 
     el('span', {
       class: 'kicker',
@@ -311,7 +311,7 @@ const formationSection = el(
 
   el(
     'div',
-    { class: 'grid g2' },
+    { class: 'grid g2 formation-grid' },
 
     createCard(
       'Formação técnica',
@@ -340,7 +340,7 @@ const formationSection = el(
 const experiencesSection = el(
   'section',
   {
-    class: 'grid g2',
+    class: 'grid g2 experience-grid',
     'aria-label': 'Experiências e participações'
   },
 
@@ -370,7 +370,7 @@ const skillsSection = el(
 
   el(
     'div',
-    { class: 'hero' },
+    { class: 'section-heading' },
 
     el('span', {
       class: 'kicker',
@@ -390,7 +390,7 @@ const skillsSection = el(
 
   el(
     'div',
-    { class: 'grid g2' },
+    { class: 'grid g2 skills-grid' },
 
     createSkillCard(
       'Desenvolvimento',
@@ -445,7 +445,7 @@ const skillsSection = el(
 const goalsSection = el(
   'section',
   {
-    class: 'card hero',
+    class: 'card hero goals-panel',
     'aria-label': 'Objetivos profissionais'
   },
 
@@ -507,12 +507,14 @@ if (!root) {
   throw new Error('Elemento #root não encontrado.');
 }
 
+root.classList.add('landing-page');
+
 root.replaceChildren(
   navigation,
 
   el(
     'main',
-    {},
+    { class: 'landing-main' },
 
     hero,
     stats,
