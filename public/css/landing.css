@@ -1,120 +1,13 @@
-/* ==========================================
-   LANDING — Layout Desaglomerado
-   ========================================== */
-main {
-  max-width: 1200px; /* Mais largo */
-  margin: 0 auto;
-  padding: 4rem 2rem 8rem; /* Topo e base com muito respiro */
-  display: flex; flex-direction: column;
-  gap: 8rem; /* BASTANTE espaço entre as grandes seções */
-}
-
-/* Hero */
-.hr {
-  display: grid; grid-template-columns: 1fr auto;
-  gap: 6rem; align-items: center; padding: 4rem 0 2rem;
-}
-.hr h1 {
-  font-family: var(--font-heading); font-size: clamp(2.5rem, 6vw, 4.5rem); /* Maior */
-  line-height: 1.1; letter-spacing: -0.02em;
-  font-weight: 800; margin: 2rem 0; color: var(--text);
-}
-.hr h1 em {
-  font-style: normal; color: var(--primary);
-  position: relative; display: inline-block;
-}
-.hr h1 em::after {
-  content: ''; position: absolute; bottom: 0; left: 0;
-  width: 100%; height: 12px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M0,5 Q25,0 50,5 T100,5' stroke='%23d97584' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center bottom;
-  background-size: 100% 100%;
-}
-.lead {
-  font-size: 1.25rem; color: var(--muted);
-  max-width: 60ch; margin-bottom: 3rem; font-weight: 500;
-}
-
-/* Foto Circular */
-.arch {
-  width: clamp(250px, 35vw, 400px); /* Maior */
-  aspect-ratio: 1 / 1; border-radius: 50%;
-  overflow: hidden; background: var(--surface-2);
-  box-shadow: var(--shadow-lg); border: 10px solid var(--surface);
-  flex-shrink: 0; position: relative;
-}
-.arch::before {
-  content: ''; position: absolute; inset: -20px;
-  border-radius: 50%; border: 2px dashed var(--primary-soft);
-  z-index: -1; animation: rotateSlow 20s linear infinite;
-}
-@keyframes rotateSlow { to { transform: rotate(360deg); } }
-.arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.arch span {
-  display: grid; place-items: center; height: 100%;
-  padding: 2rem; text-align: center; font-size: 1rem;
-  color: var(--muted); font-weight: 600;
-}
-
-/* Estatísticas */
-.stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 3rem; /* Espaço entre os stats */
-}
-.stat {
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; text-align: center; padding: 3rem 2rem;
-  background: var(--surface); border: 2px solid var(--border);
-  border-radius: var(--radius);
-}
-.stat .v {
-  font-family: var(--font-heading); font-size: 4rem; /* Números maiores */
-  font-weight: 800; line-height: 1; letter-spacing: -0.03em;
-  color: var(--primary);
-}
-.stat .k {
-  font-size: 1rem; color: var(--muted); font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.15em; margin-top: 1rem;
-}
-
-/* Seções */
-#sobre, #formacao, #habilidades {
-  display: flex; flex-direction: column; gap: 3rem; /* Espaço entre título e conteúdo */
-}
-
-/* Rodapé */
-.contact {
-  max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 2rem 4rem; border-top: 2px dashed var(--border); position: relative;
-}
-.contact::before {
-  content: '♡'; position: absolute; top: -18px; left: 50%;
-  transform: translateX(-50%); background: var(--bg);
-  padding: 0 1.5rem; color: var(--primary); font-size: 2rem;
-}
-.contact a {
-  color: var(--text); text-decoration: none; font-weight: 700;
-  font-size: 1.1rem; transition: color var(--transition);
-  position: relative; display: inline-flex; align-items: center; gap: 0.5rem;
-}
-.contact a:hover { color: var(--primary); }
-.contact a::after {
-  content: ''; position: absolute; bottom: -6px; left: 0;
-  width: 0; height: 2px; background: var(--primary);
-  border-radius: 2px; transition: width var(--transition);
-}
-.contact a:hover::after { width: 100%; }
-
-/* Responsividade */
-@media (max-width: 768px) {
-  main { padding: 2rem 1rem 4rem; gap: 4rem; }
-  .hr { grid-template-columns: 1fr; text-align: center; gap: 3rem; }
-  .arch { margin: 0 auto; order: -1; width: 220px; }
-  .actions { justify-content: center; }
-  .nv { gap: 1rem; padding: 1rem; justify-content: center; }
-  .nv .lg { width: 100%; justify-content: center; margin-bottom: 1rem; }
-  .card.hero { padding: 2rem 1.5rem; }
-  .card { padding: 1.8rem; }
-  .grid { gap: 2rem; }
-  .stats { gap: 2rem; }
-}
+.nv { display: flex; align-items: center; gap: 14px; padding: 22px 48px; flex-wrap: wrap; }
+.nv .lg { font: 700 34px var(--font-script); color: var(--accent); margin-right: auto; }
+.hr { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 20px 48px 60px; max-width: 1280px; margin: 0 auto; }
+.hr h1 { font-size: clamp(40px, 6vw, 76px); line-height: 1.02; margin: 18px 0; }
+.hr h1 em { font: 700 1.3em var(--font-script); color: var(--accent); font-style: normal; }
+.lead { font-size: 19px; max-width: 520px; color: var(--muted); }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+.kicker { display: inline-block; background: var(--card-solid); border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); box-shadow: var(--shadow); }
+.arch { flex: none; width: min(380px, 80vw); aspect-ratio: 4 / 5; border-radius: 190px 190px 32px 32px; background: linear-gradient(170deg, var(--card-solid), var(--soft)); border: 10px solid var(--border); box-shadow: var(--shadow); display: grid; place-items: center; text-align: center; color: var(--accent); font-weight: 700; overflow: hidden; }
+.arch img { width: 100%; height: 100%; object-fit: cover; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto; padding: 0 48px; }
+.contact { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; padding: 44px 24px; font-weight: 700; }
+@media (max-width: 800px) { .nv, .hr, .stats { padding-left: 20px; padding-right: 20px; } .hr { flex-direction: column; } }
