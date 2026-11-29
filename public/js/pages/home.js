@@ -1,4 +1,3 @@
-
 import { api } from '../core/api.js';
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
@@ -13,6 +12,7 @@ const user = await getUser();
 const themeBtn = el('button', {
   class: 'icon-btn',
   type: 'button',
+  title: 'Alternar tema', // Melhoria de acessibilidade
   'aria-label': 'Alternar entre modo claro e escuro',
   text: currentTheme() === 'dark' ? '☀' : '☾'
 });
@@ -33,13 +33,16 @@ const stats = el('section', {
 
 api('/stats')
   .then((s) => {
+    // Melhoria: Garante que o objeto 's' existe antes de tentar ler as propriedades
+    if (!s) return; 
+
     const card = (value, label) =>
       el(
         'div',
         { class: 'card stat stat-card' },
         el('span', {
           class: 'v',
-          text: String(value)
+          text: String(value || 0) // Fallback para 0 caso venha undefined
         }),
         el('span', {
           class: 'k',
@@ -55,6 +58,8 @@ api('/stats')
   })
   .catch((error) => {
     console.error('Não foi possível carregar as estatísticas:', error);
+    // Melhoria: Esconde a seção de stats se a API falhar, para não deixar um bloco vazio na tela
+    stats.style.display = 'none'; 
   });
 
 // ==========================================
@@ -114,30 +119,11 @@ const navigation = el(
     text: 'Vitória Caroline'
   }),
 
-  el('a', {
-    href: '/materias',
-    text: 'Matérias'
-  }),
-
-  el('a', {
-    href: '#sobre',
-    text: 'Sobre mim'
-  }),
-
-  el('a', {
-    href: '#formacao',
-    text: 'Formação'
-  }),
-
-  el('a', {
-    href: '#habilidades',
-    text: 'Habilidades'
-  }),
-
-  el('a', {
-    href: '/dashboard',
-    text: 'Dashboard'
-  }),
+  el('a', { href: '/materias', text: 'Matérias' }),
+  el('a', { href: '#sobre', text: 'Sobre mim' }),
+  el('a', { href: '#formacao', text: 'Formação' }),
+  el('a', { href: '#habilidades', text: 'Habilidades' }),
+  el('a', { href: '/dashboard', text: 'Dashboard' }),
 
   themeBtn,
 
@@ -165,8 +151,11 @@ const profileImage = el('img', {
 });
 
 profileImage.addEventListener('error', () => {
+  // Melhoria: Adiciona uma classe para estilizar o texto de erro caso a imagem falhe
   profileImage.replaceWith(
     el('span', {
+      class: 'muted',
+      style: 'padding: 20px; text-align: center; font-size: 14px;',
       text: 'Adicione sua foto em public/assets/foto-perfil.jpeg'
     })
   );
@@ -395,45 +384,25 @@ const skillsSection = el(
     createSkillCard(
       'Desenvolvimento',
       'Linguagens e tecnologias de programação.',
-      [
-        'HTML',
-        'CSS',
-        'JavaScript',
-        'Java',
-        'Python'
-      ]
+      ['HTML', 'CSS', 'JavaScript', 'Java', 'Python']
     ),
 
     createSkillCard(
       'Back-end',
       'Desenvolvimento de aplicações e serviços.',
-      [
-        'Spring Boot'
-      ]
+      ['Spring Boot']
     ),
 
     createSkillCard(
       'Banco de dados',
       'Armazenamento e gerenciamento de informações.',
-      [
-        'MySQL',
-        'MongoDB Atlas',
-        'MongoDB Compass'
-      ]
+      ['MySQL', 'MongoDB Atlas', 'MongoDB Compass']
     ),
 
     createSkillCard(
       'Ferramentas',
       'Ferramentas utilizadas em desenvolvimento, organização e design.',
-      [
-        'Git',
-        'Figma',
-        'Canva',
-        'Vercel',
-        'Trello',
-        'Teams',
-        'BR Modelo'
-      ]
+      ['Git', 'Figma', 'Canva', 'Vercel', 'Trello', 'Teams', 'BR Modelo']
     )
   )
 );
