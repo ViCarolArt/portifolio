@@ -1,238 +1,40 @@
-/* ==========================================
-   APP — Base, Nav, Botões, Cards, Chips
-   Usa os tokens do seu tokens.css
-   ========================================== */
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+:root {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-script: 'Caveat', cursive;
+  --bg: linear-gradient(135deg, #FFEBD2 0, #FBD9DE 55%, #EFBDD0 100%);
+  --sidebar: rgba(255, 255, 255, .58);
+  --card: rgba(255, 255, 255, .66);
+  --card-solid: #FFFFFF;
+  --text: #3A0F22;
+  --muted: #6E4452;
+  --accent: #A91D4F;
+  --on-accent: #FFF6E6;
+  --soft: #F5EBC3;
+  --chip: #C9D27E;
+  --on-chip: #3A0F22;
+  --border: rgba(255, 255, 255, .85);
+  --shadow: 0 18px 40px rgba(169, 29, 79, .16);
+  --track: rgba(169, 29, 79, .12);
+  --danger: #B3261E;
+  --radius: 28px;
+  color-scheme: light;
 }
-
-html { scroll-behavior: smooth; }
-
-body {
-  font-family: var(--font-body);
-  background: var(--bg);
-  background-attachment: fixed;
-  color: var(--text);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  min-height: 100vh;
+[data-theme='dark'] {
+  --bg: #1A1A1C;
+  --sidebar: #1F1F22;
+  --card: #252528;
+  --card-solid: #252528;
+  --text: #ECECEC;
+  --muted: #A3A3AA;
+  --accent: #FF3D71;
+  --on-accent: #1A1A1C;
+  --soft: #2E2A2C;
+  --chip: #FF3D71;
+  --on-chip: #1A1A1C;
+  --border: #3A3A3F;
+  --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  --track: rgba(255, 61, 113, .18);
+  --danger: #FF8A80;
+  --radius: 10px;
+  color-scheme: dark;
 }
-
-img { max-width: 100%; display: block; }
-
-/* ==========================================
-   NAVEGAÇÃO
-   ========================================== */
-.nv {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  padding: 1.5rem 2.5rem;
-  max-width: 1280px;
-  margin: 0 auto;
-  background: var(--sidebar);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-}
-
-.nv .lg {
-  font-family: var(--font-script);
-  font-weight: 700;
-  font-size: 2rem;
-  margin-right: auto;
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.nv a:not(.btn) {
-  color: var(--muted);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  position: relative;
-  transition: color 0.25s ease;
-}
-.nv a:not(.btn)::after {
-  content: '';
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  width: 0;
-  height: 3px;
-  background: var(--accent);
-  border-radius: 4px;
-  transition: width 0.25s ease;
-}
-.nv a:not(.btn):hover { color: var(--accent); }
-.nv a:not(.btn):hover::after { width: 100%; }
-
-/* Botão de tema */
-.icon-btn {
-  background: var(--card-solid);
-  border: 2px solid var(--border);
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-size: 1.3rem;
-  color: var(--text);
-  transition: all 0.25s ease;
-  box-shadow: var(--shadow);
-}
-.icon-btn:hover {
-  background: var(--soft);
-  border-color: var(--accent);
-  transform: scale(1.05) rotate(10deg);
-}
-
-/* ==========================================
-   BOTÕES
-   ========================================== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem 2rem;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 1rem;
-  text-decoration: none;
-  border: 2px solid var(--border);
-  background: var(--card-solid);
-  color: var(--text);
-  cursor: pointer;
-  transition: all 0.25s ease;
-  box-shadow: var(--shadow);
-  white-space: nowrap;
-}
-.btn:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-  box-shadow: 0 22px 48px rgba(169, 29, 79, 0.22);
-}
-.btn.primary {
-  background: var(--accent);
-  color: var(--on-accent);
-  border-color: var(--accent);
-}
-.btn.primary:hover {
-  filter: brightness(1.08);
-}
-
-/* ==========================================
-   KICKER, TÍTULOS E TEXTO
-   ========================================== */
-.kicker {
-  display: inline-block;
-  font-family: var(--font-script);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--soft);
-  padding: 0.4rem 1.2rem;
-  border-radius: 999px;
-  border: 1px dashed var(--accent);
-}
-
-h2 {
-  font-family: var(--font-script);
-  font-size: clamp(2.5rem, 4.5vw, 3.5rem);
-  font-weight: 700;
-  margin: 1.5rem 0 1.5rem;
-  color: var(--text);
-  line-height: 1.15;
-}
-h3 {
-  font-family: var(--font-script);
-  font-size: 1.75rem;
-  font-weight: 700;
-  margin-bottom: 0.85rem;
-  color: var(--text);
-  line-height: 1.2;
-}
-.muted {
-  color: var(--muted);
-  font-size: 1.05rem;
-  line-height: 1.85;
-}
-.muted + .muted { margin-top: 1.5rem; }
-
-/* ==========================================
-   CARDS
-   ========================================== */
-.card {
-  background: var(--card);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2.5rem;
-  box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 28px 56px rgba(169, 29, 79, 0.22);
-}
-.card.hero {
-  padding: 3.5rem;
-}
-
-/* ==========================================
-   GRID
-   ========================================== */
-.grid { display: grid; gap: 3rem; }
-.grid.g2 {
-  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-}
-
-/* ==========================================
-   CHIPS
-   ========================================== */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1.2rem;
-  background: var(--chip);
-  color: var(--on-chip);
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  border: none;
-  transition: all 0.25s ease;
-}
-.chip:hover {
-  transform: translateY(-2px) scale(1.05);
-  filter: brightness(0.95);
-}
-
-/* ==========================================
-   AÇÕES
-   ========================================== */
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-}
-
-/* ==========================================
-   SEÇÕES
-   ========================================== */
-section { scroll-margin-top: 100px; }
