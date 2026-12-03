@@ -1,36 +1,251 @@
-
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Sobre mim · Vitória Caroline</title>
+  <title>Vitória Caroline · Portfólio</title>
+  <meta name="description" content="Portfólio de Vitória Caroline — estudante de DSM na FATEC, com experiências em administração, eventos e desenvolvimento de software.">
 
-  <meta
-    name="description"
-    content="Conheça a história, criatividade, experiências e interesses de Vitória Caroline."
-  >
-
+  <!-- Fontes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700;800&display=swap"
-    rel="stylesheet"
-  >
-
+  <!-- Tema (evita flash) -->
   <script src="/js/theme-init.js"></script>
 
+  <!-- Estilos -->
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/landing.css">
 </head>
 
 <body>
-  <div id="root">
-    <noscript>Ative o JavaScript para visualizar esta página.</noscript>
-  </div>
+  <div class="landing-page">
 
-  <script type="module" src="/js/pages/sobre-mim.js"></script>
+    <!-- ============ NAVBAR ============ -->
+    <header class="nv" role="banner">
+      <a href="/" class="lg" aria-label="Vitória Caroline — início">Vitória Caroline</a>
+
+      <nav aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#formacao">Formação</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#metas">Metas</a>
+      </nav>
+
+      <a href="/eventos" class="btn primary">Eventos</a>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <main class="landing-main" id="topo">
+      <section class="hr landing-hero" aria-labelledby="hero-title">
+        <div>
+          <span class="kicker">Portfólio pessoal</span>
+
+          <h1 id="hero-title">
+            Olá, eu sou <em>Vitória</em> — construindo ideias entre código e gente.
+          </h1>
+
+          <p class="lead">
+            Estudante de Desenvolvimento de Software Multiplataforma na FATEC,
+            com bagagem em Administração, eventos acadêmicos e muita vontade
+            de transformar problemas reais em soluções digitais.
+          </p>
+
+          <div class="actions">
+            <a href="#sobre" class="btn primary">Conhecer minha trajetória</a>
+            <a href="/eventos" class="btn">Ver eventos</a>
+          </div>
+        </div>
+
+        <figure class="arch" aria-label="Foto de Vitória Caroline">
+          <!-- Troque o src pela sua foto -->
+          <img src="/assets/foto-vitoria.jpg" alt="Retrato de Vitória Caroline" loading="lazy">
+        </figure>
+      </section>
+
+      <!-- ============ STATS ============ -->
+      <section class="stats stats-row" aria-label="Números rápidos">
+        <div class="stat-card stat">
+          <div class="k">Experiências</div>
+          <div class="v">6+</div>
+        </div>
+        <div class="stat-card stat">
+          <div class="k">Áreas exploradas</div>
+          <div class="v">4</div>
+        </div>
+        <div class="stat-card stat">
+          <div class="k">Anos de estudo</div>
+          <div class="v">3</div>
+        </div>
+      </section>
+
+      <!-- ============ SOBRE ============ -->
+      <section class="about-panel" id="sobre" aria-labelledby="sobre-title">
+        <span class="kicker">Quem sou</span>
+        <h2 id="sobre-title">Sobre mim</h2>
+        <p>
+          Sou uma pessoa curiosa por natureza. Comecei minha trajetória no curso
+          Técnico de Administração, onde aprendi a organizar ideias, trabalhar em
+          equipe e enxergar o valor de um bom planejamento. Foi nesse período que
+          descobri o gosto por resolver problemas de forma criativa — e isso me
+          levou ao curso de DSM na FATEC.
+        </p>
+        <p>
+          Hoje, concilio a base administrativa com o desenvolvimento de software:
+          gosto tanto de entender as pessoas e seus contextos quanto de colocar a
+          mão no código. Me interesso por projetos que unam tecnologia, comunicação
+          e impacto real na vida de quem usa.
+        </p>
+      </section>
+
+      <!-- ============ FORMAÇÃO ============ -->
+      <section id="formacao" aria-labelledby="formacao-title">
+        <div class="section-heading">
+          <span class="kicker">Linha do tempo</span>
+          <h2 id="formacao-title">Formação</h2>
+          <p>Minha caminhada acadêmica até aqui.</p>
+        </div>
+
+        <div class="formation-grid grid g2">
+          <article class="info-card">
+            <h3>FATEC — DSM</h3>
+            <p>
+              Desenvolvimento de Software Multiplataforma, curso superior em
+              andamento. Foco em lógica, front-end, back-end e projetos práticos.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Técnico em Administração — FIEC</h3>
+            <p>
+              Formação técnica com foco em gestão, empreendedorismo, visitas
+              técnicas e participação em feiras e eventos acadêmicos.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ EXPERIÊNCIA ============ -->
+      <section class="experience-grid grid" id="experiencia" aria-labelledby="exp-title">
+        <div class="section-heading" style="grid-column:1/-1;">
+          <span class="kicker">Bagagem</span>
+          <h2 id="exp-title">Experiências</h2>
+          <p>O que já vivi dentro e fora da sala de aula.</p>
+        </div>
+
+        <article class="info-card">
+          <h3>Visitas técnicas</h3>
+          <p>
+            Contato direto com empresas como a Ypê, conhecendo processos
+            produtivos e a cultura organizacional por dentro.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Hackathon FATEC</h3>
+          <p>
+            Trabalho em equipes multidisciplinares para propor soluções digitais
+            a problemas de setores públicos em tempo reduzido.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Feiras de empreendedorismo</h3>
+          <p>
+            Participação na Feira SEBRAE e na EXPO Empreendedor, ampliando
+            repertório sobre negócios e inovação.
+          </p>
+        </article>
+
+        <article class="info-card">
+          <h3>Projetos acadêmicos</h3>
+          <p>
+            Apresentação de TCC e do projeto COFFEE GEEK no FIEC Portas Abertas
+            e no FATEC Portas Abertas.
+          </p>
+        </article>
+      </section>
+
+      <!-- ============ HABILIDADES ============ -->
+      <section id="habilidades" aria-labelledby="hab-title">
+        <div class="section-heading">
+          <span class="kicker">Ferramentas</span>
+          <h2 id="hab-title">Habilidades</h2>
+          <p>Tecnologias e competências que venho desenvolvendo.</p>
+        </div>
+
+        <div class="skills-grid grid g2">
+          <article class="skill-card">
+            <h3>Front-end</h3>
+            <p>HTML, CSS e JavaScript com foco em interfaces limpas e acessíveis.</p>
+            <div class="actions">
+              <span class="chip">HTML</span>
+              <span class="chip">CSS</span>
+              <span class="chip">JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Back-end &amp; dados</h3>
+            <p>Lógica de programação, banco de dados e APIs em aprendizado contínuo.</p>
+            <div class="actions">
+              <span class="chip">Lógica</span>
+              <span class="chip">SQL</span>
+              <span class="chip">APIs</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Soft skills</h3>
+            <p>Comunicação, organização e trabalho em equipe multidisciplinar.</p>
+            <div class="actions">
+              <span class="chip">Comunicação</span>
+              <span class="chip">Organização</span>
+              <span class="chip">Colaboração</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <h3>Gestão</h3>
+            <p>Base administrativa aplicada a projetos e rotinas de equipe.</p>
+            <div class="actions">
+              <span class="chip">Planejamento</span>
+              <span class="chip">Empreendedorismo</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ METAS ============ -->
+      <section class="goals-panel" id="metas" aria-labelledby="metas-title">
+        <span class="kicker">Próximos passos</span>
+        <h2 id="metas-title">Metas e objetivos</h2>
+        <p>
+          Quero continuar evoluindo como desenvolvedora, unindo a sensibilidade
+          da Administração com a precisão do código. No curto prazo, busco me
+          aprofundar em front-end e boas práticas de acessibilidade; no médio
+          prazo, quero participar de projetos reais que impactem pessoas e
+          contribuam para times diversos e colaborativos.
+        </p>
+        <div class="actions">
+          <a href="/eventos" class="btn primary">Ver meus eventos</a>
+          <a href="#topo" class="btn">Voltar ao topo</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ RODAPÉ ============ -->
+    <footer class="contact" role="contentinfo">
+      <a href="mailto:contato@vitoriacaroline.dev">✉️ E-mail</a>
+      <a href="https://github.com/" target="_blank" rel="noopener noreferrer">💻 GitHub</a>
+      <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">🔗 LinkedIn</a>
+      <a href="/eventos">📅 Eventos</a>
+    </footer>
+
+  </div>
 </body>
 </html>
