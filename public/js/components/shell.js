@@ -1,11 +1,6 @@
-
 import { el } from '../core/dom.js';
 import { getUser } from '../core/session.js';
 import { renderShell } from '../components/shell.js';
-
-// ==========================================
-// 1. CONFIGURAÇÃO DA PÁGINA
-// ==========================================
 
 const user = await getUser();
 const root = document.getElementById('root');
