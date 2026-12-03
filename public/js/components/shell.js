@@ -35,7 +35,7 @@ const icon = (name) => {
 const NAV = [
   ['Início', [
     ['Dashboard', 'home', '/dashboard'],
-    ['Sobre mim', 'user'],
+    ['Sobre mim', 'user', '/sobre-mim'],
     ['Formação acadêmica', 'cap']
   ]],
 
