@@ -1,9 +1,8 @@
-
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
 import { renderShell } from '../components/shell.js';
 
-// Dados dos eventos recuperados do seu antigo portal
+// Dados dos eventos
 const eventos = [
   {
     id: 'mtvghs37ey2is5',
@@ -61,7 +60,38 @@ const eventos = [
   }
 ];
 
-// Monta o layout padrão
+// Mapa de ícones por categoria (emoji, simples e sem dependências)
+const iconesCategoria = {
+  'Visita técnica': '🏭',
+  'Evento acadêmico': '🎓',
+  'Hackathon': '💻',
+  'Feira de empreendedorismo': '🛍️'
+};
+
+// Util: slug para classe CSS (cor por categoria)
+const slug = (txt) =>
+  txt
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+// Util: escapa HTML para destaque seguro
+const escapeHtml = (str) =>
+  str.replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+// Util: destaca termo buscado (retorna HTML seguro)
+const destacar = (texto, termo) => {
+  if (!termo) return escapeHtml(texto);
+  const safe = escapeHtml(texto);
+  const pattern = new RegExp(`(${termo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return safe.replace(pattern, '<mark>$1</mark>');
+};
+
+// Monta layout
 const user = await getUser();
 
 const main = renderShell({
@@ -71,143 +101,186 @@ const main = renderShell({
   active: '/eventos'
 });
 
-// Cabeçalho
-const introducao = el('section', { class: 'card' },
-  el('span', {
-    class: 'muted',
-    text: 'MINHA TRAJETÓRIA'
-  }),
-  el('h2', {
-    text: 'Eventos e experiências'
-  }),
+// ---------- Header ----------
+const introducao = el('section', { class: 'card hero-eventos' },
+  el('span', { class: 'eyebrow', text: 'MINHA TRAJETÓRIA' }),
+  el('h2', { text: 'Eventos e experiências' }),
   el('p', {
     text: 'Um registro das minhas experiências acadêmicas, visitas técnicas, feiras, empreendedorismo e atividades na FATEC.'
   }),
   el('p', {
-    class: 'muted',
+    class: 'muted small',
+    id: 'contador-eventos',
     text: `${eventos.length} experiências registradas`
   })
 );
 
 main.append(introducao);
 
-// Campo de pesquisa
-const pesquisa = el('section', { class: 'card' });
+// ---------- Barra de busca + filtros ----------
+const categorias = ['Todas', ...new Set(eventos.map((e) => e.categoria))];
+
+const secaoBusca = el('section', { class: 'card busca-card' });
 
 const campoBusca = el('input', {
   type: 'search',
-  placeholder: 'Pesquisar por nome ou categoria...'
+  placeholder: 'Pesquisar por nome, categoria ou descrição...',
+  'aria-label': 'Pesquisar eventos',
+  class: 'busca-input',
+  id: 'busca-eventos'
 });
 
-pesquisa.append(
+const chips = el('div', { class: 'chips', role: 'tablist', 'aria-label': 'Filtrar por categoria' });
+
+let categoriaAtiva = 'Todas';
+
+categorias.forEach((cat) => {
+  const chip = el('button', {
+    type: 'button',
+    class: `chip${cat === 'Todas' ? ' active' : ''}`,
+    'data-categoria': cat,
+    'aria-pressed': cat === 'Todas' ? 'true' : 'false',
+    text: cat
+  });
+
+  chip.addEventListener('click', () => {
+    categoriaAtiva = cat;
+    chips.querySelectorAll('.chip').forEach((c) => {
+      const ativo = c === chip;
+      c.classList.toggle('active', ativo);
+      c.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+    });
+    aplicarFiltros();
+  });
+
+  chips.append(chip);
+});
+
+secaoBusca.append(
   el('h3', { text: 'Pesquisar eventos' }),
-  campoBusca
+  campoBusca,
+  chips
 );
 
-main.append(pesquisa);
+main.append(secaoBusca);
 
-// Grade de cartões
-const grade = el('section', {
-  class: 'grid g3'
-});
-
+// ---------- Grade ----------
+const grade = el('section', { class: 'grid g3', id: 'grade-eventos' });
 main.append(grade);
 
-// Cria um cartão
-function criarCard(evento) {
+// ---------- Cria um cartão ----------
+function criarCard(evento, termo = '') {
+  const slugCat = slug(evento.categoria);
+  const icone = iconesCategoria[evento.categoria] || '📌';
+
   const card = el('article', {
-    class: 'card'
+    class: `card evento-card cat-${slugCat}`,
+    'data-id': evento.id
   });
 
-  const categoria = el('span', {
-    class: 'badge',
-    text: evento.categoria
-  });
+  const header = el('div', { class: 'evento-header' },
+    el('span', {
+      class: 'badge badge-cat',
+      html: `<span class="badge-icone">${icone}</span>${escapeHtml(evento.categoria)}`
+    }),
+    el('span', { class: 'evento-data', text: `📅 ${evento.data}` })
+  );
 
   const titulo = el('h3', {
-    text: evento.titulo
-  });
-
-  const data = el('p', {
-    class: 'muted small',
-    text: evento.data
+    class: 'evento-titulo',
+    html: destacar(evento.titulo, termo)
   });
 
   const descricao = el('p', {
-    text: evento.resumo
+    class: 'evento-resumo',
+    html: destacar(evento.resumo, termo)
   });
 
-  card.append(
-    categoria,
-    titulo,
-    data,
-    descricao
-  );
+  card.append(header, titulo, descricao);
 
   if (evento.avaliacao) {
-    card.append(
-      el('div', { class: 'mt' },
-        el('strong', {
-          text: 'Minha experiência'
-        }),
-        el('p', {
-          text: evento.avaliacao
-        })
-      )
+    const avaliacao = el('div', { class: 'evento-avaliacao' },
+      el('strong', { text: '💬 Minha experiência' }),
+      el('p', { text: evento.avaliacao })
     );
+    card.append(avaliacao);
   }
 
   if (evento.link) {
-    const link = el('a', {
-      class: 'btn primary mt',
-      href: evento.link,
-      target: '_blank',
-      rel: 'noopener noreferrer',
-      text: 'Ver apresentação'
-    });
-
-    card.append(link);
+    card.append(
+      el('a', {
+        class: 'btn primary mt',
+        href: evento.link,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: '🔗 Ver apresentação'
+      })
+    );
   }
 
   return card;
 }
 
-// Mostra os eventos
-function mostrarEventos(lista) {
+// ---------- Render ----------
+function mostrarEventos(lista, termo = '') {
   grade.replaceChildren();
+
+  // Atualiza contador
+  const contador = document.getElementById('contador-eventos');
+  if (contador) {
+    if (termo || categoriaAtiva !== 'Todas') {
+      contador.textContent = `${lista.length} de ${eventos.length} experiências`;
+    } else {
+      contador.textContent = `${eventos.length} experiências registradas`;
+    }
+  }
 
   if (lista.length === 0) {
     grade.append(
-      el('div', {
-        class: 'card empty',
-        text: 'Nenhum evento encontrado.'
-      })
+      el('div', { class: 'card empty-state', role: 'status' },
+        el('div', { class: 'empty-emoji', text: '🔍' }),
+        el('h3', { text: 'Nenhum evento encontrado' }),
+        el('p', {
+          class: 'muted',
+          text: 'Tente outro termo ou selecione outra categoria.'
+        })
+      )
     );
-
     return;
   }
 
-  lista.forEach(evento => {
-    grade.append(criarCard(evento));
+  lista.forEach((evento, i) => {
+    const card = criarCard(evento, termo);
+    card.style.setProperty('--delay', `${i * 40}ms`);
+    grade.append(card);
   });
 }
 
-// Pesquisa
-campoBusca.addEventListener('input', () => {
-  const termo = campoBusca.value
-    .trim()
-    .toLowerCase();
+// ---------- Filtros ----------
+function aplicarFiltros() {
+  const termo = campoBusca.value.trim().toLowerCase();
 
-  const filtrados = eventos.filter(evento => {
-    return (
-      evento.titulo.toLowerCase().includes(termo) ||
-      evento.categoria.toLowerCase().includes(termo) ||
-      evento.resumo.toLowerCase().includes(termo)
-    );
+  const filtrados = eventos.filter((e) => {
+    const matchCategoria =
+      categoriaAtiva === 'Todas' || e.categoria === categoriaAtiva;
+    const matchTermo =
+      !termo ||
+      e.titulo.toLowerCase().includes(termo) ||
+      e.categoria.toLowerCase().includes(termo) ||
+      e.resumo.toLowerCase().includes(termo) ||
+      e.avaliacao.toLowerCase().includes(termo);
+    return matchCategoria && matchTermo;
   });
 
-  mostrarEventos(filtrados);
+  mostrarEventos(filtrados, termo);
+}
+
+// Debounce simples
+let timeout;
+campoBusca.addEventListener('input', () => {
+  clearTimeout(timeout);
+  timeout = setTimeout(aplicarFiltros, 150);
 });
 
-// Exibição inicial
+// Inicial
 mostrarEventos(eventos);
