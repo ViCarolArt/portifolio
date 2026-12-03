@@ -47,6 +47,11 @@ router.delete('/likes', authenticate, validate(v.target, 'query'), inter.removeL
 router.get('/users', ...admin, misc.listUsers);
 router.patch('/users/:id/status', ...admin, validate(v.userStatus), misc.setUserStatus);
 
+// ---- Solicitações de professores (ADMIN)
+router.get('/users/pending-teachers', ...admin, misc.listPendingTeachers);
+router.patch('/users/:id/approve', ...admin, misc.approveTeacher);
+router.patch('/users/:id/reject', ...admin, misc.rejectTeacher);
+
 // ---- Agenda pessoal privada (ADMIN; qualquer outro papel recebe 403, anônimo 401)
 router.use('/agenda', ...admin);
 router.get('/agenda', misc.tasks.list);
