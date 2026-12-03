@@ -18,211 +18,7 @@ const main = renderShell({
 });
 
 // ==========================================
-// 2. ESTILIZAÇÃO
-// ==========================================
-
-const style = document.createElement('style');
-style.id = 'sobre-mim-styles';
-
-style.textContent = `
-.about-page {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  max-width: 1150px;
-  margin: 0 auto;
-  padding-bottom: 40px;
-}
-
-.about-hero {
-  display: grid;
-  grid-template-columns: 1.4fr .8fr;
-  align-items: center;
-  gap: 30px;
-  padding: 36px;
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--surface);
-}
-
-.about-eyebrow {
-  color: #ec4899;
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.about-hero h2 {
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.12;
-  margin: 12px 0;
-}
-
-.about-hero h2 span {
-  color: #ec4899;
-}
-
-.about-description {
-  line-height: 1.9;
-  color: var(--muted);
-  max-width: 650px;
-}
-
-.about-photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 22px;
-  border: 2px solid #ec4899;
-  background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
-}
-
-.about-section {
-  padding: 30px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--surface);
-}
-
-.about-section h2 {
-  margin: 8px 0 10px;
-  font-size: 25px;
-}
-
-.about-section > p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 22px;
-}
-
-.about-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--bg, transparent);
-}
-
-.about-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  display: block;
-  background: linear-gradient(135deg, #fbcfe8, #ddd6fe);
-}
-
-.about-card-content {
-  padding: 20px;
-}
-
-.about-card h3 {
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-
-.about-card p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
-  margin: 0;
-}
-
-.about-tag {
-  display: inline-block;
-  padding: 6px 11px;
-  margin: 4px 4px 4px 0;
-  border-radius: 30px;
-  background: rgba(236, 72, 153, .13);
-  color: #ec4899;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.about-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.about-timeline-item {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.about-timeline-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: rgba(236, 72, 153, .14);
-  font-size: 21px;
-}
-
-.about-timeline-item h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
-}
-
-.about-timeline-item p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.about-quote {
-  padding: 30px;
-  border-radius: 24px;
-  background: linear-gradient(120deg, #831843, #581c87);
-  color: white;
-  text-align: center;
-}
-
-.about-quote h2 {
-  font-size: 25px;
-}
-
-.about-quote p {
-  line-height: 1.8;
-  opacity: .9;
-}
-
-@media(max-width: 720px) {
-  .about-hero {
-    grid-template-columns: 1fr;
-    padding: 23px;
-  }
-
-  .about-photo {
-    max-height: 350px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-section {
-    padding: 22px;
-  }
-}
-`;
-
-if (!document.getElementById('sobre-mim-styles')) {
-  document.head.append(style);
-}
-
-// ==========================================
-// 3. FUNÇÕES AUXILIARES
+// 2. FUNÇÕES AUXILIARES
 // ==========================================
 
 function createSection(label, title, description) {
@@ -239,21 +35,28 @@ function createCard(image, alt, title, description, tags = []) {
   return el(
     'article',
     { class: 'about-card' },
+
     el('img', {
       src: image,
       alt,
       loading: 'lazy'
     }),
+
     el(
       'div',
       { class: 'about-card-content' },
+
       el('h3', { text: title }),
       el('p', { text: description }),
+
       el(
         'div',
         {},
         ...tags.map(tag =>
-          el('span', { class: 'about-tag', text: tag })
+          el('span', {
+            class: 'about-tag',
+            text: tag
+          })
         )
       )
     )
@@ -264,10 +67,12 @@ function createTimeline(icon, title, description) {
   return el(
     'div',
     { class: 'about-timeline-item' },
+
     el('div', {
       class: 'about-timeline-icon',
       text: icon
     }),
+
     el(
       'div',
       {},
@@ -278,7 +83,7 @@ function createTimeline(icon, title, description) {
 }
 
 // ==========================================
-// 4. APRESENTAÇÃO
+// 3. APRESENTAÇÃO
 // ==========================================
 
 const hero = el(
@@ -331,7 +136,7 @@ const hero = el(
 );
 
 // ==========================================
-// 5. MINHA HISTÓRIA COM A ARTE
+// 4. MINHA HISTÓRIA COM A ARTE
 // ==========================================
 
 const art = createSection(
@@ -341,7 +146,9 @@ const art = createSection(
 );
 
 art.append(
-  el('div', { class: 'about-grid' },
+  el(
+    'div',
+    { class: 'about-grid' },
 
     createCard(
       '/assets/sobre-mim/desenho.jpg',
@@ -356,13 +163,13 @@ art.append(
       'Conquistas no concurso FENUI',
       'Minhas conquistas no FENUI',
       'No 2º ano do Ensino Fundamental, conquistei o 1º lugar no concurso FENUI de desenho. No ano seguinte, no 3º ano, conquistei o 3º lugar. Foram experiências muito especiais que marcaram minha trajetória.',
-      ['1º lugar', '3º lugar', 'FENUI']
+      ['1º lugar — 2º ano', '3º lugar — 3º ano', 'FENUI']
     )
   )
 );
 
 // ==========================================
-// 6. MINHA HISTÓRIA COM A TECNOLOGIA
+// 5. MINHA HISTÓRIA COM A TECNOLOGIA
 // ==========================================
 
 const robotics = createSection(
@@ -372,7 +179,9 @@ const robotics = createSection(
 );
 
 robotics.append(
-  el('div', { class: 'about-grid' },
+  el(
+    'div',
+    { class: 'about-grid' },
 
     createCard(
       '/assets/sobre-mim/robotica.jpg',
@@ -393,17 +202,19 @@ robotics.append(
 );
 
 // ==========================================
-// 7. MEU LADO PESSOAL
+// 6. MEU LADO PESSOAL
 // ==========================================
 
 const interests = createSection(
   'Além dos estudos',
   'As coisas que fazem parte de mim 💗',
-  'Acredito que nossos interesses também contam nossa história. Gosto de conhecer culturas diferentes, acompanhar histórias que me emocionam e encontrar inspiração nas pequenas coisas.'
+  'Acredito que nossos interesses também contam nossa história. Gosto de conhecer culturas diferentes, acompanhar histórias que me emocionam e descobrir coisas novas.'
 );
 
 interests.append(
-  el('div', { class: 'about-grid' },
+  el(
+    'div',
+    { class: 'about-grid' },
 
     createCard(
       '/assets/sobre-mim/china.jpg',
@@ -432,7 +243,7 @@ interests.append(
 );
 
 // ==========================================
-// 8. LINHA DO TEMPO
+// 7. LINHA DO TEMPO
 // ==========================================
 
 const timeline = createSection(
@@ -479,7 +290,7 @@ timeline.append(
 );
 
 // ==========================================
-// 9. MEUS OBJETIVOS
+// 8. MEUS OBJETIVOS
 // ==========================================
 
 const goals = createSection(
@@ -492,22 +303,27 @@ goals.append(
   el(
     'div',
     {},
+
     el('span', {
       class: 'about-tag',
       text: 'Desenvolvimento de software'
     }),
+
     el('span', {
       class: 'about-tag',
       text: 'Engenharia de Software'
     }),
+
     el('span', {
       class: 'about-tag',
       text: 'Inovação'
     }),
+
     el('span', {
       class: 'about-tag',
       text: 'Aprendizado contínuo'
     }),
+
     el('span', {
       class: 'about-tag',
       text: 'Carreira em tecnologia'
@@ -516,22 +332,24 @@ goals.append(
 );
 
 // ==========================================
-// 10. FRASE FINAL
+// 9. FRASE FINAL
 // ==========================================
 
 const quote = el(
   'section',
   { class: 'about-quote' },
+
   el('h2', {
     text: 'Minha essência é aprender, criar e evoluir.'
   }),
+
   el('p', {
     text: 'Acredito que criatividade e tecnologia podem caminhar juntas. Cada experiência, cada projeto e cada novo conhecimento fazem parte da pessoa e da profissional que estou construindo.'
   })
 );
 
 // ==========================================
-// 11. EXIBIR A PÁGINA
+// 10. EXIBIR A PÁGINA
 // ==========================================
 
 const page = el(
