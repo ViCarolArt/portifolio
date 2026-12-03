@@ -1,551 +1,288 @@
+
 import { el } from '../core/dom.js';
-import { getUser } from '../core/session.js';
-import { renderShell } from '../components/shell.js';
-
-const user = await getUser();
-const root = document.getElementById('root');
-
-const main = renderShell({
-  root,
-  title: 'Sobre mim',
-  user,
-  active: '/sobre-mim'
-});
+import { toggleTheme, currentTheme } from '../core/theme.js';
+import { logout } from '../core/session.js';
 
 // ==========================================
-// 2. ESTILIZAÇÃO
+// ÍCONES
 // ==========================================
 
-const style = document.createElement('style');
-style.id = 'sobre-mim-styles';
+const ICONS = {
+  home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+  calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.7z"/>',
+  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+  chart: '<path d="M3 3v18h18M8 16v-5M13 16V5M18 16v-8"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  bookOpen: '<path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H5a2 2 0 0 0-2-1zM21 18V5a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5a2 2 0 0 0 2-1z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+  moon: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/>',
+  logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+};
 
-style.textContent = `
-.about-page {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  max-width: 1150px;
-  margin: 0 auto;
-  padding-bottom: 40px;
-}
-
-.about-hero {
-  display: grid;
-  grid-template-columns: 1.4fr .8fr;
-  align-items: center;
-  gap: 30px;
-  padding: 36px;
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--surface);
-}
-
-.about-eyebrow {
-  color: var(--primary, #ec4899);
-  font-size: 12px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-}
-
-.about-hero h2 {
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.12;
-  margin: 12px 0;
-}
-
-.about-hero h2 span {
-  color: #ec4899;
-}
-
-.about-description {
-  line-height: 1.9;
-  color: var(--muted);
-  max-width: 650px;
-}
-
-.about-photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 22px;
-  border: 2px solid #ec4899;
-  background: linear-gradient(135deg, #f9a8d4, #c4b5fd);
-}
-
-.about-section {
-  padding: 30px;
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  background: var(--surface);
-}
-
-.about-section h2 {
-  margin: 8px 0 10px;
-  font-size: 25px;
-}
-
-.about-section > p {
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 22px;
-}
-
-.about-card {
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--bg, transparent);
-}
-
-.about-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  display: block;
-  background: linear-gradient(135deg, #fbcfe8, #ddd6fe);
-}
-
-.about-card-content {
-  padding: 20px;
-}
-
-.about-card h3 {
-  margin: 0 0 10px;
-  font-size: 17px;
-}
-
-.about-card p {
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
-  margin: 0;
-}
-
-.about-tag {
-  display: inline-block;
-  padding: 6px 11px;
-  margin: 4px 4px 4px 0;
-  border-radius: 30px;
-  background: rgba(236, 72, 153, .13);
-  color: #ec4899;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.about-timeline {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.about-timeline-item {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.about-timeline-icon {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: rgba(236, 72, 153, .14);
-  font-size: 21px;
-}
-
-.about-timeline-item h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
-}
-
-.about-timeline-item p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.about-quote {
-  padding: 30px;
-  border-radius: 24px;
-  background: linear-gradient(120deg, #831843, #581c87);
-  color: white;
-  text-align: center;
-}
-
-.about-quote h2 {
-  font-size: 25px;
-}
-
-.about-quote p {
-  line-height: 1.8;
-  opacity: .9;
-}
-
-@media(max-width: 720px) {
-  .about-hero {
-    grid-template-columns: 1fr;
-    padding: 23px;
-  }
-
-  .about-photo {
-    max-height: 350px;
-  }
-
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-section {
-    padding: 22px;
-  }
-}
-`;
-
-if (!document.getElementById('sobre-mim-styles')) {
-  document.head.append(style);
-}
-
-// ==========================================
-// 3. FUNÇÕES AUXILIARES
-// ==========================================
-
-function createSection(label, title, description) {
-  return el(
-    'section',
-    { class: 'about-section' },
-    el('span', { class: 'about-eyebrow', text: label }),
-    el('h2', { text: title }),
-    el('p', { text: description })
+ function icon(name) {
+  const svg = document.createElementNS(
+    'http://www.w3.org/2000/svg',
+    'svg'
   );
+
+  svg.setAttribute('class', 'i');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+
+  svg.innerHTML = ICONS[name] || ICONS.file;
+
+  return svg;
 }
 
-function createCard(image, alt, title, description, tags = []) {
-  return el(
-    'article',
-    { class: 'about-card' },
-    el('img', {
-      src: image,
-      alt,
-      loading: 'lazy'
-    }),
-    el(
-      'div',
-      { class: 'about-card-content' },
-      el('h3', { text: title }),
-      el('p', { text: description }),
-      el(
-        'div',
-        {},
-        ...tags.map(tag =>
-          el('span', { class: 'about-tag', text: tag })
-        )
-      )
-    )
+
+// ==========================================
+// MENU LATERAL
+// ==========================================
+
+const NAV = [
+  {
+    group: 'Principal',
+    items: [
+      ['Início', 'home', '/dashboard'],
+      ['Sobre mim', 'user', '/sobre-mim'],
+      ['Eventos', 'pin', '/eventos']
+    ]
+  },
+  {
+    group: 'Vida acadêmica',
+    items: [
+      ['Formação acadêmica', 'book', null],
+      ['Matérias', 'bookOpen', '/materias'],
+      ['Aulas', 'file', null],
+      ['Atividades', 'calendar', null],
+      ['Calendário acadêmico', 'calendar', null]
+    ]
+  },
+  {
+    group: 'Portfólio',
+    items: [
+      ['Projetos', 'folder', null],
+      ['Projeto Integrador', 'code', null],
+      ['Artigos científicos', 'file', null],
+      ['Cursos e conhecimentos', 'book', null],
+      ['Blog', 'file', null]
+    ]
+  },
+  {
+    group: 'Outros',
+    items: [
+      ['Contato', 'mail', null],
+      ['Configurações', 'settings', null]
+    ]
+  }
+];
+
+// ==========================================
+// CRIAR ITEM DO MENU
+// ==========================================
+
+function createNavItem(item, active) {
+  const [label, iconName, href] = item;
+
+  const link = el(href ? 'a' : 'button', {
+    class: 'nav-item',
+    type: href ? null : 'button',
+    href: href || null,
+    'aria-current': href && active === href ? 'page' : null,
+    'aria-disabled': href ? null : 'true',
+    title: label
+  });
+
+  link.append(icon(iconName));
+
+  link.append(
+    el('span', {
+      class: 'label',
+      text: label
+    })
   );
+
+  if (!href) {
+    link.append(
+      el('span', {
+        class: 'soon',
+        text: 'Em breve'
+      })
+    );
+  }
+
+  return link;
 }
 
-function createTimeline(icon, title, description) {
-  return el(
+// ==========================================
+// ESTRUTURA PRINCIPAL
+// ==========================================
+
+export function renderShell({ root, title, user, active }) {
+  if (!root) {
+    throw new Error('Elemento #root não encontrado.');
+  }
+
+  const shell = el('div', {
+    class: 'shell'
+  });
+
+  // MENU LATERAL
+  const sidebar = el('aside', {
+    class: 'sidebar'
+  });
+
+  const brand = el(
     'div',
-    { class: 'about-timeline-item' },
+    { class: 'brand' },
+
     el('div', {
-      class: 'about-timeline-icon',
-      text: icon
+      class: 'logo',
+      text: 'VC'
     }),
+
     el(
       'div',
-      {},
-      el('h3', { text: title }),
-      el('p', { text: description })
+      { class: 'brand-text' },
+      el('div', {
+        class: 'brand-name',
+        text: 'Vitória Caroline'
+      }),
+      el('div', {
+        class: 'brand-sub',
+        text: 'Meu espaço acadêmico'
+      })
     )
   );
+
+  sidebar.append(brand);
+
+  // GRUPOS DO MENU
+  NAV.forEach(section => {
+    sidebar.append(
+      el('div', {
+        class: 'group',
+        text: section.group
+      })
+    );
+
+    section.items.forEach(item => {
+      sidebar.append(createNavItem(item, active));
+    });
+  });
+
+  // ÁREA INFERIOR DO MENU
+  sidebar.append(
+    el('div', {
+      class: 'spacer'
+    })
+  );
+
+  if (user) {
+    const userName = user.nome || user.email || 'Usuário';
+
+    sidebar.append(
+      el('div', {
+        class: 'group',
+        text: 'Conta'
+      }),
+
+      el('div', {
+        class: 'nav-item',
+        text: userName
+      }),
+
+      el(
+        'button',
+        {
+          class: 'nav-item',
+          type: 'button',
+          onclick: () => logout()
+        },
+        icon('logout'),
+        el('span', {
+          class: 'label',
+          text: 'Sair da conta'
+        })
+      )
+    );
+  }
+
+  // ÁREA PRINCIPAL
+  const content = el('div', {
+    class: 'main'
+  });
+
+  // CABEÇALHO
+  const menuButton = el('button', {
+    class: 'icon-btn menu-btn',
+    type: 'button',
+    title: 'Abrir menu',
+    'aria-label': 'Abrir menu'
+  }, icon('menu'));
+
+  menuButton.addEventListener('click', () => {
+    shell.classList.toggle('open');
+  });
+
+  const themeButton = el('button', {
+    class: 'icon-btn',
+    type: 'button',
+    title: 'Alternar tema',
+    'aria-label': 'Alternar tema'
+  });
+
+  function updateThemeIcon() {
+    themeButton.replaceChildren(
+      icon(currentTheme() === 'dark' ? 'sun' : 'moon')
+    );
+  }
+
+  updateThemeIcon();
+
+  themeButton.addEventListener('click', async () => {
+    await toggleTheme(Boolean(user));
+    updateThemeIcon();
+  });
+
+  const topbar = el(
+    'header',
+    { class: 'topbar' },
+    menuButton,
+    el('h1', { text: title }),
+    themeButton
+  );
+
+  if (user) {
+    const initials = (user.nome || 'VC')
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(part => part[0])
+      .join('')
+      .toUpperCase();
+
+    topbar.append(
+      el('div', {
+        class: 'avatar',
+        title: user.nome || 'Usuário',
+        text: initials
+      })
+    );
+  }
+
+  content.append(topbar);
+
+  shell.append(sidebar, content);
+
+  root.replaceChildren(shell);
+
+  return content;
 }
-
-// ==========================================
-// 4. APRESENTAÇÃO
-// ==========================================
-
-const hero = el(
-  'section',
-  { class: 'about-hero' },
-
-  el(
-    'div',
-    {},
-    el('span', {
-      class: 'about-eyebrow',
-      text: 'Prazer, sou a Vitória!'
-    }),
-
-    el(
-      'h2',
-      {},
-      'Criatividade, ',
-      el('span', { text: 'tecnologia' }),
-      ' e curiosidade.'
-    ),
-
-    el('p', {
-      class: 'about-description',
-      text: 'Sou estudante de Desenvolvimento de Software Multiplataforma na FATEC e apaixonada por descobrir coisas novas. Minha história reúne arte, tecnologia, criatividade e vontade de transformar ideias em realidade.'
-    }),
-
-    el('span', {
-      class: 'about-tag',
-      text: 'Desenvolvimento de software'
-    }),
-
-    el('span', {
-      class: 'about-tag',
-      text: 'Criatividade'
-    }),
-
-    el('span', {
-      class: 'about-tag',
-      text: 'Aprendizado contínuo'
-    })
-  ),
-
-  el('img', {
-    class: 'about-photo',
-    src: '/assets/sobre-mim/perfil.jpg',
-    alt: 'Foto de Vitória Caroline'
-  })
-);
-
-// ==========================================
-// 5. MINHA HISTÓRIA COM A ARTE
-// ==========================================
-
-const art = createSection(
-  'Minha criatividade',
-  'Tudo começou com a arte 🎨',
-  'Antes mesmo de conhecer o mundo da programação, eu já gostava de criar. Desenhar e pintar sempre foram maneiras de expressar minhas ideias, experimentar cores e desenvolver minha imaginação.'
-);
-
-art.append(
-  el('div', { class: 'about-grid' },
-
-    createCard(
-      '/assets/sobre-mim/desenho.jpg',
-      'Desenhos e pinturas',
-      'Uma paixão desde a infância',
-      'O desenho e a pintura fazem parte da minha história. Sempre gostei de transformar ideias em imagens, explorar diferentes estilos e colocar um pouco da minha personalidade em cada criação.',
-      ['Arte', 'Desenho', 'Pintura']
-    ),
-
-    createCard(
-      '/assets/sobre-mim/fenui.jpg',
-      'Conquistas no concurso FENUI',
-      'Minhas conquistas no FENUI',
-      'No 2º ano do Ensino Fundamental, conquistei o 1º lugar no concurso FENUI de desenho. No ano seguinte, no 3º ano, conquistei o 3º lugar. Foram experiências muito especiais que marcaram minha trajetória.',
-      ['1º lugar', '2º lugar escolar: 3º ano', 'FENUI']
-    )
-  )
-);
-
-// ==========================================
-// 6. MINHA HISTÓRIA COM A TECNOLOGIA
-// ==========================================
-
-const robotics = createSection(
-  'Primeiros passos',
-  'A tecnologia entrou na minha vida 🤖',
-  'Minha curiosidade também me levou a explorar a tecnologia desde cedo. Uma das experiências que despertou meu interesse foi a robótica educacional, onde pude aprender de maneira prática e colaborativa.'
-);
-
-robotics.append(
-  el('div', { class: 'about-grid' },
-
-    createCard(
-      '/assets/sobre-mim/robotica.jpg',
-      'Robótica educacional',
-      'Meu primeiro contato com robótica',
-      'No 6º ano do Ensino Fundamental, participei de atividades de robótica. Foi uma oportunidade de conhecer desafios que envolviam lógica, criatividade, construção e tecnologia.',
-      ['Robótica', 'Lógica', 'Criatividade']
-    ),
-
-    createCard(
-      '/assets/sobre-mim/magneticos.jpg',
-      'Equipe Magnéticos na FIRST LEGO League',
-      'FIRST LEGO League — Equipe Magnéticos',
-      'Participei da FIRST LEGO League com a equipe Magnéticos, patrocinada pela John Deere. Essa experiência me aproximou ainda mais da tecnologia e mostrou a importância da colaboração, da criatividade e da resolução de problemas.',
-      ['FIRST LEGO League', 'Magnéticos', 'John Deere']
-    )
-  )
-);
-
-// ==========================================
-// 7. MEU LADO PESSOAL
-// ==========================================
-
-const interests = createSection(
-  'Além dos estudos',
-  'As coisas que fazem parte de mim 💗',
-  'Acredito que nossos interesses também contam nossa história. Gosto de conhecer culturas diferentes, acompanhar histórias que me emocionam e encontrar inspiração nas pequenas coisas.'
-);
-
-interests.append(
-  el('div', { class: 'about-grid' },
-
-    createCard(
-      '/assets/sobre-mim/china.jpg',
-      'Cultura chinesa',
-      'Cultura chinesa e idiomas',
-      'Tenho muito interesse pela cultura chinesa e gosto de estudar sobre sua história, tradições, costumes e língua. Também tenho o objetivo de aprofundar meus conhecimentos em mandarim e conhecer mais de perto esse universo cultural.',
-      ['China', 'Mandarim', 'Cultura']
-    ),
-
-    createCard(
-      '/assets/sobre-mim/doramas.jpg',
-      'Dramas asiáticos',
-      'Doramas e histórias',
-      'Gosto de assistir a doramas e conhecer diferentes narrativas, personagens e culturas. É um dos meus momentos de lazer e uma forma divertida de entrar em contato com outras perspectivas.',
-      ['Doramas', 'Entretenimento', 'Cultura asiática']
-    ),
-
-    createCard(
-      '/assets/sobre-mim/personagens.jpg',
-      'Personagens fofinhos',
-      'Meu lado mais fofo',
-      'Também adoro personagens fofinhos e cheios de personalidade! Pikachu, Hello Kitty e Kuromi estão entre meus favoritos. Gosto desse universo colorido, divertido e criativo.',
-      ['Pikachu', 'Hello Kitty', 'Kuromi']
-    ),
-
-    createCard(
-      '/assets/sobre-mim/criatividade.jpg',
-      'Criatividade e inspiração',
-      'Sempre buscando inspiração',
-      'Gosto de misturar referências, descobrir coisas novas e levar minha criatividade para diferentes áreas da vida, inclusive para a maneira como estudo e desenvolvo projetos.',
-      ['Imaginação', 'Inspiração', 'Novas ideias']
-    )
-  )
-);
-
-// ==========================================
-// 8. LINHA DO TEMPO
-// ==========================================
-
-const timeline = createSection(
-  'Minha trajetória',
-  'Uma história em construção',
-  'Alguns momentos que fizeram parte do meu caminho e contribuíram para quem sou hoje.'
-);
-
-timeline.append(
-  el(
-    'div',
-    { class: 'about-timeline' },
-
-    createTimeline(
-      '🎨',
-      '2º ano do Ensino Fundamental',
-      'Conquista do 1º lugar no concurso FENUI de desenho.'
-    ),
-
-    createTimeline(
-      '🏅',
-      '3º ano do Ensino Fundamental',
-      'Conquista do 3º lugar no concurso FENUI de desenho.'
-    ),
-
-    createTimeline(
-      '🤖',
-      '6º ano do Ensino Fundamental',
-      'Primeiro contato com atividades de robótica.'
-    ),
-
-    createTimeline(
-      '🧩',
-      'FIRST LEGO League',
-      'Participação na equipe Magnéticos, patrocinada pela John Deere.'
-    ),
-
-    createTimeline(
-      '💻',
-      'Minha trajetória na tecnologia',
-      'Início e desenvolvimento dos meus estudos em Desenvolvimento de Software Multiplataforma na FATEC.'
-    )
-  )
-);
-
-// ==========================================
-// 9. MEUS OBJETIVOS
-// ==========================================
-
-const goals = createSection(
-  'O futuro',
-  'Onde quero chegar 🚀',
-  'Quero construir uma carreira sólida no mercado de tecnologia, continuar aprendendo e desenvolver soluções que façam a diferença. Tenho interesse em aprofundar meus conhecimentos em desenvolvimento de software, explorar novas áreas e participar de projetos desafiadores.'
-);
-
-goals.append(
-  el(
-    'div',
-    {},
-    el('span', {
-      class: 'about-tag',
-      text: 'Desenvolvimento de software'
-    }),
-    el('span', {
-      class: 'about-tag',
-      text: 'Engenharia de Software'
-    }),
-    el('span', {
-      class: 'about-tag',
-      text: 'Inovação'
-    }),
-    el('span', {
-      class: 'about-tag',
-      text: 'Aprendizado contínuo'
-    }),
-    el('span', {
-      class: 'about-tag',
-      text: 'Carreira em tecnologia'
-    })
-  )
-);
-
-// ==========================================
-// 10. FRASE FINAL
-// ==========================================
-
-const quote = el(
-  'section',
-  { class: 'about-quote' },
-  el('h2', {
-    text: 'Minha essência é aprender, criar e evoluir.'
-  }),
-  el('p', {
-    text: 'Acredito que criatividade e tecnologia podem caminhar juntas. Cada experiência, cada projeto e cada novo conhecimento fazem parte da pessoa e da profissional que estou construindo.'
-  })
-);
-
-// ==========================================
-// 11. EXIBIR A PÁGINA
-// ==========================================
-
-const page = el(
-  'div',
-  { class: 'about-page' },
-  hero,
-  art,
-  robotics,
-  interests,
-  timeline,
-  goals,
-  quote
-);
-
-main.append(page);
