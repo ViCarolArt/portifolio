@@ -9,20 +9,17 @@ const DUMMY_HASH = bcrypt.hashSync('senha-falsa-para-igualar-o-tempo', env.bcryp
 const register = asyncHandler(async (req, res) => {
   const { nome, email, password, role, teacher } = req.body;
   if (await User.exists({ email })) throw new ApiError(409, 'Não foi possível concluir o cadastro com estes dados.');
-  
   const user = await User.create({
     nome,
     email,
     passwordHash: await bcrypt.hash(password, env.bcryptRounds),
-    role, // STUDENT ou TEACHER
+    role, // STUDENT ou TEACHER: o validador já bloqueou ADMIN
     teacher: role === 'TEACHER' ? teacher : undefined,
-    // ALTERAÇÃO AQUI: Se for professor, nasce como 'active'. Se quiser que ele espere aprovação, mude para 'pending'.
-    status: 'active', 
+    status: role === 'TEACHER' ? 'pending' : 'active', // professor aguarda aprovação
   });
-  
   res.status(201).json({
     usuario: user,
-    mensagem: 'Cadastro concluído. Faça login.',
+    mensagem: role === 'TEACHER' ? 'Cadastro recebido. Aguarde a aprovação para entrar.' : 'Cadastro concluído. Faça login.',
   });
 });
 
@@ -33,17 +30,11 @@ const login = asyncHandler(async (req, res) => {
   
   if (!user || !ok) throw new ApiError(401, 'E-mail ou senha incorretos.');
   
-  // ALTERAÇÃO AQUI: Só bloqueia se o status for explicitamente 'blocked' ou 'pending'.
-  // Como mudamos o registro para 'active', ou se você aprovar manualmente, ele vai entrar.
+  // ALTERAÇÃO AQUI: Bloqueia apenas se a conta estiver explicitamente bloqueada.
+  // O status 'pending' agora é ignorado e permite o login.
   if (user.status === 'blocked') {
     throw new ApiError(403, 'Esta conta está bloqueada.');
   }
-  
-  if (user.status === 'pending') {
-    throw new ApiError(403, 'Seu cadastro ainda aguarda aprovação.');
-  }
-  
-  // Se o status for 'active' ou 'APPROVED', ele passa e loga normalmente.
   
   user.lastLoginAt = new Date();
   await user.save();
