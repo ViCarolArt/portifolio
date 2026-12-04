@@ -9,24 +9,47 @@ import { logout } from '../core/session.js';
 
 const ICONS = {
   home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+
   user: '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+
   calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+
   folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+
   pin: '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+
   settings: '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.7z"/>',
+
   code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 4l-4 16"/>',
+
   file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
+
   chart: '<path d="M3 3v18h18M8 16v-5M13 16V5M18 16v-8"/>',
+
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
-  bookOpen: '<path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H5a2 2 0 0 0-2-1zM21 18V5a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5a2 2 0 0 0 2-1z"/>',
+
+  bookOpen: '<path d="M12 7v14M3 18V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H5a2 2 0 0 1-2-1zM21 18V5a2 2 0 0 0-2-2h-5a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5a2 2 0 0 0 2-1z"/>',
+
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+
   moon: '<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13z"/>',
+
   logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/>',
-  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>'
+
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+
+  linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+
+  github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'
 };
 
- function icon(name) {
+// ==========================================
+// FUNÇÃO DOS ÍCONES
+// ==========================================
+
+function icon(name) {
   const svg = document.createElementNS(
     'http://www.w3.org/2000/svg',
     'svg'
@@ -35,12 +58,16 @@ const ICONS = {
   svg.setAttribute('class', 'i');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.8');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
 
   svg.innerHTML = ICONS[name] || ICONS.file;
 
   return svg;
 }
-
 
 // ==========================================
 // MENU LATERAL
@@ -55,16 +82,18 @@ const NAV = [
       ['Eventos', 'pin', '/eventos']
     ]
   },
+
   {
     group: 'Vida acadêmica',
     items: [
-      ['Formação acadêmica', 'book', null],
+      ['Formação acadêmica', 'book', '/formacao'],
       ['Matérias', 'bookOpen', '/materias'],
       ['Aulas', 'file', null],
       ['Atividades', 'calendar', null],
       ['Calendário acadêmico', 'calendar', null]
     ]
   },
+
   {
     group: 'Portfólio',
     items: [
@@ -75,6 +104,23 @@ const NAV = [
       ['Blog', 'file', null]
     ]
   },
+
+  {
+    group: 'Redes profissionais',
+    items: [
+      [
+        'LinkedIn',
+        'linkedin',
+        'https://www.linkedin.com/in/vitoria-caroline-20532b269/'
+      ],
+      [
+        'GitHub',
+        'github',
+        'https://github.com/ViCarolArt'
+      ]
+    ]
+  },
+
   {
     group: 'Outros',
     items: [
@@ -91,10 +137,16 @@ const NAV = [
 function createNavItem(item, active) {
   const [label, iconName, href] = item;
 
+  const external = href?.startsWith('https://');
+
   const link = el(href ? 'a' : 'button', {
     class: 'nav-item',
     type: href ? null : 'button',
     href: href || null,
+
+    target: external ? '_blank' : null,
+    rel: external ? 'noopener noreferrer' : null,
+
     'aria-current': href && active === href ? 'page' : null,
     'aria-disabled': href ? null : 'true',
     title: label
@@ -134,7 +186,10 @@ export function renderShell({ root, title, user, active }) {
     class: 'shell'
   });
 
+  // ========================================
   // MENU LATERAL
+  // ========================================
+
   const sidebar = el('aside', {
     class: 'sidebar'
   });
@@ -151,10 +206,12 @@ export function renderShell({ root, title, user, active }) {
     el(
       'div',
       { class: 'brand-text' },
+
       el('div', {
         class: 'brand-name',
         text: 'Vitória Caroline'
       }),
+
       el('div', {
         class: 'brand-sub',
         text: 'Meu espaço acadêmico'
@@ -164,7 +221,10 @@ export function renderShell({ root, title, user, active }) {
 
   sidebar.append(brand);
 
+  // ========================================
   // GRUPOS DO MENU
+  // ========================================
+
   NAV.forEach(section => {
     sidebar.append(
       el('div', {
@@ -178,7 +238,10 @@ export function renderShell({ root, title, user, active }) {
     });
   });
 
+  // ========================================
   // ÁREA INFERIOR DO MENU
+  // ========================================
+
   sidebar.append(
     el('div', {
       class: 'spacer'
@@ -206,7 +269,9 @@ export function renderShell({ root, title, user, active }) {
           type: 'button',
           onclick: () => logout()
         },
+
         icon('logout'),
+
         el('span', {
           class: 'label',
           text: 'Sair da conta'
@@ -215,22 +280,36 @@ export function renderShell({ root, title, user, active }) {
     );
   }
 
+  // ========================================
   // ÁREA PRINCIPAL
+  // ========================================
+
   const content = el('div', {
     class: 'main'
   });
 
+  // ========================================
   // CABEÇALHO
-  const menuButton = el('button', {
-    class: 'icon-btn menu-btn',
-    type: 'button',
-    title: 'Abrir menu',
-    'aria-label': 'Abrir menu'
-  }, icon('menu'));
+  // ========================================
+
+  const menuButton = el(
+    'button',
+    {
+      class: 'icon-btn menu-btn',
+      type: 'button',
+      title: 'Abrir menu',
+      'aria-label': 'Abrir menu'
+    },
+    icon('menu')
+  );
 
   menuButton.addEventListener('click', () => {
     shell.classList.toggle('open');
   });
+
+  // ========================================
+  // BOTÃO DE TEMA
+  // ========================================
 
   const themeButton = el('button', {
     class: 'icon-btn',
@@ -252,11 +331,20 @@ export function renderShell({ root, title, user, active }) {
     updateThemeIcon();
   });
 
+  // ========================================
+  // TOPBAR
+  // ========================================
+
   const topbar = el(
     'header',
     { class: 'topbar' },
+
     menuButton,
-    el('h1', { text: title }),
+
+    el('h1', {
+      text: title
+    }),
+
     themeButton
   );
 
@@ -279,6 +367,10 @@ export function renderShell({ root, title, user, active }) {
   }
 
   content.append(topbar);
+
+  // ========================================
+  // MONTAGEM FINAL
+  // ========================================
 
   shell.append(sidebar, content);
 
