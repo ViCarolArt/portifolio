@@ -98,7 +98,7 @@ const NAV = [
     group: 'Portfólio',
     items: [
       ['Projetos', 'folder', null],
-      ['Projeto Integrador', 'code', null],
+      ['Projeto Integrador', 'code', '/pi.html'],
       ['Artigos científicos', 'file', null],
       ['Cursos e conhecimentos', 'book', null],
       ['Blog', 'file', null]
