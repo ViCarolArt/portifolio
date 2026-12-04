@@ -4,7 +4,7 @@ import { toggleTheme, currentTheme } from '../core/theme.js';
 import { logout } from '../core/session.js';
 
 // ==========================================
-// ÍCONES
+// 1. ÍCONES
 // ==========================================
 
 const ICONS = {
@@ -40,13 +40,15 @@ const ICONS = {
 
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
 
+  close: '<path d="m18 6-12 12M6 6l12 12"/>',
+
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
 
   github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'
 };
 
 // ==========================================
-// FUNÇÃO DOS ÍCONES
+// 2. FUNÇÃO DOS ÍCONES
 // ==========================================
 
 function icon(name) {
@@ -63,6 +65,7 @@ function icon(name) {
   svg.setAttribute('stroke-width', '1.8');
   svg.setAttribute('stroke-linecap', 'round');
   svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
 
   svg.innerHTML = ICONS[name] || ICONS.file;
 
@@ -70,8 +73,11 @@ function icon(name) {
 }
 
 // ==========================================
-// MENU LATERAL
+// 3. NAVEGAÇÃO
 // ==========================================
+
+// Somente páginas existentes no projeto recebem links.
+// Páginas ainda não implementadas ficam como "Em breve".
 
 const NAV = [
   {
@@ -86,7 +92,6 @@ const NAV = [
   {
     group: 'Vida acadêmica',
     items: [
-      ['Formação acadêmica', 'book', '/formacao'],
       ['Matérias', 'bookOpen', '/materias'],
       ['Aulas', 'file', null],
       ['Atividades', 'calendar', null],
@@ -98,7 +103,7 @@ const NAV = [
     group: 'Portfólio',
     items: [
       ['Projetos', 'folder', null],
-      ['Projeto Integrador', 'code', '/pi.html'],
+      ['Projeto Integrador', 'code', null],
       ['Artigos científicos', 'file', null],
       ['Cursos e conhecimentos', 'book', null],
       ['Blog', 'file', null]
@@ -125,19 +130,22 @@ const NAV = [
     group: 'Outros',
     items: [
       ['Contato', 'mail', null],
-      ['Configurações', 'settings', null]
+      ['Configurações', 'settings', null],
+      ['Painel administrativo', 'chart', '/admin']
     ]
   }
 ];
 
 // ==========================================
-// CRIAR ITEM DO MENU
+// 4. CRIAR ITEM DO MENU
 // ==========================================
 
-function createNavItem(item, active) {
+function createNavItem(item, active, closeMenu) {
   const [label, iconName, href] = item;
 
-  const external = href?.startsWith('https://');
+  const external = Boolean(
+    href && /^https:\/\//i.test(href)
+  );
 
   const link = el(href ? 'a' : 'button', {
     class: 'nav-item',
@@ -149,6 +157,8 @@ function createNavItem(item, active) {
 
     'aria-current': href && active === href ? 'page' : null,
     'aria-disabled': href ? null : 'true',
+
+    disabled: !href,
     title: label
   });
 
@@ -168,32 +178,38 @@ function createNavItem(item, active) {
         text: 'Em breve'
       })
     );
+  } else if (!external) {
+    link.addEventListener('click', closeMenu);
   }
 
   return link;
 }
 
 // ==========================================
-// ESTRUTURA PRINCIPAL
+// 5. ESTRUTURA PRINCIPAL
 // ==========================================
 
 export function renderShell({ root, title, user, active }) {
+
   if (!root) {
     throw new Error('Elemento #root não encontrado.');
   }
 
+  // Estrutura geral
   const shell = el('div', {
     class: 'shell'
   });
 
   // ========================================
-  // MENU LATERAL
+  // 6. MENU LATERAL
   // ========================================
 
   const sidebar = el('aside', {
-    class: 'sidebar'
+    class: 'sidebar',
+    'aria-label': 'Menu principal'
   });
 
+  // Marca / logotipo
   const brand = el(
     'div',
     { class: 'brand' },
@@ -222,10 +238,11 @@ export function renderShell({ root, title, user, active }) {
   sidebar.append(brand);
 
   // ========================================
-  // GRUPOS DO MENU
+  // 7. GRUPOS DE NAVEGAÇÃO
   // ========================================
 
   NAV.forEach(section => {
+
     sidebar.append(
       el('div', {
         class: 'group',
@@ -234,12 +251,22 @@ export function renderShell({ root, title, user, active }) {
     );
 
     section.items.forEach(item => {
-      sidebar.append(createNavItem(item, active));
+
+      sidebar.append(
+        createNavItem(item, active, () => {
+          shell.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.setAttribute('aria-label', 'Abrir menu');
+          menuButton.replaceChildren(icon('menu'));
+        })
+      );
+
     });
+
   });
 
   // ========================================
-  // ÁREA INFERIOR DO MENU
+  // 8. ESPAÇAMENTO DO MENU
   // ========================================
 
   sidebar.append(
@@ -248,40 +275,88 @@ export function renderShell({ root, title, user, active }) {
     })
   );
 
+  // ========================================
+  // 9. INFORMAÇÕES DA CONTA
+  // ========================================
+
   if (user) {
-    const userName = user.nome || user.email || 'Usuário';
+
+    const userName =
+      user.nome ||
+      user.email ||
+      'Usuário';
 
     sidebar.append(
       el('div', {
         class: 'group',
         text: 'Conta'
-      }),
+      })
+    );
 
-      el('div', {
-        class: 'nav-item',
-        text: userName
-      }),
-
+    sidebar.append(
       el(
-        'button',
+        'div',
         {
-          class: 'nav-item',
-          type: 'button',
-          onclick: () => logout()
+          class: 'nav-item account-item',
+          title: userName
         },
 
-        icon('logout'),
+        el('span', {
+          class: 'account-avatar',
+          text: userName.charAt(0).toUpperCase()
+        }),
 
         el('span', {
           class: 'label',
-          text: 'Sair da conta'
+          text: userName
         })
       )
     );
+
+    const logoutButton = el(
+      'button',
+      {
+        class: 'nav-item logout-btn',
+        type: 'button',
+        title: 'Sair da conta',
+        'aria-label': 'Sair da conta'
+      },
+
+      icon('logout'),
+
+      el('span', {
+        class: 'label',
+        text: 'Sair da conta'
+      })
+    );
+
+    logoutButton.addEventListener('click', () => {
+      logout();
+    });
+
+    sidebar.append(logoutButton);
+
+  } else {
+
+    sidebar.append(
+      el('a', {
+        class: 'nav-item',
+        href: '/login',
+        title: 'Entrar'
+      },
+
+      icon('user'),
+
+      el('span', {
+        class: 'label',
+        text: 'Entrar / Cadastrar'
+      }))
+    );
+
   }
 
   // ========================================
-  // ÁREA PRINCIPAL
+  // 10. ÁREA PRINCIPAL
   // ========================================
 
   const content = el('div', {
@@ -289,7 +364,7 @@ export function renderShell({ root, title, user, active }) {
   });
 
   // ========================================
-  // CABEÇALHO
+  // 11. BOTÃO DO MENU MOBILE
   // ========================================
 
   const menuButton = el(
@@ -298,17 +373,40 @@ export function renderShell({ root, title, user, active }) {
       class: 'icon-btn menu-btn',
       type: 'button',
       title: 'Abrir menu',
-      'aria-label': 'Abrir menu'
+      'aria-label': 'Abrir menu',
+      'aria-expanded': 'false'
     },
+
     icon('menu')
   );
 
   menuButton.addEventListener('click', () => {
-    shell.classList.toggle('open');
+
+    const isOpen = shell.classList.toggle('open');
+
+    menuButton.setAttribute(
+      'aria-expanded',
+      String(isOpen)
+    );
+
+    menuButton.setAttribute(
+      'aria-label',
+      isOpen ? 'Fechar menu' : 'Abrir menu'
+    );
+
+    menuButton.setAttribute(
+      'title',
+      isOpen ? 'Fechar menu' : 'Abrir menu'
+    );
+
+    menuButton.replaceChildren(
+      icon(isOpen ? 'close' : 'menu')
+    );
+
   });
 
   // ========================================
-  // BOTÃO DE TEMA
+  // 12. BOTÃO DE TEMA
   // ========================================
 
   const themeButton = el('button', {
@@ -319,38 +417,76 @@ export function renderShell({ root, title, user, active }) {
   });
 
   function updateThemeIcon() {
+
+    const theme = currentTheme();
+
     themeButton.replaceChildren(
-      icon(currentTheme() === 'dark' ? 'sun' : 'moon')
+      icon(theme === 'dark' ? 'sun' : 'moon')
     );
+
+    themeButton.setAttribute(
+      'aria-label',
+      theme === 'dark'
+        ? 'Ativar tema claro'
+        : 'Ativar tema escuro'
+    );
+
+    themeButton.setAttribute(
+      'title',
+      theme === 'dark'
+        ? 'Ativar tema claro'
+        : 'Ativar tema escuro'
+    );
+
   }
 
   updateThemeIcon();
 
   themeButton.addEventListener('click', async () => {
-    await toggleTheme(Boolean(user));
-    updateThemeIcon();
+
+    themeButton.disabled = true;
+
+    try {
+
+      await toggleTheme(Boolean(user));
+
+      updateThemeIcon();
+
+    } finally {
+
+      themeButton.disabled = false;
+
+    }
+
   });
 
   // ========================================
-  // TOPBAR
+  // 13. TOPBAR
   // ========================================
 
   const topbar = el(
     'header',
-    { class: 'topbar' },
+    {
+      class: 'topbar'
+    },
 
     menuButton,
 
     el('h1', {
-      text: title
+      text: title || 'Meu espaço'
     }),
 
     themeButton
   );
 
+  // ========================================
+  // 14. AVATAR DO USUÁRIO
+  // ========================================
+
   if (user) {
-    const initials = (user.nome || 'VC')
-      .split(' ')
+
+    const initials = (user.nome || user.email || 'VC')
+      .split(/[\s@._-]+/)
       .filter(Boolean)
       .slice(0, 2)
       .map(part => part[0])
@@ -360,21 +496,27 @@ export function renderShell({ root, title, user, active }) {
     topbar.append(
       el('div', {
         class: 'avatar',
-        title: user.nome || 'Usuário',
+        title: user.nome || user.email || 'Usuário',
         text: initials
       })
     );
+
   }
+
+  // ========================================
+  // 15. MONTAGEM FINAL
+  // ========================================
 
   content.append(topbar);
 
-  // ========================================
-  // MONTAGEM FINAL
-  // ========================================
+  shell.append(
+    sidebar,
+    content
+  );
 
-  shell.append(sidebar, content);
-
+  // Substitui o conteúdo anterior do root
   root.replaceChildren(shell);
 
+  // Retorna a área onde cada página adicionará seu conteúdo
   return content;
 }
