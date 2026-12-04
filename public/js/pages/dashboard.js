@@ -5,7 +5,17 @@ import { el } from '../core/dom.js';
 import { toggleTheme, currentTheme } from '../core/theme.js';
 
 // ==========================================
-// USUÁRIO
+// ELEMENTO PRINCIPAL
+// ==========================================
+
+const root = document.getElementById('root');
+
+if (!root) {
+  throw new Error('Elemento #root não encontrado.');
+}
+
+// ==========================================
+// AUTENTICAÇÃO
 // ==========================================
 
 let user = null;
@@ -13,7 +23,12 @@ let user = null;
 try {
   user = await getUser();
 } catch (error) {
-  console.error('Erro ao carregar usuário:', error);
+  console.error('Erro ao verificar autenticação:', error);
+}
+
+if (!user) {
+  window.location.replace('/login');
+  throw new Error('Acesso ao dashboard requer autenticação.');
 }
 
 // ==========================================
@@ -25,6 +40,7 @@ const themeBtn = el('button', {
   type: 'button',
   title: 'Alternar tema',
   'aria-label': 'Alternar tema',
+
   onClick: () => {
     toggleTheme();
     updateThemeIcon();
@@ -35,10 +51,13 @@ function updateThemeIcon() {
   const dark = currentTheme() === 'dark';
 
   themeBtn.textContent = dark ? '☀️' : '🌙';
+
   themeBtn.setAttribute(
     'aria-label',
     dark ? 'Ativar tema claro' : 'Ativar tema escuro'
   );
+
+  themeBtn.title = dark ? 'Ativar tema claro' : 'Ativar tema escuro';
 }
 
 updateThemeIcon();
@@ -58,9 +77,20 @@ try {
 
   if (response) {
     statsData = {
-      materias: response.materias ?? response.totalMaterias ?? 0,
-      aulas: response.aulas ?? response.totalAulas ?? 0,
-      atividades: response.atividades ?? response.totalAtividades ?? 0
+      materias:
+        response.materias ??
+        response.totalMaterias ??
+        0,
+
+      aulas:
+        response.aulas ??
+        response.totalAulas ??
+        0,
+
+      atividades:
+        response.atividades ??
+        response.totalAtividades ??
+        0
     };
   }
 } catch (error) {
@@ -68,7 +98,7 @@ try {
 }
 
 // ==========================================
-// NAVEGAÇÃO
+// CABEÇALHO E NAVEGAÇÃO
 // ==========================================
 
 const navigation = el(
@@ -79,10 +109,17 @@ const navigation = el(
     'a',
     {
       class: 'brand',
-      href: '/dashboard'
+      href: '/'
     },
-    el('span', { class: 'brand-mark', text: 'V' }),
-    el('span', { text: 'Vitória Caroline' })
+
+    el('span', {
+      class: 'brand-mark',
+      text: 'V'
+    }),
+
+    el('span', {
+      text: 'Vitória Caroline'
+    })
   ),
 
   el(
@@ -90,8 +127,7 @@ const navigation = el(
     { class: 'home-nav' },
 
     el('a', {
-      href: '/dashboard',
-      class: 'active',
+      href: '/',
       text: 'Início'
     }),
 
@@ -122,17 +158,11 @@ const navigation = el(
 
     themeBtn,
 
-    user
-      ? el('a', {
-          class: 'home-login',
-          href: '/painel',
-          text: 'Meu painel'
-        })
-      : el('a', {
-          class: 'home-login',
-          href: '/login',
-          text: 'Entrar'
-        })
+    el('a', {
+      class: 'home-login active',
+      href: '/dashboard',
+      text: 'Meu painel'
+    })
   )
 );
 
@@ -143,6 +173,7 @@ const navigation = el(
 const profileImage = el('img', {
   src: '/assets/foto-perfil.jpeg',
   alt: 'Foto de perfil de Vitória Caroline',
+
   onError: (event) => {
     event.currentTarget.style.display = 'none';
   }
@@ -162,19 +193,27 @@ const hero = el(
 
     el('span', {
       class: 'hero-tag',
-      text: 'ESTUDANTE DE DSM · FATEC'
+      text: 'ÁREA DO USUÁRIO · DSM FATEC'
     }),
 
     el(
       'h1',
       {},
-      'Transformando ideias em ',
-      el('em', { text: 'experiências digitais' })
+
+      'Bem-vinda de volta, ',
+
+      el('em', {
+        text: user.nome || user.name || 'estudante'
+      }),
+
+      '!'
     ),
 
     el('p', {
       class: 'hero-description',
-      text: 'Sou estudante de Desenvolvimento de Software Multiplataforma, apaixonada por tecnologia, criatividade e desenvolvimento de soluções digitais. Estou sempre aprendendo, explorando novas possibilidades e transformando conhecimentos em projetos.'
+
+      text:
+        'Este é o seu espaço de organização acadêmica. Acompanhe suas matérias, aulas, atividades e continue construindo sua trajetória de aprendizado.'
     }),
 
     el(
@@ -184,19 +223,19 @@ const hero = el(
       el('a', {
         class: 'button-primary',
         href: '/materias',
-        text: 'Conheça meus estudos'
+        text: 'Acessar minhas matérias'
       }),
 
       el('a', {
         class: 'button-secondary',
         href: '/sobre-mim',
-        text: 'Sobre mim'
+        text: 'Meu perfil'
       })
     ),
 
     el('div', {
       class: 'hero-caption',
-      text: 'Tecnologia · Criatividade · Aprendizado'
+      text: 'Organização · Conhecimento · Evolução'
     })
   ),
 
@@ -213,13 +252,13 @@ const hero = el(
 
     el('span', {
       class: 'photo-note',
-      text: 'Criando meu próprio caminho ✦'
+      text: 'Seu caminho, suas conquistas ✦'
     })
   )
 );
 
 // ==========================================
-// ESTATÍSTICAS
+// CRIAÇÃO DAS ESTATÍSTICAS
 // ==========================================
 
 function createStat(number, label, symbol) {
@@ -244,6 +283,10 @@ function createStat(number, label, symbol) {
   );
 }
 
+// ==========================================
+// SEÇÃO DE ESTATÍSTICAS
+// ==========================================
+
 const stats = el(
   'section',
   { class: 'stats-section' },
@@ -254,15 +297,15 @@ const stats = el(
 
     el('span', {
       class: 'section-eyebrow',
-      text: 'MINHA JORNADA'
+      text: 'MEU DESEMPENHO'
     }),
 
     el('h2', {
-      text: 'Um pouco sobre meus estudos'
+      text: 'Acompanhe sua jornada'
     }),
 
     el('p', {
-      text: 'Acompanhe minha trajetória acadêmica e meus conteúdos.'
+      text: 'Veja um resumo dos seus conteúdos acadêmicos.'
     })
   ),
 
@@ -271,7 +314,9 @@ const stats = el(
     { class: 'stats-grid' },
 
     createStat(statsData.materias, 'Matérias', '📚'),
+
     createStat(statsData.aulas, 'Aulas', '💻'),
+
     createStat(statsData.atividades, 'Atividades', '✦')
   )
 );
@@ -290,15 +335,15 @@ const highlights = el(
 
     el('span', {
       class: 'section-eyebrow',
-      text: 'EXPLORE'
+      text: 'ACESSO RÁPIDO'
     }),
 
     el('h2', {
-      text: 'Conheça meu universo'
+      text: 'O que deseja fazer?'
     }),
 
     el('p', {
-      text: 'Um espaço para reunir meus estudos, experiências e projetos.'
+      text: 'Acesse rapidamente as principais áreas do seu painel.'
     })
   ),
 
@@ -308,59 +353,77 @@ const highlights = el(
 
     el(
       'a',
-      { class: 'highlight-card', href: '/materias' },
+      {
+        class: 'highlight-card',
+        href: '/materias'
+      },
 
       el('span', {
         class: 'highlight-icon',
         text: '📖'
       }),
 
-      el('h3', { text: 'Vida acadêmica' }),
+      el('h3', {
+        text: 'Minhas matérias'
+      }),
 
       el('p', {
-        text: 'Matérias, aulas, atividades e conteúdos da graduação em DSM.'
+        text:
+          'Consulte suas disciplinas, conteúdos e materiais de estudo.'
       }),
 
       el('span', {
         class: 'highlight-link',
-        text: 'Explorar matérias →'
+        text: 'Acessar matérias →'
       })
     ),
 
     el(
       'a',
-      { class: 'highlight-card', href: '/sobre-mim' },
+      {
+        class: 'highlight-card',
+        href: '/eventos'
+      },
 
       el('span', {
         class: 'highlight-icon',
         text: '🌷'
       }),
 
-      el('h3', { text: 'Sobre mim' }),
+      el('h3', {
+        text: 'Eventos'
+      }),
 
       el('p', {
-        text: 'Minha história, criatividade, experiências e interesses.'
+        text:
+          'Acompanhe eventos, experiências e atividades importantes.'
       }),
 
       el('span', {
         class: 'highlight-link',
-        text: 'Conhecer minha história →'
+        text: 'Ver eventos →'
       })
     ),
 
     el(
       'a',
-      { class: 'highlight-card', href: '/formacao' },
+      {
+        class: 'highlight-card',
+        href: '/formacao'
+      },
 
       el('span', {
         class: 'highlight-icon',
         text: '🎓'
       }),
 
-      el('h3', { text: 'Formação' }),
+      el('h3', {
+        text: 'Formação'
+      }),
 
       el('p', {
-        text: 'Minha trajetória educacional e meus objetivos profissionais.'
+        text:
+          'Consulte sua trajetória educacional e seus objetivos profissionais.'
       }),
 
       el('span', {
@@ -418,7 +481,7 @@ const footer = el(
 
   el('p', {
     class: 'footer-copy',
-    text: '© 2026 · Portfólio acadêmico e profissional'
+    text: '© 2026 · Painel acadêmico e profissional'
   })
 );
 
@@ -426,18 +489,13 @@ const footer = el(
 // RENDERIZAÇÃO
 // ==========================================
 
-const root = document.getElementById('root');
-
-if (!root) {
-  throw new Error('Elemento #root não encontrado.');
-}
-
 root.replaceChildren(
   navigation,
 
   el(
     'main',
     { class: 'home-main' },
+
     hero,
     stats,
     highlights
