@@ -1,4 +1,3 @@
-
 import { api } from '../core/api.js';
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
@@ -190,100 +189,7 @@ const hero = el(
 );
 
 // ==========================================
-// 6. REDES PROFISSIONAIS
-// ==========================================
-
-const socialLinks = el(
-  'section',
-  {
-    class: 'social-section',
-    'aria-label': 'Redes profissionais'
-  },
-
-  el('span', {
-    class: 'kicker',
-    text: 'CONECTE-SE COMIGO'
-  }),
-
-  el('h2', {
-    text: 'Vamos nos conectar?'
-  }),
-
-  el('p', {
-    class: 'social-description',
-    text: 'Acompanhe minha trajetória profissional, meus estudos e meus projetos de desenvolvimento.'
-  }),
-
-  el(
-    'div',
-    { class: 'social-links' },
-
-    // LINKEDIN
-    el(
-      'a',
-      {
-        class: 'social-card linkedin-card',
-        href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        'aria-label': 'Acessar meu LinkedIn'
-      },
-
-      el('span', {
-        class: 'social-icon',
-        text: 'in'
-      }),
-
-      el('span', {
-        class: 'social-name',
-        text: 'LinkedIn'
-      }),
-
-      el('small', {
-        text: 'Minha trajetória profissional'
-      }),
-
-      el('span', {
-        class: 'social-arrow',
-        text: '↗'
-      })
-    ),
-
-    // GITHUB
-    el(
-      'a',
-      {
-        class: 'social-card github-card',
-        href: 'https://github.com/ViCarolArt',
-        target: '_blank',
-        rel: 'noopener noreferrer',
-        'aria-label': 'Acessar meu GitHub'
-      },
-
-      el('span', {
-        class: 'social-icon',
-        text: '</>'
-      }),
-
-      el('span', {
-        class: 'social-name',
-        text: 'GitHub'
-      }),
-
-      el('small', {
-        text: 'Meus projetos e códigos'
-      }),
-
-      el('span', {
-        class: 'social-arrow',
-        text: '↗'
-      })
-    )
-  )
-);
-
-// ==========================================
-// 7. RODAPÉ E CONTATOS
+// 6. RODAPÉ E CONTATOS
 // ==========================================
 
 const footer = el(
@@ -296,22 +202,22 @@ const footer = el(
   }),
 
   el('a', {
-    href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
+    href: 'https://www.linkedin.com/in/vitoria-caroline',
     target: '_blank',
     rel: 'noopener noreferrer',
     text: 'LinkedIn'
   }),
 
   el('a', {
-    href: 'https://github.com/ViCarolArt',
+    href: 'https://www.instagram.com/vicodegirl',
     target: '_blank',
     rel: 'noopener noreferrer',
-    text: 'GitHub'
+    text: 'Instagram'
   })
 );
 
 // ==========================================
-// 8. RENDERIZAR A PÁGINA INICIAL
+// 7. RENDERIZAR A PÁGINA INICIAL
 // ==========================================
 
 const root = document.getElementById('root');
@@ -329,8 +235,7 @@ root.replaceChildren(
     'main',
     { class: 'landing-main' },
     hero,
-    stats,
-    socialLinks
+    stats
   ),
 
   footer
