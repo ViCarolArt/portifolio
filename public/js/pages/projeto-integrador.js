@@ -4,20 +4,29 @@ import { getUser } from '../core/session.js';
 import { renderShell } from '../components/shell.js';
 
 // ==========================================
-// LINKS E ARQUIVOS DO PROJETO
+// CONFIGURAÇÕES DO PROJETO
 // ==========================================
 
 const PROJETO = {
   nome: 'AMBYDATA',
 
-  titulo: 'Modelo Integrado de Machine Learning para Automação de Processos Industriais',
+  titulo:
+    'Modelo Integrado de Machine Learning para Automação de Processos Industriais',
 
-  documentacao: '/assets/projeto-integrador/documentacao-ambydata.pdf',
+  documentacao:
+    'https://drive.google.com/file/d/14dL1DNygaEWgIWHtC0Vn162CmQPsIPR9/preview',
 
-  apresentacao: '/assets/projeto-integrador/apresentacao-ambydata.pdf',
+  documentacaoLink:
+    'https://drive.google.com/file/d/14dL1DNygaEWgIWHtC0Vn162CmQPsIPR9/view?usp=sharing',
 
-  // Coloque aqui o endereço publicado do site do projeto.
-  site: '',
+  downloadDocumentacao:
+    'https://drive.google.com/uc?export=download&id=14dL1DNygaEWgIWHtC0Vn162CmQPsIPR9',
+
+  apresentacao:
+    'https://canva.link/v2cgav00y7iw754',
+
+  site:
+    'https://portfolio-vitoria-amber.vercel.app/',
 
   descricao:
     'O AMBYDATA é um projeto acadêmico voltado à integração de dados e ao acompanhamento de processos industriais. A proposta utiliza tecnologias de software e Machine Learning para facilitar o monitoramento da produção e apoiar a tomada de decisões.',
@@ -36,7 +45,7 @@ const PROJETO = {
 };
 
 // ==========================================
-// USUÁRIO E SHELL
+// USUÁRIO E ESTRUTURA PRINCIPAL
 // ==========================================
 
 const user = await getUser();
@@ -81,7 +90,7 @@ const hero = el(
     { class: 'pi-hero-tags' },
 
     el('span', { text: 'Projeto Integrador' }),
-    el('span', { text: 'Tecnologia' }),
+    el('span', { text: 'Machine Learning' }),
     el('span', { text: 'Indústria 4.0' })
   )
 );
@@ -89,7 +98,7 @@ const hero = el(
 main.append(hero);
 
 // ==========================================
-// OBJETIVO
+// SOBRE O PROJETO
 // ==========================================
 
 const objetivo = el(
@@ -111,6 +120,7 @@ const objetivo = el(
   })
 );
 
+// Tecnologias
 const tecnologias = el(
   'div',
   { class: 'pi-technologies' },
@@ -159,61 +169,66 @@ const documentacao = el(
   })
 );
 
+// Card da documentação
 const pdfCard = el('article', {
   class: 'pi-material-card'
 });
 
-const pdfInfo = el('div', {
-  class: 'pi-material-info'
-});
+const pdfInfo = el(
+  'div',
+  { class: 'pi-material-info' },
 
-pdfInfo.append(
   el('span', {
     class: 'pi-material-icon',
     text: 'PDF'
   }),
 
-  el('div', {},
+  el(
+    'div',
+    {},
 
     el('h3', {
       text: 'Documentação completa'
     }),
 
     el('p', {
-      text: 'Documento oficial do Projeto Integrador AMBYDATA.'
+      text: 'Documento do Projeto Integrador AMBYDATA.'
     })
   )
 );
 
+// Botões
 const pdfActions = el('div', {
   class: 'pi-material-actions'
 });
 
 const openPdf = el('a', {
   class: 'pi-button pi-button-primary',
-  href: PROJETO.documentacao,
+  href: PROJETO.documentacaoLink,
   target: '_blank',
   rel: 'noopener noreferrer',
-  text: 'Abrir PDF em nova aba'
+  text: 'Abrir documentação'
 });
 
 const downloadPdf = el('a', {
   class: 'pi-button pi-button-secondary',
-  href: PROJETO.documentacao,
-  download: 'documentacao-ambydata.pdf',
-  text: 'Baixar PDF'
+  href: PROJETO.downloadDocumentacao,
+  target: '_blank',
+  rel: 'noopener noreferrer',
+  text: 'Baixar documentação'
 });
 
 pdfActions.append(openPdf, downloadPdf);
 pdfCard.append(pdfInfo, pdfActions);
 
-// Visualizador do PDF
+// Visualizador incorporado do Google Drive
 const pdfViewer = document.createElement('iframe');
 
 pdfViewer.className = 'pi-pdf-viewer';
 pdfViewer.src = PROJETO.documentacao;
 pdfViewer.title = 'Documentação do Projeto Integrador AMBYDATA';
 pdfViewer.loading = 'lazy';
+pdfViewer.setAttribute('allow', 'autoplay');
 
 documentacao.append(pdfCard, pdfViewer);
 main.append(documentacao);
@@ -236,7 +251,7 @@ const apresentacao = el(
   }),
 
   el('p', {
-    text: 'Acesse os slides utilizados para apresentar a proposta e o desenvolvimento do projeto.'
+    text: 'Confira os slides utilizados para apresentar a proposta e o desenvolvimento do projeto.'
   })
 );
 
@@ -254,7 +269,7 @@ const presentationCard = el(
   }),
 
   el('p', {
-    text: 'Consulte os slides da apresentação do Projeto Integrador.'
+    text: 'Acesse a apresentação do Projeto Integrador no Canva.'
   }),
 
   el('a', {
@@ -287,7 +302,7 @@ const siteSection = el(
   }),
 
   el('p', {
-    text: 'Acesse a aplicação desenvolvida para o Projeto Integrador.'
+    text: 'Conheça a aplicação desenvolvida para o Projeto Integrador.'
   })
 );
 
@@ -305,28 +320,32 @@ const siteCard = el(
   }),
 
   el('p', {
-    text: 'Conheça o funcionamento da solução desenvolvida pela equipe.'
+    text: 'Acesse a aplicação e conheça o funcionamento da solução.'
+  }),
+
+  el('a', {
+    class: 'pi-button pi-button-primary',
+    href: PROJETO.site,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: 'Acessar site do projeto'
   })
 );
 
-if (PROJETO.site) {
-  siteCard.append(
-    el('a', {
-      class: 'pi-button pi-button-primary',
-      href: PROJETO.site,
-      target: '_blank',
-      rel: 'noopener noreferrer',
-      text: 'Acessar site do projeto'
-    })
-  );
-} else {
-  siteCard.append(
-    el('span', {
-      class: 'pi-pending',
-      text: 'Adicione o link do site no arquivo projeto-integrador.js'
-    })
-  );
-}
-
 siteSection.append(siteCard);
 main.append(siteSection);
+
+// ==========================================
+// RODAPÉ
+// ==========================================
+
+const footer = el(
+  'footer',
+  { class: 'pi-footer' },
+
+  el('p', {
+    text: 'Projeto Integrador · AMBYDATA · FATEC Indaiatuba'
+  })
+);
+
+main.append(footer);
