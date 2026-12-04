@@ -41,7 +41,7 @@
   max-width: 280px !important;
   height: 340px !important;
   object-fit: cover !important;
-  border-radius: 150px 150px 24px 24px !important; /* Efeito de arco */
+  border-radius: 150px 150px 24px 24px !important;
   border: 6px solid rgba(236, 72, 153, 0.2) !important;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15) !important;
   justify-self: center !important;
@@ -67,7 +67,24 @@
   margin-bottom: 40px;
 }
 
-/* --- Botões do Hero --- */
+/* ==========================================
+   CORREÇÃO DAS IMAGENS DOS CARDS DO SOBRE MIM
+========================================== */
+
+/* Limita o tamanho das imagens dentro dos cards (ex: fotos da cidade, bandeiras) */
+.about-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+
+/* ==========================================
+   ESTILOS DO DASHBOARD (CARDS E BOTÕES)
+========================================== */
+
 .about-hero .btn {
   display: inline-flex;
   align-items: center;
@@ -100,11 +117,7 @@
   color: #ec4899;
 }
 
-/* ==========================================
-   MELHORIAS DO DASHBOARD (IHC)
-========================================== */
-
-/* --- Cartões de Estatísticas --- */
+/* --- Cartões de Estatísticas (Dashboard) --- */
 .stat-card {
   align-items: flex-start !important;
   text-align: left !important;
@@ -148,7 +161,7 @@
   margin: 0 !important;
 }
 
-/* --- Cartões de Acesso Rápido --- */
+/* --- Cartões de Acesso Rápido (Dashboard) --- */
 .shortcut-card {
   display: flex;
   flex-direction: column;
@@ -235,7 +248,7 @@
   }
 
   .about-grid {
-    grid-template-columns: 1fr; /* Uma coluna só no celular */
+    grid-template-columns: 1fr; 
   }
 
   .about-hero .btn {
