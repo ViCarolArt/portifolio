@@ -77,7 +77,7 @@ async function init() {
     });
 
   // ==========================================
-  // 3. NAVEGAÇÃO (CORRIGIDA)
+  // 3. NAVEGAÇÃO
   // ==========================================
 
   const navigation = el(
@@ -86,16 +86,11 @@ async function init() {
       class: 'nv',
       'aria-label': 'Navegação principal'
     },
-
-    // Título na esquerda
     el('span', {
       class: 'lg',
       text: 'Vitória Caroline'
     }),
-
     themeBtn,
-
-    // Botão na direita
     user
       ? el('a', {
           class: 'btn primary',
@@ -145,67 +140,46 @@ async function init() {
       class: 'hr landing-hero',
       'aria-label': 'Apresentação'
     },
-
     el(
       'div',
       {},
-
       el('span', {
         class: 'kicker',
         text: 'Olá, eu sou Vitória Caroline'
       }),
-
       el(
         'h1',
         {},
         'Transformando ideias em ',
-        el('em', {
-          text: 'experiências'
-        }),
+        el('em', { text: 'experiências' }),
         ' digitais'
       ),
-
       el('p', {
         class: 'lead',
         text: 'Estudante de tecnologia, apaixonada por desenvolvimento de software, criatividade, inovação e aprendizado contínuo.'
       }),
-
       el(
         'div',
         { class: 'actions' },
-
         el('a', {
           class: 'btn primary',
           href: '/materias',
           text: 'Ver minhas matérias'
         }),
-
-        // ===== NOVO BOTÃO DO CALENDÁRIO =====
         el('a', {
           class: 'btn',
           href: '/calendario.html',
           text: 'Calendário Acadêmico'
         }),
-        // ====================================
-
-        // ===== BOTÃO COM A PATA (CORRIGIDO) =====
+        // ===== BOTÃO COM A PATA (VIA CSS) =====
         el('a', {
-          class: 'btn',
+          class: 'btn btn-paw',
           href: '/sobre-mim',
-          style: 'display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;'
-        },
-          'Conheça minha história',
-          el('img', {
-            src: '/assets/logo/pata.png',
-            alt: 'Pata de urso',
-            class: 'paw-icon',
-            style: 'width: 20px !important; height: 20px !important; max-width: 20px !important; max-height: 20px !important; object-fit: contain; flex-shrink: 0;'
-          })
-        )
-        // ========================================
+          text: 'Conheça minha história'
+        })
+        // ======================================
       )
     ),
-
     photoFrame
   );
 
@@ -216,19 +190,16 @@ async function init() {
   const footer = el(
     'footer',
     { class: 'contact' },
-
     el('a', {
       href: 'mailto:carolineestudando@gmail.com',
       text: 'carolineestudando@gmail.com'
     }),
-
     el('a', {
       href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
       target: '_blank',
       rel: 'noopener noreferrer',
       text: 'LinkedIn'
     }),
-
     el('a', {
       href: 'https://github.com/ViCarolArt',
       target: '_blank',
@@ -245,14 +216,12 @@ async function init() {
 
   root.replaceChildren(
     navigation,
-
     el(
       'main',
       { class: 'landing-main' },
       hero,
       stats
     ),
-
     footer
   );
 }
