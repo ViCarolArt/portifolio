@@ -4,6 +4,7 @@ const Subject = require('../models/Subject');
 const Class = require('../models/Class');
 const Activity = require('../models/Activity');
 const { ApiError, asyncHandler } = require('../utils');
+const bcrypt = require('bcryptjs'); // Importação necessária para criptografar a senha
 
 // ---- Dashboard
 const stats = asyncHandler(async (_req, res) => {
@@ -64,68 +65,71 @@ const setUserStatus = asyncHandler(async (req, res) => {
   res.json(user);
 });
 
-// ---- Solicitações de professores (somente ADMIN)
+// ---- Gerenciamento de Usuários (NOVAS FUNÇÕES)
 
-// Lista TODOS os professores (independente do status, para o admin gerenciar)
+// Alterar senha de um usuário
+const updateUserPassword = asyncHandler(async (req, res) => {
+  const { password } = req.body;
+
+  if (!password || password.length < 6) {
+    throw new ApiError(400, 'A senha deve ter pelo menos 6 caracteres.');
+  }
+
+  const user = await User.findById(req.params.id);
+
+  if (!user) {
+    throw new ApiError(404, 'Usuário não encontrado.');
+  }
+
+  // Gera o hash da nova senha
+  const salt = await bcrypt.genSalt(10);
+  user.passwordHash = await bcrypt.hash(password, salt);
+
+  await user.save();
+
+  res.json({ mensagem: 'Senha atualizada com sucesso.' });
+});
+
+// Excluir um usuário
+const deleteUser = asyncHandler(async (req, res) => {
+  const user = await User.findById(req.params.id);
+
+  if (!user) {
+    throw new ApiError(404, 'Usuário não encontrado.');
+  }
+
+  if (user.role === 'ADMIN') {
+    throw new ApiError(400, 'A conta de administradora não pode ser apagada.');
+  }
+
+  await user.deleteOne();
+  res.json({ mensagem: 'Usuário apagado com sucesso.' });
+});
+
+// ---- Solicitações de professores (Mantido caso queira usar no futuro)
 const listPendingTeachers = asyncHandler(async (_req, res) => {
-  const professores = await User.find({
-    role: 'TEACHER',
-    // Removemos o filtro de status para listar todos os professores
-  }).sort({ createdAt: -1 });
-
+  const professores = await User.find({ role: 'TEACHER' }).sort({ createdAt: -1 });
   res.json({ itens: professores });
 });
 
-// Aprova um professor
 const approveTeacher = asyncHandler(async (req, res) => {
   const professor = await User.findOneAndUpdate(
-    {
-      _id: req.params.id,
-      role: 'TEACHER',
-    },
-    {
-      $set: { status: 'active' }, // <-- Forçando minúsculo para bater com o banco
-    },
-    {
-      new: true,
-      runValidators: true,
-    }
+    { _id: req.params.id, role: 'TEACHER' },
+    { $set: { status: 'active' } },
+    { new: true, runValidators: true }
   );
-
-  if (!professor) {
-    throw new ApiError(404, 'Professor não encontrado.');
-  }
-
-  res.json({
-    mensagem: 'Professor aprovado com sucesso!',
-    professor,
-  });
+  if (!professor) throw new ApiError(404, 'Professor não encontrado.');
+  res.json({ mensagem: 'Professor aprovado!', professor });
 });
 
-// Recusa um professor sem apagar o cadastro
 const rejectTeacher = asyncHandler(async (req, res) => {
   const professor = await User.findOneAndUpdate(
-    {
-      _id: req.params.id,
-      role: 'TEACHER',
-    },
-    {
-      $set: { status: 'blocked' }, // <-- Forçando minúsculo
-    },
-    {
-      new: true,
-      runValidators: true,
-    }
+    { _id: req.params.id, role: 'TEACHER' },
+    { $set: { status: 'blocked' } },
+    { new: true, runValidators: true }
   );
-
-  if (!professor) {
-    throw new ApiError(404, 'Professor não encontrado.');
-  }
-
-  res.json({
-    mensagem: 'Solicitação recusada.',
-    professor,
-  });
+  if (!professor) throw new ApiError(404, 'Professor não encontrado.');
+  res.json({ mensagem: 'Solicitação recusada.', professor });
 });
 
 // ---- Agenda pessoal
@@ -194,6 +198,8 @@ module.exports = {
   stats,
   listUsers,
   setUserStatus,
+  updateUserPassword, // <-- Exportado
+  deleteUser,         // <-- Exportado
   listPendingTeachers,
   approveTeacher,
   rejectTeacher,
