@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendário Acadêmico · Vitória Caroline</title>
+  
+  <!-- Favicon (a pata que adicionamos) -->
+  <link rel="icon" type="image/png" href="/assets/logo/pata.png">
+  
+  <!-- Fontes e CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+  
+  <!-- CSS específico desta página -->
+  <style>
+    .calendar-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      font-family: 'DM Sans', sans-serif;
+    }
+    
+    .calendar-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .calendar-header h1 {
+      font-size: 2.5rem;
+      color: var(--text-primary, #fff);
+      margin-bottom: 10px;
+    }
+    
+    .calendar-header p {
+      color: var(--text-secondary, #aaa);
+      font-size: 1.1rem;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .calendar-card {
+      background: var(--bg-card, #2a2a2a);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      border: 1px solid var(--border-color, #444);
+    }
+
+    .calendar-card h2 {
+      color: #ff477e; /* Cor rosa do seu tema */
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+    }
+
+    .calendar-card ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 30px;
+    }
+
+    .calendar-card li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color, #444);
+      color: var(--text-primary, #eee);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .calendar-card li:last-child {
+      border-bottom: none;
+    }
+
+    .calendar-card li strong {
+      color: #ff477e;
+      min-width: 80px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #ff477e;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.3s;
+    }
+
+    .btn-download:hover {
+      background-color: #e03a6b;
+    }
+
+    .coming-soon {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--bg-card, #2a2a2a);
+      border-radius: 16px;
+      border: 2px dashed var(--border-color, #444);
+    }
+
+    .coming-soon h3 {
+      color: var(--text-secondary, #aaa);
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="root">
+    <!-- O JavaScript vai renderizar o conteúdo aqui -->
+    <noscript>Ative o JavaScript para usar o portal.</noscript>
+  </div>
+  
+  <!-- Script que vai carregar o conteúdo da página -->
+  <script type="module" src="/js/pages/calendario.js"></script>
+</body>
+</html>
