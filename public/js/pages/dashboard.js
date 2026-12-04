@@ -1,6 +1,6 @@
 
 import { api } from '../core/api.js';
-import { getUser } from '../core/session.js';
+import { getUser, logout } from '../core/session.js';
 import { el } from '../core/dom.js';
 import { toggleTheme, currentTheme } from '../core/theme.js';
 
@@ -105,6 +105,7 @@ const navigation = el(
   'header',
   { class: 'home-header' },
 
+  // LOGO
   el(
     'a',
     {
@@ -122,6 +123,7 @@ const navigation = el(
     })
   ),
 
+  // MENU
   el(
     'nav',
     { class: 'home-nav' },
@@ -152,6 +154,7 @@ const navigation = el(
     })
   ),
 
+  // AÇÕES DO CABEÇALHO
   el(
     'div',
     { class: 'header-actions' },
@@ -162,6 +165,22 @@ const navigation = el(
       class: 'home-login active',
       href: '/dashboard',
       text: 'Meu painel'
+    }),
+
+    el('button', {
+      class: 'home-login',
+      type: 'button',
+      text: 'Sair',
+      title: 'Encerrar sessão',
+
+      onClick: async () => {
+        try {
+          await logout();
+        } catch (error) {
+          console.error('Erro ao sair da conta:', error);
+          alert('Não foi possível encerrar a sessão.');
+        }
+      }
     })
   )
 );
@@ -351,6 +370,7 @@ const highlights = el(
     'div',
     { class: 'highlights-grid' },
 
+    // MINHAS MATÉRIAS
     el(
       'a',
       {
@@ -378,6 +398,7 @@ const highlights = el(
       })
     ),
 
+    // EVENTOS
     el(
       'a',
       {
@@ -405,6 +426,7 @@ const highlights = el(
       })
     ),
 
+    // FORMAÇÃO
     el(
       'a',
       {
