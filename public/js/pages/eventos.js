@@ -13,9 +13,9 @@ const eventos = [
     titulo: 'VISITA NA YPÊ',
     data: '20/06/2024',
     categoria: 'Visita técnica',
-    resumo: 'Na FIEC, os cursos Técnico de Administração realizaram uma visita na fábrica da Ypê.',
+    resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à fábrica da Ypê.',
     avaliacao: 'Foi muito divertido e ganhamos várias lembranças.',
-    imagem: '/assets/eventos/visita-ype.jpg',
+    imagem: '/eventos/ype.jpeg',
     link: ''
   },
   {
@@ -25,7 +25,7 @@ const eventos = [
     categoria: 'Evento acadêmico',
     resumo: 'No FIEC Portas Abertas, colocamos em prática nosso TCC e apresentamos nossa cafeteria COFFEE GEEK.',
     avaliacao: 'Foi muito divertido e lucramos bastante.',
-    imagem: '/assets/eventos/fiec-portas-abertas.jpg',
+    imagem: '/eventos/fiec.png',
     link: 'https://canva.link/k3iialppi8vw09h'
   },
   {
@@ -35,7 +35,7 @@ const eventos = [
     categoria: 'Hackathon',
     resumo: 'Os cursos matutinos foram mesclados e divididos em pequenos grupos. Cada grupo recebeu um tema de um setor público, pesquisou o problema e desenvolveu um sistema para auxiliar em desafios do dia a dia.',
     avaliacao: 'Foi divertido trabalhar com outros cursos, com pessoas com interesses e divisões diferentes do nosso de DSM.',
-    imagem: '/assets/eventos/hackathon-fatec.jpg',
+    imagem: '/eventos/hackton.jpeg',
     link: ''
   },
   {
@@ -45,7 +45,7 @@ const eventos = [
     categoria: 'Empreendedorismo',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à Feira de Empreendedorismo SEBRAE, onde conhecemos diversas empresas de diferentes ramos.',
     avaliacao: 'Foi muito divertido, por ser uma feira organizada pelo SEBRAE, com recepção calorosa, divertida e uma gastronomia deliciosa.',
-    imagem: '/assets/eventos/feira-sebrae.jpg',
+    imagem: '/eventos/sebrae.jpeg',
     link: ''
   },
   {
@@ -55,7 +55,7 @@ const eventos = [
     categoria: 'Empreendedorismo',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à Feira EXPO EMPREENDEDOR em São Paulo, onde tivemos a chance de conhecer várias empresas.',
     avaliacao: 'Por sermos estudantes, muitas empresas não deram nem bola pra gente.',
-    imagem: '/assets/eventos/expo-empreendedor.jpg',
+    imagem: '/eventos/expo.jpeg',
     link: ''
   },
   {
@@ -65,7 +65,7 @@ const eventos = [
     categoria: 'Evento acadêmico',
     resumo: 'No FATEC Portas Abertas, apresentamos a faculdade e o nosso curso de DSM (Desenvolvimento de Software Multiplataforma), compartilhando um pouco sobre o curso e nossa experiência.',
     avaliacao: '',
-    imagem: '/assets/eventos/fatec-portas-abertas.jpg',
+    imagem: '',
     link: ''
   }
 ];
@@ -218,6 +218,8 @@ categorias.forEach(categoria => {
     text: categoria
   });
 
+  botao.dataset.category = categoria;
+
   botao.addEventListener('click', () => {
     categoriaSelecionada = categoria;
 
@@ -231,7 +233,6 @@ categorias.forEach(categoria => {
     atualizarEventos();
   });
 
-  botao.dataset.category = categoria;
   botoesFiltro.push(botao);
   filtros.append(botao);
 });
@@ -268,25 +269,28 @@ function criarCard(evento, index) {
     class: 'event-card'
   });
 
-  // Imagem do evento
+  // Área da imagem
   const imagemArea = el('div', {
     class: 'event-image-area'
   });
 
-  const imagem = el('img', {
-    class: 'event-image',
-    src: evento.imagem,
-    alt: `Imagem do evento ${evento.titulo}`,
-    loading: 'lazy'
-  });
+  if (evento.imagem) {
+    const imagem = el('img', {
+      class: 'event-image',
+      src: evento.imagem,
+      alt: `Imagem do evento ${evento.titulo}`,
+      loading: 'lazy'
+    });
 
-  // Caso a imagem não exista, esconde apenas a imagem.
-  imagem.addEventListener('error', () => {
+    imagem.addEventListener('error', () => {
+      imagemArea.classList.add('event-image-missing');
+      imagem.remove();
+    });
+
+    imagemArea.append(imagem);
+  } else {
     imagemArea.classList.add('event-image-missing');
-    imagem.remove();
-  });
-
-  imagemArea.append(imagem);
+  }
 
   const numero = el('span', {
     class: 'event-number',
@@ -295,7 +299,7 @@ function criarCard(evento, index) {
 
   imagemArea.append(numero);
 
-  // Conteúdo
+  // Conteúdo do cartão
   const conteudo = el('div', {
     class: 'event-content'
   });
@@ -335,6 +339,7 @@ function criarCard(evento, index) {
     descricao
   );
 
+  // Experiência pessoal
   if (evento.avaliacao) {
     conteudo.append(
       el(
@@ -352,6 +357,7 @@ function criarCard(evento, index) {
     );
   }
 
+  // Link externo
   if (evento.link) {
     const link = el('a', {
       class: 'event-link',
@@ -409,7 +415,11 @@ function atualizarEventos() {
   grade.replaceChildren();
 
   contador.textContent =
-    `${filtrados.length} ${filtrados.length === 1 ? 'experiência encontrada' : 'experiências encontradas'}`;
+    `${filtrados.length} ${
+      filtrados.length === 1
+        ? 'experiência encontrada'
+        : 'experiências encontradas'
+    }`;
 
   if (filtrados.length === 0) {
     grade.append(
@@ -440,8 +450,14 @@ function atualizarEventos() {
   });
 }
 
-// Pesquisa em tempo real
+// ==========================================
+// 8. PESQUISA EM TEMPO REAL
+// ==========================================
+
 campoBusca.addEventListener('input', atualizarEventos);
 
-// Exibição inicial
+// ==========================================
+// 9. EXIBIÇÃO INICIAL
+// ==========================================
+
 atualizarEventos();
