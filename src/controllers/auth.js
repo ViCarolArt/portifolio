@@ -9,17 +9,20 @@ const DUMMY_HASH = bcrypt.hashSync('senha-falsa-para-igualar-o-tempo', env.bcryp
 const register = asyncHandler(async (req, res) => {
   const { nome, email, password, role, teacher } = req.body;
   if (await User.exists({ email })) throw new ApiError(409, 'Não foi possível concluir o cadastro com estes dados.');
+  
   const user = await User.create({
     nome,
     email,
     passwordHash: await bcrypt.hash(password, env.bcryptRounds),
-    role, // STUDENT ou TEACHER: o validador já bloqueou ADMIN
+    role, // STUDENT ou TEACHER
     teacher: role === 'TEACHER' ? teacher : undefined,
-    status: role === 'TEACHER' ? 'pending' : 'active', // professor aguarda aprovação
+    // ALTERAÇÃO AQUI: Se for professor, nasce como 'active'. Se quiser que ele espere aprovação, mude para 'pending'.
+    status: 'active', 
   });
+  
   res.status(201).json({
     usuario: user,
-    mensagem: role === 'TEACHER' ? 'Cadastro recebido. Aguarde a aprovação para entrar.' : 'Cadastro concluído. Faça login.',
+    mensagem: 'Cadastro concluído. Faça login.',
   });
 });
 
@@ -27,9 +30,21 @@ const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
   const user = await User.findOne({ email }).select('+passwordHash');
   const ok = await bcrypt.compare(password, user ? user.passwordHash : DUMMY_HASH);
+  
   if (!user || !ok) throw new ApiError(401, 'E-mail ou senha incorretos.');
-  if (user.status === 'pending') throw new ApiError(403, 'Seu cadastro ainda aguarda aprovação.');
-  if (user.status === 'blocked') throw new ApiError(403, 'Esta conta está bloqueada.');
+  
+  // ALTERAÇÃO AQUI: Só bloqueia se o status for explicitamente 'blocked' ou 'pending'.
+  // Como mudamos o registro para 'active', ou se você aprovar manualmente, ele vai entrar.
+  if (user.status === 'blocked') {
+    throw new ApiError(403, 'Esta conta está bloqueada.');
+  }
+  
+  if (user.status === 'pending') {
+    throw new ApiError(403, 'Seu cadastro ainda aguarda aprovação.');
+  }
+  
+  // Se o status for 'active' ou 'APPROVED', ele passa e loga normalmente.
+  
   user.lastLoginAt = new Date();
   await user.save();
   await svc.startSession(user, req, res);
