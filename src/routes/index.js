@@ -81,8 +81,6 @@ router.patch(
 
 /* =========================================
    CONTEÚDO ACADÊMICO
-   Leitura pública: somente publicados.
-   Criação, edição e exclusão: ADMIN.
 ========================================= */
 
 function mount(routePath, controller, schema) {
@@ -181,14 +179,23 @@ router.delete(
 
 /* =========================================
    USUÁRIOS — ADMIN
+   (Ordem importa: rotas específicas primeiro, genéricas depois)
 ========================================= */
 
+// 1. Rotas específicas (sem :id na frente)
 router.get(
   '/users',
   ...admin,
   misc.listUsers
 );
 
+router.get(
+  '/users/pending-teachers',
+  ...admin,
+  misc.listPendingTeachers
+);
+
+// 2. Rotas com :id e sufixo específico
 router.patch(
   '/users/:id/status',
   ...admin,
@@ -196,28 +203,10 @@ router.patch(
   misc.setUserStatus
 );
 
-// NOVA ROTA: Alterar senha
 router.patch(
   '/users/:id/password',
   ...admin,
   misc.updateUserPassword
-);
-
-// NOVA ROTA: Excluir usuário
-router.delete(
-  '/users/:id',
-  ...admin,
-  misc.deleteUser
-);
-
-/* =========================================
-   SOLICITAÇÕES DE PROFESSORES — ADMIN
-========================================= */
-
-router.get(
-  '/users/pending-teachers',
-  ...admin,
-  misc.listPendingTeachers
 );
 
 router.patch(
@@ -230,6 +219,13 @@ router.patch(
   '/users/:id/reject',
   ...admin,
   misc.rejectTeacher
+);
+
+// 3. Rotas genéricas de :id por último
+router.delete(
+  '/users/:id',
+  ...admin,
+  misc.deleteUser
 );
 
 /* =========================================
