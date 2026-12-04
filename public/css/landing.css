@@ -69,8 +69,8 @@ html[data-theme='light'] #root.landing-page {
   --card-tint: rgba(255, 255, 255, .72);
 
   /* Cores do Hero (Tema Claro) */
-  --hero-text: #3d1e2e; /* Cor escura para o texto principal */
-  --hero-lead: #5c3a4b; /* Cor escura para o parágrafo */
+  --hero-text: #3d1e2e;
+  --hero-lead: #5c3a4b;
   --hero-kicker-bg: rgba(255, 255, 255, .6);
   --hero-kicker-border: rgba(236, 72, 153, .3);
   --hero-kicker-text: #db2777;
@@ -134,7 +134,6 @@ html[data-theme='light'] #root.landing-page {
   width: 42px;
   height: 42px;
   
-  /* Correção para o botão de tema não sumir no modo claro */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -177,7 +176,7 @@ html[data-theme='light'] #root.landing-page {
   padding: clamp(42px, 6vw, 84px);
   margin: 14px auto 0;
 
-  color: var(--hero-text); /* CORRIGIDO */
+  color: var(--hero-text);
   background: var(--surface-hero);
 
   border: 1px solid var(--hero-arch-border);
@@ -201,11 +200,11 @@ html[data-theme='light'] #root.landing-page {
 
   padding: 8px 15px;
 
-  border: 1px solid var(--hero-kicker-border); /* CORRIGIDO */
+  border: 1px solid var(--hero-kicker-border);
   border-radius: 999px;
 
-  background: var(--hero-kicker-bg); /* CORRIGIDO */
-  color: var(--hero-kicker-text); /* CORRIGIDO */
+  background: var(--hero-kicker-bg);
+  color: var(--hero-kicker-text);
 
   font-size: 11px;
   font-weight: 800;
@@ -218,7 +217,7 @@ html[data-theme='light'] #root.landing-page {
   margin: 22px 0 18px;
   max-width: 700px;
 
-  color: var(--hero-text); /* CORRIGIDO */
+  color: var(--hero-text);
 
   font-size: clamp(40px, 5.2vw, 70px);
   font-weight: 800;
@@ -227,7 +226,7 @@ html[data-theme='light'] #root.landing-page {
 }
 
 #root .landing-hero h1 em {
-  color: #ff4f83; /* Mantido rosa para destaque */
+  color: #ff4f83;
   font: 700 1.12em var(--font-script);
   letter-spacing: 0;
   font-style: normal;
@@ -238,7 +237,7 @@ html[data-theme='light'] #root.landing-page {
   max-width: 590px;
   margin: 0;
 
-  color: var(--hero-lead); /* CORRIGIDO */
+  color: var(--hero-lead);
 
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.8;
@@ -277,9 +276,32 @@ html[data-theme='light'] #root.landing-page {
 }
 
 #root .landing-page .btn:not(.primary) {
-  border: 1px solid var(--hero-btn-outline-border); /* CORRIGIDO */
+  border: 1px solid var(--hero-btn-outline-border);
   background: transparent;
-  color: var(--hero-btn-outline-text); /* CORRIGIDO */
+  color: var(--hero-btn-outline-text);
+}
+
+/* =========================================
+   CORREÇÃO DO BOTÃO DA PATA (NOVO)
+   ========================================= */
+#root .landing-page .btn.btn-paw {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important; /* Impede o texto de quebrar */
+}
+
+#root .landing-page .btn.btn-paw::after {
+  content: "" !important;
+  display: inline-block !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-left: 8px !important;
+  background-image: url('/assets/logo/pata.png') !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  flex-shrink: 0 !important;
 }
 
 /* =========================================
@@ -292,10 +314,10 @@ html[data-theme='light'] #root.landing-page {
   width: min(100%, 350px);
   aspect-ratio: 4 / 5;
 
-  border: 7px solid var(--hero-arch-border); /* CORRIGIDO */
+  border: 7px solid var(--hero-arch-border);
   border-radius: 190px 190px 30px 30px;
 
-  background: var(--hero-arch-bg); /* CORRIGIDO */
+  background: var(--hero-arch-bg);
 
   box-shadow: 0 22px 60px rgba(0, 0, 0, .32);
 
