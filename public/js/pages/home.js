@@ -206,21 +206,23 @@ async function init() {
       text: 'carolineestudando@gmail.com'
     }),
 
+    // LinkedIn atualizado
     el('a', {
-      href: 'https://www.linkedin.com/in/vitoria-caroline',
+      href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
       target: '_blank',
       rel: 'noopener noreferrer',
       text: 'LinkedIn'
     }),
 
+    // Instagram substituído por GitHub
     el('a', {
-      href: 'https://www.instagram.com/vicodegirl',
+      href: 'https://github.com/ViCarolArt',
       target: '_blank',
       rel: 'noopener noreferrer',
-      text: 'Instagram'
+      text: 'GitHub'
     })
   );
-
+  
   // ==========================================
   // 7. RENDERIZAR A PÁGINA INICIAL
   // ==========================================
