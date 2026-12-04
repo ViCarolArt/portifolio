@@ -28,7 +28,7 @@ try {
 
 if (!user) {
   window.location.replace('/login');
-  throw new Error('Acesso ao dashboard requer autenticação.');
+  throw new Error('Acesso ao painel requer autenticação.');
 }
 
 // ==========================================
@@ -36,7 +36,7 @@ if (!user) {
 // ==========================================
 
 const themeBtn = el('button', {
-  class: 'icon-btn theme-toggle',
+  class: 'icon-btn',
   type: 'button',
   title: 'Alternar tema',
   'aria-label': 'Alternar tema',
@@ -51,13 +51,11 @@ function updateThemeIcon() {
   const dark = currentTheme() === 'dark';
 
   themeBtn.textContent = dark ? '☀️' : '🌙';
-
+  themeBtn.title = dark ? 'Ativar tema claro' : 'Ativar tema escuro';
   themeBtn.setAttribute(
     'aria-label',
-    dark ? 'Ativar tema claro' : 'Ativar tema escuro'
+    themeBtn.title
   );
-
-  themeBtn.title = dark ? 'Ativar tema claro' : 'Ativar tema escuro';
 }
 
 updateThemeIcon();
@@ -77,20 +75,9 @@ try {
 
   if (response) {
     statsData = {
-      materias:
-        response.materias ??
-        response.totalMaterias ??
-        0,
-
-      aulas:
-        response.aulas ??
-        response.totalAulas ??
-        0,
-
-      atividades:
-        response.atividades ??
-        response.totalAtividades ??
-        0
+      materias: response.materias ?? response.totalMaterias ?? 0,
+      aulas: response.aulas ?? response.totalAulas ?? 0,
+      atividades: response.atividades ?? response.totalAtividades ?? 0
     };
   }
 } catch (error) {
@@ -99,90 +86,51 @@ try {
 
 // ==========================================
 // CABEÇALHO E NAVEGAÇÃO
+// Classes compatíveis com landing.css
 // ==========================================
 
 const navigation = el(
   'header',
-  { class: 'home-header' },
+  { class: 'nv' },
 
-  // LOGO
-  el(
-    'a',
-    {
-      class: 'brand',
-      href: '/'
-    },
+  el('a', {
+    class: 'lg',
+    href: '/',
+    text: 'Vitória Caroline'
+  }),
 
-    el('span', {
-      class: 'brand-mark',
-      text: 'V'
-    }),
-
-    el('span', {
-      text: 'Vitória Caroline'
-    })
-  ),
-
-  // MENU
   el(
     'nav',
-    { class: 'home-nav' },
+    {},
 
-    el('a', {
-      href: '/',
-      text: 'Início'
-    }),
-
-    el('a', {
-      href: '/materias',
-      text: 'Matérias'
-    }),
-
-    el('a', {
-      href: '/sobre-mim',
-      text: 'Sobre mim'
-    }),
-
-    el('a', {
-      href: '/formacao',
-      text: 'Formação'
-    }),
-
-    el('a', {
-      href: '/eventos',
-      text: 'Eventos'
-    })
+    el('a', { href: '/', text: 'Início' }),
+    el('a', { href: '/materias', text: 'Matérias' }),
+    el('a', { href: '/sobre-mim', text: 'Sobre mim' }),
+    el('a', { href: '/formacao', text: 'Formação' }),
+    el('a', { href: '/eventos', text: 'Eventos' })
   ),
 
-  // AÇÕES DO CABEÇALHO
-  el(
-    'div',
-    { class: 'header-actions' },
+  themeBtn,
 
-    themeBtn,
+  el('a', {
+    class: 'btn primary',
+    href: '/dashboard',
+    text: 'Meu painel'
+  }),
 
-    el('a', {
-      class: 'home-login active',
-      href: '/dashboard',
-      text: 'Meu painel'
-    }),
-
-    el('button', {
-      class: 'home-login',
-      type: 'button',
-      text: 'Sair',
-      title: 'Encerrar sessão',
-
-      onClick: async () => {
-        try {
-          await logout();
-        } catch (error) {
-          console.error('Erro ao sair da conta:', error);
-          alert('Não foi possível encerrar a sessão.');
-        }
+  el('button', {
+    class: 'btn',
+    type: 'button',
+    text: 'Sair',
+    onClick: async () => {
+      try {
+        await logout();
+      } catch (error) {
+        console.error('Erro ao sair:', error);
+        alert('Não foi possível encerrar a sessão.');
       }
-    })
-  )
+    }
+  })
 );
 
 // ==========================================
@@ -200,18 +148,19 @@ const profileImage = el('img', {
 
 // ==========================================
 // APRESENTAÇÃO
+// Classes compatíveis com landing.css
 // ==========================================
 
 const hero = el(
   'section',
-  { class: 'hero-section' },
+  { class: 'hr landing-hero' },
 
   el(
     'div',
-    { class: 'hero-content' },
+    {},
 
     el('span', {
-      class: 'hero-tag',
+      class: 'kicker',
       text: 'ÁREA DO USUÁRIO · DSM FATEC'
     }),
 
@@ -229,50 +178,33 @@ const hero = el(
     ),
 
     el('p', {
-      class: 'hero-description',
-
+      class: 'lead',
       text:
-        'Este é o seu espaço de organização acadêmica. Acompanhe suas matérias, aulas, atividades e continue construindo sua trajetória de aprendizado.'
+        'Este é o seu espaço de organização acadêmica. Acompanhe suas matérias, aulas e atividades e continue construindo sua trajetória de aprendizado.'
     }),
 
     el(
       'div',
-      { class: 'hero-actions' },
+      { class: 'actions' },
 
       el('a', {
-        class: 'button-primary',
+        class: 'btn primary',
         href: '/materias',
         text: 'Acessar minhas matérias'
       }),
 
       el('a', {
-        class: 'button-secondary',
+        class: 'btn',
         href: '/sobre-mim',
         text: 'Meu perfil'
       })
-    ),
-
-    el('div', {
-      class: 'hero-caption',
-      text: 'Organização · Conhecimento · Evolução'
-    })
+    )
   ),
 
   el(
     'div',
-    { class: 'hero-photo-area' },
-
-    el(
-      'div',
-      { class: 'photo-decoration' },
-
-      profileImage
-    ),
-
-    el('span', {
-      class: 'photo-note',
-      text: 'Seu caminho, suas conquistas ✦'
-    })
+    { class: 'arch' },
+    profileImage
   )
 );
 
@@ -280,25 +212,25 @@ const hero = el(
 // CRIAÇÃO DAS ESTATÍSTICAS
 // ==========================================
 
-function createStat(number, label, symbol) {
+function createStat(number, label) {
   return el(
     'article',
     { class: 'stat-card' },
 
-    el('span', {
-      class: 'stat-symbol',
-      text: symbol
-    }),
+    el(
+      'div',
+      { class: 'stat' },
 
-    el('strong', {
-      class: 'stat-number',
-      text: String(number)
-    }),
+      el('span', {
+        class: 'v',
+        text: String(number)
+      }),
 
-    el('span', {
-      class: 'stat-label',
-      text: label
-    })
+      el('span', {
+        class: 'k',
+        text: label
+      })
+    )
   );
 }
 
@@ -308,52 +240,28 @@ function createStat(number, label, symbol) {
 
 const stats = el(
   'section',
-  { class: 'stats-section' },
+  { class: 'stats stats-row' },
 
-  el(
-    'div',
-    { class: 'stats-heading' },
-
-    el('span', {
-      class: 'section-eyebrow',
-      text: 'MEU DESEMPENHO'
-    }),
-
-    el('h2', {
-      text: 'Acompanhe sua jornada'
-    }),
-
-    el('p', {
-      text: 'Veja um resumo dos seus conteúdos acadêmicos.'
-    })
-  ),
-
-  el(
-    'div',
-    { class: 'stats-grid' },
-
-    createStat(statsData.materias, 'Matérias', '📚'),
-
-    createStat(statsData.aulas, 'Aulas', '💻'),
-
-    createStat(statsData.atividades, 'Atividades', '✦')
-  )
+  createStat(statsData.materias, 'Matérias'),
+  createStat(statsData.aulas, 'Aulas'),
+  createStat(statsData.atividades, 'Atividades')
 );
 
 // ==========================================
 // DESTAQUES
+// Classes compatíveis com landing.css
 // ==========================================
 
 const highlights = el(
   'section',
-  { class: 'highlights-section' },
+  { class: 'experience-grid' },
 
   el(
     'div',
-    { class: 'highlights-heading' },
+    { class: 'section-heading' },
 
     el('span', {
-      class: 'section-eyebrow',
+      class: 'kicker',
       text: 'ACESSO RÁPIDO'
     }),
 
@@ -367,92 +275,60 @@ const highlights = el(
   ),
 
   el(
-    'div',
-    { class: 'highlights-grid' },
+    'a',
+    {
+      class: 'info-card',
+      href: '/materias'
+    },
 
-    // MINHAS MATÉRIAS
-    el(
-      'a',
-      {
-        class: 'highlight-card',
-        href: '/materias'
-      },
+    el('h3', { text: '📖 Minhas matérias' }),
 
-      el('span', {
-        class: 'highlight-icon',
-        text: '📖'
-      }),
+    el('p', {
+      text: 'Consulte suas disciplinas, conteúdos e materiais de estudo.'
+    }),
 
-      el('h3', {
-        text: 'Minhas matérias'
-      }),
+    el('span', {
+      class: 'chip',
+      text: 'Acessar matérias →'
+    })
+  ),
 
-      el('p', {
-        text:
-          'Consulte suas disciplinas, conteúdos e materiais de estudo.'
-      }),
+  el(
+    'a',
+    {
+      class: 'info-card',
+      href: '/eventos'
+    },
 
-      el('span', {
-        class: 'highlight-link',
-        text: 'Acessar matérias →'
-      })
-    ),
+    el('h3', { text: '🌷 Eventos' }),
 
-    // EVENTOS
-    el(
-      'a',
-      {
-        class: 'highlight-card',
-        href: '/eventos'
-      },
+    el('p', {
+      text: 'Acompanhe eventos, experiências e atividades importantes.'
+    }),
 
-      el('span', {
-        class: 'highlight-icon',
-        text: '🌷'
-      }),
+    el('span', {
+      class: 'chip',
+      text: 'Ver eventos →'
+    })
+  ),
 
-      el('h3', {
-        text: 'Eventos'
-      }),
+  el(
+    'a',
+    {
+      class: 'info-card',
+      href: '/formacao'
+    },
 
-      el('p', {
-        text:
-          'Acompanhe eventos, experiências e atividades importantes.'
-      }),
+    el('h3', { text: '🎓 Formação' }),
 
-      el('span', {
-        class: 'highlight-link',
-        text: 'Ver eventos →'
-      })
-    ),
+    el('p', {
+      text: 'Consulte sua trajetória educacional e seus objetivos profissionais.'
+    }),
 
-    // FORMAÇÃO
-    el(
-      'a',
-      {
-        class: 'highlight-card',
-        href: '/formacao'
-      },
-
-      el('span', {
-        class: 'highlight-icon',
-        text: '🎓'
-      }),
-
-      el('h3', {
-        text: 'Formação'
-      }),
-
-      el('p', {
-        text:
-          'Consulte sua trajetória educacional e seus objetivos profissionais.'
-      }),
-
-      el('span', {
-        class: 'highlight-link',
-        text: 'Ver formação →'
-      })
-    )
+    el('span', {
+      class: 'chip',
+      text: 'Ver formação →'
+    })
   )
 );
 
@@ -462,47 +338,36 @@ const highlights = el(
 
 const footer = el(
   'footer',
-  { class: 'home-footer' },
+  { class: 'contact' },
 
-  el(
-    'div',
-    { class: 'footer-brand' },
+  el('strong', {
+    text: 'Vitória Caroline'
+  }),
 
-    el('strong', {
-      text: 'Vitória Caroline'
-    }),
+  el('span', {
+    text: 'Construindo conhecimento, um projeto de cada vez.'
+  }),
 
-    el('p', {
-      text: 'Construindo conhecimento, um projeto de cada vez.'
-    })
-  ),
+  el('a', {
+    href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: 'LinkedIn'
+  }),
 
-  el(
-    'div',
-    { class: 'footer-social' },
+  el('a', {
+    href: 'https://github.com/ViCarolArt',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: 'GitHub'
+  }),
 
-    el('a', {
-      href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
-      target: '_blank',
-      rel: 'noopener noreferrer',
-      text: 'LinkedIn'
-    }),
+  el('a', {
+    href: 'mailto:seuemail@email.com',
+    text: 'E-mail'
+  }),
 
-    el('a', {
-      href: 'https://github.com/ViCarolArt',
-      target: '_blank',
-      rel: 'noopener noreferrer',
-      text: 'GitHub'
-    }),
-
-    el('a', {
-      href: 'mailto:seuemail@email.com',
-      text: 'E-mail'
-    })
-  ),
-
-  el('p', {
-    class: 'footer-copy',
+  el('span', {
     text: '© 2026 · Painel acadêmico e profissional'
   })
 );
@@ -516,7 +381,7 @@ root.replaceChildren(
 
   el(
     'main',
-    { class: 'home-main' },
+    { class: 'landing-main' },
 
     hero,
     stats,
