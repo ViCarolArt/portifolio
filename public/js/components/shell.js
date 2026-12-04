@@ -25,7 +25,8 @@ const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   close: '<path d="m18 6-12 12M6 6l12 12"/>',
   linkedin: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
-  github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>'
+  github: '<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>'
 };
 
 // ==========================================
@@ -73,7 +74,7 @@ const NAV = [
     group: 'Portfólio',
     items: [
       ['Projetos', 'folder', null],
-      ['Projeto Integrador', 'code', null],
+      ['Projeto Integrador', 'code', '/projeto-integrador'], // Adicionado link do PI
       ['Artigos científicos', 'file', null],
       ['Cursos e conhecimentos', 'book', null],
       ['Blog', 'file', null]
@@ -82,8 +83,8 @@ const NAV = [
   {
     group: 'Redes profissionais',
     items: [
-      ['LinkedIn', 'linkedin', 'https://www.linkedin.com/in/vitoria-caroline-20532b269/'],
-      ['GitHub', 'github', 'https://github.com/ViCarolArt']
+      // Links externos substituídos pela página interna
+      ['Minhas Redes', 'link', '/redes'] 
     ]
   },
   {
@@ -165,7 +166,7 @@ export function renderShell({ root, title, user, active }) {
   sidebar.append(brand);
 
   // ========================================
-  // 7. BOTÃO DO MENU MOBILE (antes do NAV)
+  // 7. BOTÃO DO MENU MOBILE
   // ========================================
 
   const menuButton = el(
