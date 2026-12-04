@@ -3,9 +3,7 @@ import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
 import { renderShell } from '../components/shell.js';
 
-// ==========================================
-// ÍCONES SVG (Para não quebrar no navegador)
-// ==========================================
+// Ícones SVG (para os cards)
 const ICONS = {
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
   play: '<polygon points="5 3 19 12 5 21 5 3"></polygon>',
@@ -28,9 +26,6 @@ function icon(name) {
   return svg;
 }
 
-// ==========================================
-// FUNÇÃO PRINCIPAL (INIT)
-// ==========================================
 async function init() {
   let user = null;
   try {
@@ -65,7 +60,7 @@ async function init() {
   }
 
   // ==========================================
-  // 2. APRESENTAÇÃO (HERO)
+  // 2. HERO (TEXTO + IMAGEM)
   // ==========================================
   const profileImage = el('img', {
     class: 'about-photo',
@@ -76,42 +71,39 @@ async function init() {
   const hero = el(
     'section',
     { class: 'about-hero' },
+    
+    // Coluna 1: Textos
     el(
       'div',
-      {},
+      { class: 'hero-content' },
       el('span', { class: 'about-eyebrow', text: 'ÁREA DO USUÁRIO · DSM FATEC' }),
       el(
         'h2',
         {},
         'Bem-vinda de volta, ',
-        el('span', { text: user?.nome || user?.name || 'estudante' }),
+        el('span', { style: 'color: #ec4899;', text: user?.nome || user?.name || 'estudante' }),
         '!'
       ),
       el('p', {
         class: 'about-description',
-        text: 'Este é o seu espaço de organização acadêmica. Acompanhe suas matérias, aulas e atividades e continue construindo sua trajetória de aprendizado.'
+        text: 'Este é o seu espaço de organização acadêmica. Acompanhe suas matérias, aulas e atividades e continue construindo sua trajetória de aprendizado.',
+        style: 'color: var(--muted); line-height: 1.6; margin-bottom: 24px;'
       }),
       el(
         'div',
-        { style: 'display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;' },
-        el('a', { class: 'btn primary', href: '/materias', text: 'Acessar minhas matérias' }),
+        { style: 'display: flex; gap: 12px; flex-wrap: wrap;' },
+        el('a', { class: 'btn primary', href: '/materias', text: 'Acessar matérias' }),
         el('a', { class: 'btn', href: '/sobre-mim', text: 'Meu perfil' })
       )
     ),
+
+    // Coluna 2: Imagem
     profileImage
   );
 
   // ==========================================
-  // 3. ESTATÍSTICAS (CARDS)
+  // 3. CARDS DE ESTATÍSTICAS
   // ==========================================
-  const statsSection = el(
-    'section',
-    { class: 'about-section' },
-    el('span', { class: 'about-eyebrow', text: 'MEU DESEMPENHO' }),
-    el('h2', { text: 'Acompanhe sua jornada 📚' }),
-    el('p', { text: 'Um resumo dos seus conteúdos acadêmicos e da sua evolução.' })
-  );
-
   const statsGrid = el(
     'div',
     { class: 'about-grid' },
@@ -135,16 +127,8 @@ async function init() {
   );
 
   // ==========================================
-  // 4. ACESSO RÁPIDO
+  // 4. ACESSO RÁPIDO (Links)
   // ==========================================
-  const shortcutsSection = el(
-    'section',
-    { class: 'about-section', style: 'margin-top: 40px;' },
-    el('span', { class: 'about-eyebrow', text: 'ORGANIZAÇÃO ACADÊMICA' }),
-    el('h2', { text: 'O que deseja fazer? ✨' }),
-    el('p', { text: 'Escolha uma área para continuar sua jornada de aprendizado.' })
-  );
-
   function createShortcut(iconName, title, description, href) {
     return el(
       'a',
@@ -155,12 +139,7 @@ async function init() {
         el('div', { class: 'shortcut-icon' }, icon(iconName)),
         el('h3', { text: title }),
         el('p', { text: description }),
-        el(
-          'span',
-          { class: 'shortcut-link' },
-          'Acessar',
-          icon('arrowRight')
-        )
+        el('span', { class: 'shortcut-link' }, 'Acessar', icon('arrowRight'))
       )
     );
   }
@@ -168,34 +147,23 @@ async function init() {
   const shortcutsGrid = el(
     'div',
     { class: 'about-grid' },
-    createShortcut('book', 'Minhas matérias', 'Consulte suas disciplinas, conteúdos e materiais de estudo.', '/materias'),
-    createShortcut('calendar', 'Eventos', 'Acompanhe eventos, experiências e atividades importantes.', '/eventos'),
-    createShortcut('award', 'Formação', 'Conheça sua trajetória educacional e seus objetivos.', '/formacao'),
-    createShortcut('user', 'Sobre mim', 'Conheça minha história, experiências e interesses.', '/sobre-mim')
+    createShortcut('book', 'Minhas matérias', 'Consulte suas disciplinas e materiais.', '/materias'),
+    createShortcut('calendar', 'Eventos', 'Acompanhe eventos e atividades importantes.', '/eventos'),
+    createShortcut('award', 'Formação', 'Conheça sua trajetória educacional.', '/formacao'),
+    createShortcut('user', 'Sobre mim', 'Conheça minha história e interesses.', '/sobre-mim')
   );
 
   // ==========================================
-  // 5. MENSAGEM FINAL
-  // ==========================================
-  const quote = el(
-    'section',
-    { class: 'about-quote' },
-    el('h2', { text: 'Cada conquista começa com um novo aprendizado.' }),
-    el('p', { text: 'Continue explorando, criando e desenvolvendo suas habilidades. Sua trajetória está apenas começando!' })
-  );
-
-  // ==========================================
-  // 6. RENDERIZAÇÃO FINAL
+  // 5. RENDERIZAÇÃO FINAL
   // ==========================================
   const page = el(
     'div',
-    { class: 'about-page' },
+    { class: 'about-page', style: 'padding-bottom: 40px;' },
     hero,
-    statsSection,
+    el('div', { style: 'margin: 40px 0 20px;' }, el('h2', { text: 'Acompanhe sua jornada 📚', style: 'font-size: 1.5rem;' })),
     statsGrid,
-    shortcutsSection,
-    shortcutsGrid,
-    quote
+    el('div', { style: 'margin: 40px 0 20px;' }, el('h2', { text: 'O que deseja fazer? ✨', style: 'font-size: 1.5rem;' })),
+    shortcutsGrid
   );
 
   main.append(page);
