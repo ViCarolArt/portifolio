@@ -1,4 +1,3 @@
-
 const User = require('../models/User');
 const PersonalTask = require('../models/PersonalTask');
 const Subject = require('../models/Subject');
@@ -71,7 +70,7 @@ const setUserStatus = asyncHandler(async (req, res) => {
 const listPendingTeachers = asyncHandler(async (_req, res) => {
   const professores = await User.find({
     role: 'TEACHER',
-    status: 'pending',
+    status: 'PENDING', // <-- CORRIGIDO PARA MAIÚSCULO
   }).sort({ createdAt: -1 });
 
   res.json({ itens: professores });
@@ -83,10 +82,10 @@ const approveTeacher = asyncHandler(async (req, res) => {
     {
       _id: req.params.id,
       role: 'TEACHER',
-      status: 'pending',
+      status: 'PENDING', // <-- CORRIGIDO PARA MAIÚSCULO
     },
     {
-      $set: { status: 'active' },
+      $set: { status: 'ACTIVE' }, // <-- CORRIGIDO PARA MAIÚSCULO (ou 'APPROVED')
     },
     {
       new: true,
@@ -110,10 +109,10 @@ const rejectTeacher = asyncHandler(async (req, res) => {
     {
       _id: req.params.id,
       role: 'TEACHER',
-      status: 'pending',
+      status: 'PENDING', // <-- CORRIGIDO PARA MAIÚSCULO
     },
     {
-      $set: { status: 'blocked' },
+      $set: { status: 'BLOCKED' }, // <-- CORRIGIDO PARA MAIÚSCULO
     },
     {
       new: true,
