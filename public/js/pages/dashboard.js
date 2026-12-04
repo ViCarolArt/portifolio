@@ -1,10 +1,11 @@
+
 import { api } from '../core/api.js';
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
 import { toggleTheme, currentTheme } from '../core/theme.js';
 
 // ==========================================
-// 1. USUÁRIO E TEMA
+// USUÁRIO E TEMA
 // ==========================================
 
 const user = await getUser();
@@ -13,66 +14,72 @@ const themeBtn = el('button', {
   class: 'icon-btn',
   type: 'button',
   title: 'Alternar tema',
-  'aria-label': 'Alternar entre modo claro e escuro',
-  text: currentTheme() === 'dark' ? '☀' : '☾'
+  'aria-label': 'Alternar tema',
+  onClick: () => {
+    toggleTheme();
+    updateThemeIcon();
+  }
 });
 
-themeBtn.addEventListener('click', async () => {
-  const theme = await toggleTheme(Boolean(user));
-  themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
-});
+function updateThemeIcon() {
+  themeBtn.textContent = currentTheme() === 'dark' ? '☀️' : '🌙';
+}
+
+updateThemeIcon();
 
 // ==========================================
-// 2. ESTATÍSTICAS DO PORTFÓLIO
+// ESTATÍSTICAS
 // ==========================================
+
+let statsData = {
+  materias: 0,
+  aulas: 0,
+  atividades: 0
+};
+
+try {
+  const response = await api('/stats');
+
+  if (response) {
+    statsData = {
+      materias: response.materias ?? response.totalMaterias ?? 0,
+      aulas: response.aulas ?? response.totalAulas ?? 0,
+      atividades: response.atividades ?? response.totalAtividades ?? 0
+    };
+  }
+} catch (error) {
+  console.error('Erro ao carregar estatísticas:', error);
+}
 
 const stats = el('section', {
-  class: 'stats stats-row',
-  'aria-label': 'Números do portfólio'
-});
+  class: 'stats stats-row'
+},
+  el('article', { class: 'stat-card stat' },
+    el('div', { class: 'k', text: 'Matérias' }),
+    el('div', { class: 'v', text: String(statsData.materias) })
+  ),
 
-api('/stats')
-  .then((s) => {
-    if (!s) return;
+  el('article', { class: 'stat-card stat' },
+    el('div', { class: 'k', text: 'Aulas' }),
+    el('div', { class: 'v', text: String(statsData.aulas) })
+  ),
 
-    const card = (value, label) =>
-      el(
-        'div',
-        { class: 'card stat stat-card' },
-        el('span', {
-          class: 'v',
-          text: String(value || 0)
-        }),
-        el('span', {
-          class: 'k',
-          text: label
-        })
-      );
-
-    stats.replaceChildren(
-      card(s.materias, 'matérias'),
-      card(s.aulas, 'aulas registradas'),
-      card(s.atividades, 'atividades')
-    );
-  })
-  .catch((error) => {
-    console.error('Não foi possível carregar as estatísticas:', error);
-    stats.style.display = 'none';
-  });
+  el('article', { class: 'stat-card stat' },
+    el('div', { class: 'k', text: 'Atividades' }),
+    el('div', { class: 'v', text: String(statsData.atividades) })
+  )
+);
 
 // ==========================================
-// 3. NAVEGAÇÃO
+// NAVEGAÇÃO
 // ==========================================
 
-const navigation = el(
-  'nav',
-  {
-    class: 'nv',
-    'aria-label': 'Navegação principal'
-  },
-
-  el('span', {
+const navigation = el('nav', {
+  class: 'nv'
+},
+  el('a', {
     class: 'lg',
+    href: '/dashboard',
     text: 'Vitória Caroline'
   }),
 
@@ -88,121 +95,95 @@ const navigation = el(
 
   el('a', {
     href: '/dashboard',
-    text: 'Dashboard'
+    text: 'Início'
   }),
 
   themeBtn,
 
   user
     ? el('a', {
-        class: 'btn primary',
-        href: '/dashboard',
+        class: 'btn btn-primary',
+        href: '/painel',
         text: 'Meu painel'
       })
     : el('a', {
-        class: 'btn primary',
+        class: 'btn btn-primary',
         href: '/login',
         text: 'Entrar'
       })
 );
 
 // ==========================================
-// 4. FOTO DE PERFIL
+// FOTO DE PERFIL
 // ==========================================
 
 const profileImage = el('img', {
   src: '/assets/foto-perfil.jpeg',
-  alt: 'Fotografia de perfil de Vitória Caroline',
-  loading: 'eager'
+  alt: 'Foto de perfil',
+  onError: (event) => {
+    event.currentTarget.style.display = 'none';
+  }
 });
 
-profileImage.addEventListener('error', () => {
-  profileImage.replaceWith(
-    el('span', {
-      class: 'muted',
-      style: 'padding: 20px; text-align: center; font-size: 14px;',
-      text: 'Adicione sua foto em public/assets/foto-perfil.jpeg'
-    })
-  );
-});
-
-const photoFrame = el(
-  'div',
-  { class: 'arch' },
-  profileImage
-);
-
 // ==========================================
-// 5. APRESENTAÇÃO PRINCIPAL
+// APRESENTAÇÃO
 // ==========================================
 
-const hero = el(
-  'section',
-  {
-    class: 'hr landing-hero',
-    'aria-label': 'Apresentação'
-  },
-
-  el(
-    'div',
-    {},
-
+const hero = el('section', {
+  class: 'hr landing-hero'
+},
+  el('div', {},
     el('span', {
       class: 'kicker',
-      text: 'Olá, eu sou Vitória Caroline'
+      text: 'ESTUDANTE DE DSM · FATEC'
     }),
 
-    el(
-      'h1',
-      {},
+    el('h1', {},
       'Transformando ideias em ',
-      el('em', {
-        text: 'experiências'
-      }),
-      ' digitais'
+      el('em', { text: 'experiências digitais' })
     ),
 
     el('p', {
       class: 'lead',
-      text: 'Estudante de tecnologia, apaixonada por desenvolvimento de software, criatividade, inovação e aprendizado contínuo.'
+      text: 'Sou estudante de Desenvolvimento de Software Multiplataforma, apaixonada por tecnologia, criatividade e desenvolvimento de soluções digitais. Estou sempre aprendendo e explorando novas possibilidades no mundo da programação.'
     }),
 
-    el(
-      'div',
-      { class: 'actions' },
-
+    el('div', {
+      class: 'actions'
+    },
       el('a', {
-        class: 'btn primary',
+        class: 'btn btn-primary',
         href: '/materias',
-        text: 'Ver minhas matérias'
+        text: 'Conheça meus estudos'
       }),
 
       el('a', {
-        class: 'btn',
+        class: 'btn btn-outline',
         href: '/sobre-mim',
-        text: 'Conheça minha história'
+        text: 'Sobre mim'
       })
     )
   ),
 
-  photoFrame
+  el('div', {
+    class: 'arch'
+  }, profileImage)
 );
 
 // ==========================================
-// 6. RODAPÉ E CONTATOS
+// RODAPÉ
 // ==========================================
 
-const footer = el(
-  'footer',
-  { class: 'contact' },
-
+const footer = el('footer', {
+  class: 'contact'
+},
   el('a', {
-    href: 'mailto:carolineestudando@gmail.com',
-    text: 'carolineestudando@gmail.com'
+    href: 'mailto:seuemail@email.com',
+    text: 'E-mail'
   }),
 
   el('a', {
-    href: 'https://www.linkedin.com/in/vitoria-caroline',
+    href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
     target: '_blank',
     rel: 'noopener noreferrer',
     text: 'LinkedIn'
@@ -217,26 +198,18 @@ const footer = el(
 );
 
 // ==========================================
-// 7. RENDERIZAR A PÁGINA INICIAL
+// RENDERIZAÇÃO
 // ==========================================
 
 const root = document.getElementById('root');
 
-if (!root) {
-  throw new Error('Elemento #root não encontrado.');
-}
-
-root.classList.add('landing-page');
-
 root.replaceChildren(
   navigation,
-
-  el(
-    'main',
-    { class: 'landing-main' },
+  el('main', {
+    class: 'landing-main'
+  },
     hero,
     stats
   ),
-
   footer
 );
