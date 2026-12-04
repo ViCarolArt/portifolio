@@ -1,4 +1,3 @@
-
 const router = require('express').Router();
 const path = require('path');
 
@@ -195,6 +194,20 @@ router.patch(
   ...admin,
   validate(v.userStatus),
   misc.setUserStatus
+);
+
+// NOVA ROTA: Alterar senha
+router.patch(
+  '/users/:id/password',
+  ...admin,
+  misc.updateUserPassword
+);
+
+// NOVA ROTA: Excluir usuário
+router.delete(
+  '/users/:id',
+  ...admin,
+  misc.deleteUser
 );
 
 /* =========================================
