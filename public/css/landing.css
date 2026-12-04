@@ -1,134 +1,624 @@
-/* Landing page: sessões independentes, com bastante respiro entre elas. */
-.landing-page {
-  width: 100%; 
-  overflow-x: hidden; /* Melhoria: Evita rolagem lateral, mas permite rolagem vertical */
-  scroll-behavior: smooth; /* Melhoria: Rolagem suave para os links de âncora */
-  
-  /* Cores exclusivas da página inicial: não alteram as páginas internas. */
-  --surface-hero: linear-gradient(120deg, #fff0f4 0%, #fce2ec 52%, #f6d9e8 100%);
-  --surface-about: linear-gradient(110deg, #fffaf7, #fbeaf0);
-  --surface-formation: linear-gradient(135deg, #f8e5ee, #f3eafa);
-  --surface-skills: linear-gradient(135deg, #fff0e8, #f9e3ec);
-  --surface-goals: linear-gradient(110deg, #f4dce8, #f9e8ef 55%, #f5dce9);
-  --surface-experience: linear-gradient(120deg, #fff8f3, #f6e4ee);
-  --surface-footer: #f8e5ed;
-  --card-tint: rgba(255,255,255,.72);
-}
-html[data-theme='dark'] .landing-page {
-  --surface-hero: linear-gradient(120deg, #160d18 0%, #241025 52%, #35132b 100%);
-  --surface-about: linear-gradient(110deg, #211321, #30172b);
-  --surface-formation: linear-gradient(135deg, #25152b, #32172d);
-  --surface-skills: linear-gradient(135deg, #211522, #35172b);
-  --surface-goals: linear-gradient(110deg, #301426, #211322 58%, #39162f);
-  --surface-experience: linear-gradient(120deg, #19101d, #2d172b);
-  --surface-footer: #170e19;
-  --card-tint: rgba(255,255,255,.045);
-}
-.landing-main { width: 100%; }
 
-/* Melhoria: Foco visível para acessibilidade */
-.landing-page a:focus-visible, 
-.landing-page button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
+/* =========================================
+   PORTFÓLIO VITÓRIA CAROLINE
+   Página inicial — landing.css
+   ========================================= */
+
+/* CONFIGURAÇÕES GERAIS */
+html,
+body {
+  min-width: 320px;
+  margin: 0;
 }
 
-.nv {
-  display:flex; align-items:center; gap:clamp(10px,1.8vw,24px);
-  padding:18px clamp(20px,4vw,64px); flex-wrap:wrap;
-  max-width:1500px; margin:0 auto;
+body:has(#root.landing-page) {
+  background: var(--bg);
 }
-.nv .lg { font:700 32px var(--font-script); color:var(--accent); margin-right:auto; white-space:nowrap; }
-.nv a:not(.btn) { 
-  color:var(--muted); 
-  text-decoration:none; 
-  font-size:13px; 
-  font-weight:700; 
-  transition: color 0.2s ease; /* Melhoria: Transição suave no hover */
+
+#root.landing-page {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 0 1px;
+  overflow: hidden;
+
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+
+  /* Paleta escura */
+  --surface-hero: linear-gradient(
+    125deg,
+    #21131f 0%,
+    #32172c 55%,
+    #482033 100%
+  );
+
+  --surface-about: linear-gradient(120deg, #251722, #321a2c);
+  --surface-formation: linear-gradient(135deg, #29192d, #351b30);
+  --surface-skills: linear-gradient(135deg, #241722, #391b2d);
+  --surface-goals: linear-gradient(110deg, #351729, #251622 60%, #401c31);
+  --surface-experience: linear-gradient(120deg, #21151f, #321a2c);
+  --surface-footer: #1b111b;
+
+  --card-tint: rgba(255, 255, 255, .045);
 }
-.nv a:not(.btn):hover { color:var(--accent); }
-.nv .icon-btn { flex:none; }
 
-/* Abertura */
-.hr.landing-hero {
-  display:grid; grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);
-  align-items:center; gap:clamp(28px,6vw,88px);
-  padding:clamp(44px,7vw,96px) clamp(24px,8vw,120px);
-  width:min(1500px,calc(100% - 36px)); margin:16px auto 0;
-  background:var(--surface-hero); border:1px solid var(--border);
-  border-radius:34px 110px 34px 110px; box-shadow:var(--shadow); overflow:hidden; position:relative;
+/* TEMA CLARO */
+html[data-theme='light'] #root.landing-page {
+  --surface-hero: linear-gradient(125deg, #fff4ed, #f9e2e9 58%, #f1d8e6);
+  --surface-about: linear-gradient(120deg, #fffaf5, #f8e9ef);
+  --surface-formation: linear-gradient(135deg, #f8e8ef, #f1e7f5);
+  --surface-skills: linear-gradient(135deg, #fff0e8, #f8e3ec);
+  --surface-goals: linear-gradient(110deg, #f3dce8, #faeaf0 60%, #f1dce8);
+  --surface-experience: linear-gradient(120deg, #fff8f2, #f5e5ee);
+  --surface-footer: #f8e8ef;
+
+  --card-tint: rgba(255, 255, 255, .72);
 }
-.landing-hero > div:first-child { max-width:690px; position:relative; z-index:1; }
-.landing-hero h1 { font-size:clamp(38px,5vw,68px); line-height:1.04; margin:20px 0 18px; max-width:760px; }
-.landing-hero h1 em { font:700 1.16em var(--font-script); color:var(--accent); font-style:normal; }
-.lead { font-size:clamp(15px,1.3vw,18px); max-width:590px; color:var(--muted); }
-.actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:26px; }
-.kicker { display:inline-block; background:var(--card-solid); border:1px solid var(--border); border-radius:999px; padding:7px 14px; font-weight:800; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); box-shadow:var(--shadow); }
-.arch { justify-self:center; width:min(340px,100%); aspect-ratio:4/5; border-radius:180px 180px 28px 28px; background:var(--card-solid); border:7px solid var(--border); box-shadow:0 18px 48px rgba(217,54,120,.18); display:grid; place-items:center; overflow:hidden; position:relative; z-index:1; }
-.arch img { width:100%; height:100%; object-fit:cover; }
 
-/* Indicadores em uma faixa separada da apresentação */
-.stats.stats-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; width:min(900px,calc(100% - 48px)); margin:28px auto 64px; padding:0; position:relative; z-index:2; }
-.stat-card { padding:20px 24px; background:var(--card-solid); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); }
-.stat .k { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-.stat .v { font-size:30px; line-height:1.1; color:var(--accent); }
-
-/* Cada sessão vira uma faixa independente. Alternância preserva contraste nos dois temas. */
-.about-panel, #formacao, .experience-grid, #habilidades, .goals-panel {
-  width:min(1500px,calc(100% - 36px)); max-width:1500px;
-  margin:0 auto 58px; position:relative;
-  overflow: hidden; /* Melhoria: Garante que o conteúdo não vaze das bordas arredondadas */
+#root.landing-page * {
+  box-sizing: border-box;
 }
-.about-panel {
-  padding:clamp(30px,5vw,64px); background:var(--surface-about);
-  border:1px solid var(--border); border-radius:110px 28px 110px 28px;
-  box-shadow:var(--shadow);
+
+/* ACESSIBILIDADE */
+#root.landing-page a:focus-visible,
+#root.landing-page button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
-.about-panel h2, .section-heading h2, .goals-panel h2 { font-size:clamp(27px,3vw,38px); margin:8px 0 12px; }
-.about-panel p { max-width:1050px; line-height:1.85; margin:10px 0; }
 
-#formacao { padding:clamp(30px,5vw,58px); background:var(--surface-formation); border:1px solid var(--border); border-radius:28px 110px 28px 110px; box-shadow:var(--shadow); }
-.section-heading { padding:0 4px 22px; }
-.section-heading p { color:var(--muted); margin:7px 0 0; }
-.formation-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:0; gap:18px; }
-.info-card { border-radius:20px; padding:26px; background:var(--card-tint); border:1px solid var(--border); min-height:145px; box-shadow:0 8px 24px rgba(40,10,30,.05); }
-.info-card h3 { font-size:18px; margin:8px 0; }
-.info-card p { line-height:1.7; }
+/* =========================================
+   NAVEGAÇÃO
+   ========================================= */
 
-.experience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); padding:clamp(28px,4vw,48px); margin-bottom:58px; gap:18px; background:var(--surface-experience); border:1px solid var(--border); border-radius:110px 28px 110px 28px; box-shadow:var(--shadow); }
-.experience-grid .info-card { background:var(--card-tint); }
+#root .nv {
+  width: min(1240px, calc(100% - 48px));
+  min-height: 82px;
 
-#habilidades { padding:clamp(30px,5vw,58px); margin-bottom:58px; background:var(--surface-skills); border:1px solid var(--border); border-radius:28px 110px 28px 110px; box-shadow:var(--shadow); }
-.skills-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:0; gap:18px; }
-.skill-card { background:var(--card-tint); border:1px solid var(--border); border-radius:20px; padding:26px; box-shadow:0 8px 24px rgba(40,10,30,.05); }
-.skill-card h3 { font-size:18px; margin-bottom:8px; }
-.skill-card .actions { margin-top:16px; gap:9px; }
-.chip { padding:6px 14px; border:1px solid var(--border); }
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(16px, 2.5vw, 34px);
+  flex-wrap: wrap;
 
-.goals-panel { padding:clamp(30px,5vw,58px); margin-bottom:58px; background:var(--surface-goals); border:1px solid var(--border); border-radius:110px 28px 110px 28px; box-shadow:var(--shadow); }
-.goals-panel p { max-width:1100px; line-height:1.85; }
-.contact { display:flex; gap:28px; justify-content:center; flex-wrap:wrap; padding:34px 24px 52px; font-weight:700; border-top:1px solid var(--border); background:var(--surface-footer); }
-.contact a { text-decoration:none; transition: color 0.2s ease; }
-.contact a:hover { color: var(--accent); } /* Melhoria: Feedback visual ao passar o mouse no rodapé */
-
-@media (max-width:850px) {
-  .nv { padding:16px 20px; gap:12px; }
-  .nv .lg { width:100%; }
-  .hr.landing-hero { grid-template-columns:1fr; text-align:center; margin:8px auto 0; padding:38px 24px; border-radius:28px 70px 28px 70px; }
-  .landing-hero > div:first-child { margin:0 auto; }
-  .landing-hero .lead { margin-left:auto; margin-right:auto; }
-  .landing-hero .actions { justify-content:center; }
-  .arch { width:min(270px,78vw); }
-  .stats.stats-row { margin-top:24px; margin-bottom:48px; }
-  .about-panel, #formacao, .experience-grid, #habilidades, .goals-panel { width:calc(100% - 28px); margin-bottom:38px; }
-  .about-panel, #formacao, #habilidades, .goals-panel, .experience-grid { border-radius:26px 70px 26px 70px; }
+  padding: 16px 0;
+  margin: 0 auto;
 }
-@media (max-width:560px) {
-  .stats.stats-row { grid-template-columns:1fr; max-width:420px; }
-  .formation-grid, .experience-grid, .skills-grid { grid-template-columns:1fr; }
-  .nv a:not(.btn) { font-size:12px; }
-  .landing-hero h1 { font-size:clamp(34px,10vw,48px); }
-  .contact { gap:16px; }
-  .stat-card { padding:16px 20px; }
+
+#root .nv .lg {
+  margin-right: auto;
+  color: var(--accent);
+
+  font: 700 32px var(--font-script);
+  white-space: nowrap;
+}
+
+#root .nv a:not(.btn) {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+#root .nv a:not(.btn):hover {
+  color: var(--accent);
+}
+
+#root .nv .icon-btn {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL
+   ========================================= */
+
+#root .landing-main {
+  width: 100%;
+}
+
+/* =========================================
+   HERO / APRESENTAÇÃO
+   ========================================= */
+
+#root .hr.landing-hero {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.15fr)
+    minmax(280px, .85fr);
+
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+
+  width: min(1240px, calc(100% - 48px));
+  min-height: 510px;
+
+  padding: clamp(42px, 6vw, 84px);
+  margin: 14px auto 0;
+
+  color: #fff4f1;
+  background: var(--surface-hero);
+
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 34px 110px 34px 110px;
+
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .22);
+
+  overflow: hidden;
+  position: relative;
+}
+
+#root .landing-hero > div:first-child {
+  max-width: 680px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Pequeno texto acima do título */
+#root .landing-hero .kicker {
+  display: inline-block;
+
+  padding: 8px 15px;
+
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, .08);
+  color: #ffb3c8;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+/* Título principal */
+#root .landing-hero h1 {
+  margin: 22px 0 18px;
+  max-width: 700px;
+
+  color: #fff8f5;
+
+  font-size: clamp(40px, 5.2vw, 70px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+#root .landing-hero h1 em {
+  color: #ff789e;
+
+  font: 700 1.12em var(--font-script);
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+/* Descrição */
+#root .landing-hero .lead {
+  max-width: 590px;
+  margin: 0;
+
+  color: #dfcbd5;
+
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.8;
+}
+
+/* Botões */
+#root .landing-hero .actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-wrap: wrap;
+
+  margin-top: 30px;
+}
+
+#root .landing-page .btn {
+  min-height: 46px;
+  padding: 0 22px;
+
+  border-radius: 999px;
+
+  font: 700 14px var(--font-body);
+  text-decoration: none;
+
+  transition: transform .2s ease, background .2s ease;
+}
+
+#root .landing-page .btn:hover {
+  transform: translateY(-2px);
+}
+
+#root .landing-page .btn.primary {
+  border: 1px solid #ff4f83;
+  background: #ff4f83;
+  color: #24121d;
+}
+
+#root .landing-page .btn:not(.primary) {
+  border: 1px solid rgba(255, 255, 255, .4);
+  background: transparent;
+  color: #fff4f1;
+}
+
+/* =========================================
+   IMAGEM DE PERFIL
+   ========================================= */
+
+#root .arch {
+  justify-self: center;
+
+  width: min(100%, 350px);
+  aspect-ratio: 4 / 5;
+
+  border: 7px solid rgba(255, 255, 255, .16);
+  border-radius: 190px 190px 30px 30px;
+
+  background: #271725;
+
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .32);
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+#root .arch img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =========================================
+   ESTATÍSTICAS
+   ========================================= */
+
+#root .stats.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+
+  width: min(960px, calc(100% - 48px));
+
+  margin: 28px auto 76px;
+  padding: 0;
+}
+
+#root .stats .stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 112px;
+  padding: 20px 24px;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--card);
+  box-shadow: var(--shadow);
+
+  text-align: center;
+}
+
+#root .stats .stat .v {
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+#root .stats .stat .k {
+  margin-top: 6px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   SEÇÕES INTERNAS
+   ========================================= */
+
+#root .about-panel,
+#root #formacao,
+#root .experience-grid,
+#root #habilidades,
+#root .goals-panel {
+  width: min(1240px, calc(100% - 48px));
+  max-width: 1240px;
+
+  margin: 0 auto 54px;
+
+  position: relative;
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* Sobre mim */
+#root .about-panel {
+  padding: clamp(30px, 5vw, 64px);
+
+  border-radius: 100px 28px;
+  background: var(--surface-about);
+}
+
+/* Formação */
+#root #formacao {
+  padding: clamp(30px, 5vw, 58px);
+
+  border-radius: 28px 100px;
+  background: var(--surface-formation);
+}
+
+/* Experiências */
+#root .experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+
+  padding: clamp(28px, 4vw, 48px);
+
+  border-radius: 100px 28px;
+  background: var(--surface-experience);
+}
+
+/* Habilidades */
+#root #habilidades {
+  padding: clamp(30px, 5vw, 58px);
+
+  border-radius: 28px 100px;
+  background: var(--surface-skills);
+}
+
+/* Objetivos */
+#root .goals-panel {
+  padding: clamp(30px, 5vw, 58px);
+
+  border-radius: 100px 28px;
+  background: var(--surface-goals);
+}
+
+/* Títulos das seções */
+#root .about-panel h2,
+#root .section-heading h2,
+#root .goals-panel h2 {
+  margin: 8px 0 12px;
+
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+}
+
+/* Textos */
+#root .about-panel p,
+#root .goals-panel p {
+  max-width: 1050px;
+  margin: 10px 0;
+  line-height: 1.85;
+}
+
+/* Cabeçalhos */
+#root .section-heading {
+  padding: 0 4px 22px;
+}
+
+#root .section-heading p {
+  margin: 7px 0 0;
+  color: var(--muted);
+}
+
+/* =========================================
+   CARDS
+   ========================================= */
+
+#root .formation-grid,
+#root .skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 0;
+}
+
+#root .info-card,
+#root .skill-card {
+  min-height: 145px;
+  padding: 26px;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--card-tint);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .06);
+}
+
+#root .info-card h3,
+#root .skill-card h3 {
+  margin: 8px 0;
+  font-size: 19px;
+}
+
+#root .info-card p {
+  line-height: 1.7;
+}
+
+#root .experience-grid .info-card {
+  background: var(--card-tint);
+}
+
+/* Ações dos cards */
+#root .skill-card .actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* Etiquetas */
+#root .chip {
+  display: inline-block;
+
+  padding: 6px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+
+#root .contact {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+
+  padding: 34px 24px 52px;
+
+  border-top: 1px solid var(--border);
+  background: var(--surface-footer);
+
+  font-weight: 700;
+}
+
+#root .contact a {
+  color: var(--text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  transition: color .2s ease;
+}
+
+#root .contact a:hover {
+  color: var(--accent);
+}
+
+/* =========================================
+   TABLETS
+   ========================================= */
+
+@media (max-width: 850px) {
+
+  #root .nv {
+    width: calc(100% - 36px);
+    justify-content: center;
+    gap: 14px 20px;
+  }
+
+  #root .nv .lg {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+
+  #root .hr.landing-hero {
+    grid-template-columns: 1fr;
+
+    width: calc(100% - 32px);
+    min-height: auto;
+
+    gap: 34px;
+    padding: 42px 28px;
+    margin-top: 8px;
+
+    border-radius: 28px 70px;
+    text-align: center;
+  }
+
+  #root .landing-hero > div:first-child {
+    margin: 0 auto;
+  }
+
+  #root .landing-hero .lead {
+    margin: 0 auto;
+  }
+
+  #root .landing-hero .actions {
+    justify-content: center;
+  }
+
+  #root .arch {
+    width: min(300px, 78vw);
+  }
+
+  #root .about-panel,
+  #root #formacao,
+  #root .experience-grid,
+  #root #habilidades,
+  #root .goals-panel {
+    width: calc(100% - 32px);
+    margin-bottom: 38px;
+    border-radius: 28px 70px;
+  }
+}
+
+/* =========================================
+   CELULARES
+   ========================================= */
+
+@media (max-width: 560px) {
+
+  #root .nv {
+    gap: 12px 16px;
+  }
+
+  #root .nv a:not(.btn) {
+    font-size: 13px;
+  }
+
+  #root .hr.landing-hero {
+    padding: 34px 20px;
+  }
+
+  #root .landing-hero h1 {
+    font-size: clamp(36px, 10vw, 48px);
+  }
+
+  #root .landing-hero .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #root .landing-hero .actions .btn {
+    width: 100%;
+  }
+
+  #root .stats.stats-row {
+    grid-template-columns: 1fr;
+
+    width: min(420px, calc(100% - 32px));
+    margin: 22px auto 48px;
+  }
+
+  #root .formation-grid,
+  #root .experience-grid,
+  #root .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #root .contact {
+    gap: 14px;
+    flex-direction: column;
+  }
 }
