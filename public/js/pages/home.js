@@ -1,243 +1,245 @@
-
 import { api } from '../core/api.js';
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
 import { toggleTheme, currentTheme } from '../core/theme.js';
 
 // ==========================================
-// 1. USUÁRIO E TEMA
+// FUNÇÃO PRINCIPAL (INIT)
 // ==========================================
 
-const user = await getUser();
+async function init() {
+  const root = document.getElementById('root');
 
-const themeBtn = el('button', {
-  class: 'icon-btn',
-  type: 'button',
-  title: 'Alternar tema',
-  'aria-label': 'Alternar entre modo claro e escuro',
-  text: currentTheme() === 'dark' ? '☀' : '☾'
-});
+  if (!root) {
+    throw new Error('Elemento #root não encontrado.');
+  }
 
-themeBtn.addEventListener('click', async () => {
-  const theme = await toggleTheme(Boolean(user));
-  themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
-});
+  // ==========================================
+  // 1. USUÁRIO E TEMA
+  // ==========================================
 
-// ==========================================
-// 2. ESTATÍSTICAS DO PORTFÓLIO
-// ==========================================
+  let user = null;
+  try {
+    user = await getUser();
+  } catch (error) {
+    console.warn('Usuário não autenticado:', error);
+  }
 
-const stats = el('section', {
-  class: 'stats stats-row',
-  'aria-label': 'Números do portfólio'
-});
-
-api('/stats')
-  .then((s) => {
-    if (!s) return;
-
-    const card = (value, label) =>
-      el(
-        'div',
-        { class: 'card stat stat-card' },
-        el('span', {
-          class: 'v',
-          text: String(value || 0)
-        }),
-        el('span', {
-          class: 'k',
-          text: label
-        })
-      );
-
-    stats.replaceChildren(
-      card(s.materias, 'matérias'),
-      card(s.aulas, 'aulas registradas'),
-      card(s.atividades, 'atividades')
-    );
-  })
-  .catch((error) => {
-    console.error('Não foi possível carregar as estatísticas:', error);
-    stats.style.display = 'none';
+  const themeBtn = el('button', {
+    class: 'icon-btn',
+    type: 'button',
+    title: 'Alternar tema',
+    'aria-label': 'Alternar entre modo claro e escuro',
+    text: currentTheme() === 'dark' ? '☀' : '☾'
   });
 
-// ==========================================
-// 3. NAVEGAÇÃO
-// ==========================================
+  themeBtn.addEventListener('click', async () => {
+    const theme = await toggleTheme(Boolean(user));
+    themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
+  });
 
-const navigation = el(
-  'nav',
-  {
-    class: 'nv',
-    'aria-label': 'Navegação principal'
-  },
+  // ==========================================
+  // 2. ESTATÍSTICAS DO PORTFÓLIO
+  // ==========================================
 
-  el('span', {
-    class: 'lg',
-    text: 'Vitória Caroline'
-  }),
+  const stats = el('section', {
+    class: 'stats stats-row',
+    'aria-label': 'Números do portfólio'
+  });
 
-  el('a', {
-    href: '/materias',
-    text: 'Matérias'
-  }),
+  api('/stats')
+    .then((s) => {
+      if (!s) return;
 
-  el('a', {
-    href: '/sobre-mim',
-    text: 'Sobre mim'
-  }),
+      const card = (value, label) =>
+        el(
+          'div',
+          { class: 'card stat stat-card' },
+          el('span', {
+            class: 'v',
+            text: String(value || 0)
+          }),
+          el('span', {
+            class: 'k',
+            text: label
+          })
+        );
 
-  el('a', {
-    href: '/dashboard',
-    text: 'Dashboard'
-  }),
-
-  themeBtn,
-
-  user
-    ? el('a', {
-        class: 'btn primary',
-        href: '/dashboard',
-        text: 'Meu painel'
-      })
-    : el('a', {
-        class: 'btn primary',
-        href: '/login',
-        text: 'Entrar'
-      })
-);
-
-// ==========================================
-// 4. FOTO DE PERFIL
-// ==========================================
-
-const profileImage = el('img', {
-  src: '/assets/foto-perfil.jpeg',
-  alt: 'Fotografia de perfil de Vitória Caroline',
-  loading: 'eager'
-});
-
-profileImage.addEventListener('error', () => {
-  profileImage.replaceWith(
-    el('span', {
-      class: 'muted',
-      style: 'padding: 20px; text-align: center; font-size: 14px;',
-      text: 'Adicione sua foto em public/assets/foto-perfil.jpeg'
+      stats.replaceChildren(
+        card(s.materias, 'matérias'),
+        card(s.aulas, 'aulas registradas'),
+        card(s.atividades, 'atividades')
+      );
     })
-  );
-});
+    .catch((error) => {
+      console.error('Não foi possível carregar as estatísticas:', error);
+      stats.style.display = 'none';
+    });
 
-const photoFrame = el(
-  'div',
-  { class: 'arch' },
-  profileImage
-);
+  // ==========================================
+  // 3. NAVEGAÇÃO (CORRIGIDA)
+  // ==========================================
 
-// ==========================================
-// 5. APRESENTAÇÃO PRINCIPAL
-// ==========================================
+  const navigation = el(
+    'nav',
+    {
+      class: 'nv',
+      'aria-label': 'Navegação principal'
+    },
 
-const hero = el(
-  'section',
-  {
-    class: 'hr landing-hero',
-    'aria-label': 'Apresentação'
-  },
-
-  el(
-    'div',
-    {},
-
+    // Título na esquerda
     el('span', {
-      class: 'kicker',
-      text: 'Olá, eu sou Vitória Caroline'
+      class: 'lg',
+      text: 'Vitória Caroline'
     }),
 
-    el(
-      'h1',
-      {},
-      'Transformando ideias em ',
-      el('em', {
-        text: 'experiências'
-      }),
-      ' digitais'
-    ),
+    // (Os links Matérias, Sobre mim e Dashboard foram REMOVIDOS daqui)
 
-    el('p', {
-      class: 'lead',
-      text: 'Estudante de tecnologia, apaixonada por desenvolvimento de software, criatividade, inovação e aprendizado contínuo.'
-    }),
+    themeBtn,
+
+    // Botão na direita
+    user
+      ? el('a', {
+          class: 'btn primary',
+          href: '/dashboard',
+          text: 'Meu painel'
+        })
+      : el('a', {
+          class: 'btn primary',
+          href: '/login',
+          text: 'Entrar'
+        })
+  );
+
+  // ==========================================
+  // 4. FOTO DE PERFIL
+  // ==========================================
+
+  const profileImage = el('img', {
+    src: '/assets/foto-perfil.jpeg',
+    alt: 'Fotografia de perfil de Vitória Caroline',
+    loading: 'eager'
+  });
+
+  profileImage.addEventListener('error', () => {
+    profileImage.replaceWith(
+      el('span', {
+        class: 'muted',
+        style: 'padding: 20px; text-align: center; font-size: 14px;',
+        text: 'Adicione sua foto em public/assets/foto-perfil.jpeg'
+      })
+    );
+  });
+
+  const photoFrame = el(
+    'div',
+    { class: 'arch' },
+    profileImage
+  );
+
+  // ==========================================
+  // 5. APRESENTAÇÃO PRINCIPAL
+  // ==========================================
+
+  const hero = el(
+    'section',
+    {
+      class: 'hr landing-hero',
+      'aria-label': 'Apresentação'
+    },
 
     el(
       'div',
-      { class: 'actions' },
+      {},
 
-      el('a', {
-        class: 'btn primary',
-        href: '/materias',
-        text: 'Ver minhas matérias'
+      el('span', {
+        class: 'kicker',
+        text: 'Olá, eu sou Vitória Caroline'
       }),
 
-      el('a', {
-        class: 'btn',
-        href: '/sobre-mim',
-        text: 'Conheça minha história'
-      })
-    )
-  ),
+      el(
+        'h1',
+        {},
+        'Transformando ideias em ',
+        el('em', {
+          text: 'experiências'
+        }),
+        ' digitais'
+      ),
 
-  photoFrame
-);
+      el('p', {
+        class: 'lead',
+        text: 'Estudante de tecnologia, apaixonada por desenvolvimento de software, criatividade, inovação e aprendizado contínuo.'
+      }),
 
-// ==========================================
-// 6. RODAPÉ E CONTATOS
-// ==========================================
+      el(
+        'div',
+        { class: 'actions' },
 
-const footer = el(
-  'footer',
-  { class: 'contact' },
+        el('a', {
+          class: 'btn primary',
+          href: '/materias',
+          text: 'Ver minhas matérias'
+        }),
 
-  el('a', {
-    href: 'mailto:carolineestudando@gmail.com',
-    text: 'carolineestudando@gmail.com'
-  }),
+        el('a', {
+          class: 'btn',
+          href: '/sobre-mim',
+          text: 'Conheça minha história'
+        })
+      )
+    ),
 
-  el('a', {
-    href: 'https://www.linkedin.com/in/vitoria-caroline',
-    target: '_blank',
-    rel: 'noopener noreferrer',
-    text: 'LinkedIn'
-  }),
+    photoFrame
+  );
 
-  el('a', {
-    href: 'https://www.instagram.com/vicodegirl',
-    target: '_blank',
-    rel: 'noopener noreferrer',
-    text: 'Instagram'
-  })
-);
+  // ==========================================
+  // 6. RODAPÉ E CONTATOS
+  // ==========================================
 
-// ==========================================
-// 7. RENDERIZAR A PÁGINA INICIAL
-// ==========================================
+  const footer = el(
+    'footer',
+    { class: 'contact' },
 
-const root = document.getElementById('root');
+    el('a', {
+      href: 'mailto:carolineestudando@gmail.com',
+      text: 'carolineestudando@gmail.com'
+    }),
 
-if (!root) {
-  throw new Error('Elemento #root não encontrado.');
+    el('a', {
+      href: 'https://www.linkedin.com/in/vitoria-caroline',
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: 'LinkedIn'
+    }),
+
+    el('a', {
+      href: 'https://www.instagram.com/vicodegirl',
+      target: '_blank',
+      rel: 'noopener noreferrer',
+      text: 'Instagram'
+    })
+  );
+
+  // ==========================================
+  // 7. RENDERIZAR A PÁGINA INICIAL
+  // ==========================================
+
+  root.classList.add('landing-page');
+
+  root.replaceChildren(
+    navigation,
+
+    el(
+      'main',
+      { class: 'landing-main' },
+      hero,
+      stats
+    ),
+
+    footer
+  );
 }
 
-root.classList.add('landing-page');
-
-root.replaceChildren(
-  navigation,
-
-  el(
-    'main',
-    { class: 'landing-main' },
-    hero,
-    stats
-  ),
-
-  footer
-);
+// Executa a função
+init();
