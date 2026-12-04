@@ -1,10 +1,8 @@
 
-/* ==================================================
-   PORTFÓLIO - PÁGINA INICIAL
-   Vitória Caroline
-   ================================================== */
-
-/* 1. VARIÁVEIS */
+/* ==========================================
+   PORTFÓLIO - VITÓRIA CAROLINE
+   DESIGN ORIGINAL DA PÁGINA INICIAL
+   ========================================== */
 
 :root {
   --home-bg: #fffafc;
@@ -30,8 +28,6 @@ html[data-theme="dark"] {
   --home-shadow: 0 15px 45px rgba(0, 0, 0, .25);
 }
 
-/* 2. CONFIGURAÇÕES GERAIS */
-
 * {
   box-sizing: border-box;
 }
@@ -48,160 +44,128 @@ body {
   transition: background .25s ease, color .25s ease;
 }
 
-#root.landing-page {
-  width: 100%;
+#root {
   min-height: 100vh;
-  overflow: hidden;
-  background: var(--home-bg);
-  color: var(--home-text);
 }
 
-.landing-page a {
-  transition: .2s ease;
-}
+/* CABEÇALHO */
 
-.landing-page h1,
-.landing-page h2,
-.landing-page h3 {
-  color: var(--home-text);
-}
-
-.landing-page p {
-  line-height: 1.8;
-}
-
-.landing-main {
-  width: min(1400px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 28px 0 80px;
-}
-
-.muted {
-  color: var(--home-muted);
-}
-
-/* 3. NAVEGAÇÃO */
-
-.nv {
+.home-header {
   width: min(1400px, calc(100% - 48px));
   min-height: 86px;
   margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(12px, 2vw, 28px);
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--home-border);
+  gap: 28px;
 }
 
-.lg {
-  margin-right: auto;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
   color: var(--home-text);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 22px;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.nv a {
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--home-pink);
+  color: white;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.home-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(15px, 2vw, 30px);
+}
+
+.home-nav a {
   color: var(--home-muted);
   text-decoration: none;
   font-size: 13px;
   font-weight: 700;
-  white-space: nowrap;
+  transition: color .2s ease;
 }
 
-.nv a:hover {
+.home-nav a:hover,
+.home-nav a.active {
   color: var(--home-pink);
 }
 
-/* 4. BOTÃO DE TEMA */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-.icon-btn {
+.theme-toggle {
   width: 42px;
   height: 42px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
   border: 1px solid var(--home-border);
   border-radius: 50%;
   background: var(--home-card);
-  color: var(--home-text);
   cursor: pointer;
-  font-size: 19px;
-  transition: .2s ease;
+  font-size: 17px;
 }
 
-.icon-btn:hover {
-  background: var(--home-soft);
-  transform: rotate(15deg);
-}
-
-/* 5. BOTÕES */
-
-.btn {
-  min-height: 46px;
-  padding: 0 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--home-pink);
+.home-login {
+  padding: 12px 20px;
   border-radius: 999px;
-  background: transparent;
-  color: var(--home-pink);
-  text-decoration: none;
+  background: var(--home-pink);
+  color: #fff;
   font-size: 12px;
   font-weight: 800;
-  cursor: pointer;
-  transition: .2s ease;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
 }
 
-.btn:hover {
-  background: var(--home-soft);
+.home-login:hover {
+  background: var(--home-pink-dark);
   transform: translateY(-2px);
 }
 
-.btn.primary {
-  background: var(--home-pink);
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(217, 77, 145, .2);
-}
+/* CONTEÚDO */
 
-.btn.primary:hover {
-  background: var(--home-pink-dark);
-  border-color: var(--home-pink-dark);
-  color: #fff;
-}
-
-/* 6. APRESENTAÇÃO PRINCIPAL */
-
-.landing-hero {
+.home-main {
   width: 100%;
-  min-height: 570px;
-  margin: 25px auto 65px;
-  padding: clamp(35px, 7vw, 95px);
+}
 
+/* APRESENTAÇÃO */
+
+.hero-section {
+  width: min(1400px, calc(100% - 48px));
+  min-height: 570px;
+  margin: 28px auto 0;
+  padding: clamp(40px, 7vw, 100px);
   display: grid;
   grid-template-columns: 1.2fr .8fr;
   align-items: center;
-  gap: 55px;
-
-  position: relative;
-  overflow: hidden;
-
+  gap: 65px;
   background: linear-gradient(
     120deg,
     #fff0f5,
     #f9e3ee 55%,
     #f4dce9
   );
-
   border: 1px solid var(--home-border);
   border-radius: 32px 110px 32px 110px;
   box-shadow: var(--home-shadow);
+  position: relative;
+  overflow: hidden;
 }
 
-html[data-theme="dark"] .landing-hero {
+html[data-theme="dark"] .hero-section {
   background: linear-gradient(
     120deg,
     #211421,
@@ -210,73 +174,124 @@ html[data-theme="dark"] .landing-hero {
   );
 }
 
-.landing-hero > div:first-child {
+.hero-content {
   max-width: 720px;
   position: relative;
   z-index: 1;
 }
 
-/* 7. TEXTOS DA APRESENTAÇÃO */
-
-.kicker {
+.hero-tag,
+.section-eyebrow {
   display: inline-block;
   color: var(--home-pink);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 800;
-  letter-spacing: .15em;
+  letter-spacing: .17em;
   text-transform: uppercase;
 }
 
-.landing-hero h1 {
+.hero-tag {
+  padding: 9px 15px;
+  background: rgba(255, 255, 255, .65);
+  border: 1px solid var(--home-border);
+  border-radius: 999px;
+}
+
+html[data-theme="dark"] .hero-tag {
+  background: rgba(255, 255, 255, .06);
+}
+
+.hero-content h1 {
   margin: 26px 0 20px;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Georgia, serif;
   font-size: clamp(42px, 5.5vw, 72px);
-  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -.04em;
 }
 
-.landing-hero h1 em {
+.hero-content h1 em {
   color: var(--home-pink);
   font-style: italic;
 }
 
-.lead {
+.hero-description {
   max-width: 590px;
-  margin: 0;
   color: var(--home-muted);
   font-size: 16px;
   line-height: 1.9;
 }
 
-/* 8. AÇÕES E BOTÕES DA APRESENTAÇÃO */
-
-.actions {
+.hero-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 13px;
-  margin-top: 28px;
+  margin-top: 30px;
 }
 
-/* 9. FOTOGRAFIA */
+.button-primary,
+.button-secondary {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 23px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s ease;
+}
 
-.arch {
-  width: min(350px, 100%);
+.button-primary {
+  color: white;
+  background: var(--home-pink);
+  box-shadow: 0 8px 20px rgba(217, 77, 145, .2);
+}
+
+.button-primary:hover {
+  background: var(--home-pink-dark);
+  transform: translateY(-3px);
+}
+
+.button-secondary {
+  color: var(--home-pink);
+  background: transparent;
+  border: 1px solid var(--home-pink);
+}
+
+.button-secondary:hover {
+  background: var(--home-soft);
+}
+
+.hero-caption {
+  margin-top: 35px;
+  color: var(--home-muted);
+  font-size: 11px;
+  letter-spacing: .06em;
+}
+
+/* IMAGEM */
+
+.hero-photo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.photo-decoration {
+  width: min(340px, 100%);
   aspect-ratio: 4 / 5;
-  justify-self: center;
   padding: 9px;
-
-  border: 1px solid rgba(217, 77, 145, .35);
+  border: 1px solid rgba(217, 77, 145, .3);
   border-radius: 190px 190px 28px 28px;
-
   background: rgba(255, 255, 255, .7);
   box-shadow: 0 25px 60px rgba(100, 30, 70, .16);
-
   overflow: hidden;
 }
 
-.arch img {
+.photo-decoration img {
   display: block;
   width: 100%;
   height: 100%;
@@ -284,45 +299,60 @@ html[data-theme="dark"] .landing-hero {
   border-radius: 180px 180px 20px 20px;
 }
 
-.arch span {
-  display: grid;
-  width: 100%;
-  height: 100%;
-  place-items: center;
-  padding: 15px;
-  color: var(--home-muted);
-  text-align: center;
-  font-size: 13px;
+.photo-note {
+  margin-top: 18px;
+  color: var(--home-pink);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
 }
 
-/* 10. ESTATÍSTICAS */
+/* ESTATÍSTICAS */
 
-.stats-row {
-  width: min(1120px, 100%);
-  margin: 0 auto 85px;
+.stats-section {
+  width: min(1120px, calc(100% - 48px));
+  margin: 100px auto;
+}
 
+.stats-heading,
+.highlights-heading {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.stats-heading h2,
+.highlights-heading h2 {
+  margin: 10px 0;
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 4vw, 42px);
+}
+
+.stats-heading p,
+.highlights-heading p {
+  color: var(--home-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
 .stat-card {
-  min-height: 175px;
+  min-height: 180px;
   padding: 28px;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-
+  gap: 9px;
   background: var(--home-card);
   border: 1px solid var(--home-border);
   border-radius: 24px;
-
   box-shadow: var(--home-shadow);
   text-align: center;
-
   transition: transform .25s ease;
 }
 
@@ -330,15 +360,18 @@ html[data-theme="dark"] .landing-hero {
   transform: translateY(-6px);
 }
 
-.stat-card .v {
+.stat-symbol {
+  font-size: 24px;
+}
+
+.stat-number {
   color: var(--home-pink);
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 42px;
-  font-weight: 700;
+  font-family: Georgia, serif;
+  font-size: 40px;
   line-height: 1;
 }
 
-.stat-card .k {
+.stat-label {
   color: var(--home-muted);
   font-size: 12px;
   font-weight: 800;
@@ -346,325 +379,243 @@ html[data-theme="dark"] .landing-hero {
   text-transform: uppercase;
 }
 
-/* 11. SOBRE MIM E OBJETIVOS */
+/* DESTAQUES */
 
-.about-panel,
-.goals-panel {
-  margin-bottom: 65px;
-  padding: clamp(28px, 5vw, 60px);
-
-  background: var(--home-card);
+.highlights-section {
+  width: min(1400px, calc(100% - 48px));
+  margin: 0 auto 100px;
+  padding: clamp(35px, 6vw, 75px);
+  background: linear-gradient(130deg, #fff5f8, #f7eaf3);
   border: 1px solid var(--home-border);
-  border-radius: 28px;
-
-  box-shadow: var(--home-shadow);
+  border-radius: 110px 28px 110px 28px;
 }
 
-.about-panel h2,
-.goals-panel h2 {
-  margin: 12px 0 22px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(30px, 4vw, 44px);
+html[data-theme="dark"] .highlights-section {
+  background: linear-gradient(130deg, #211521, #321c2e);
 }
 
-.about-panel p,
-.goals-panel p {
-  max-width: 1000px;
-  margin: 13px 0;
-  color: var(--home-muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-/* 12. CABEÇALHOS DAS SEÇÕES */
-
-.section-heading {
-  margin: 0 auto 35px;
-  text-align: center;
-}
-
-.section-heading h2 {
-  margin: 12px 0;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(30px, 4vw, 43px);
-}
-
-.section-heading p {
-  max-width: 700px;
-  margin: 0 auto;
-  color: var(--home-muted);
-  font-size: 14px;
-}
-
-/* 13. GRIDS */
-
-.grid {
+.highlights-grid {
   display: grid;
-  width: 100%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
-.grid.g2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.formation-grid,
-.experience-grid,
-.skills-grid {
-  margin-bottom: 65px;
-}
-
-/* 14. CARDS DE FORMAÇÃO E EXPERIÊNCIAS */
-
-.info-card {
-  min-height: 190px;
+.highlight-card {
+  min-height: 255px;
   padding: 30px;
-
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background: var(--home-card);
   border: 1px solid var(--home-border);
   border-radius: 23px;
-
+  color: var(--home-text);
+  text-decoration: none;
   box-shadow: var(--home-shadow);
   transition: transform .25s ease, border-color .25s ease;
 }
 
-.info-card:hover {
-  transform: translateY(-5px);
+.highlight-card:hover {
+  transform: translateY(-7px);
   border-color: var(--home-pink);
 }
 
-.info-card .kicker {
-  font-size: 10px;
+.highlight-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--home-soft);
+  font-size: 23px;
 }
 
-.info-card h3 {
-  margin: 14px 0 10px;
-  font-family: "Playfair Display", Georgia, serif;
+.highlight-card h3 {
+  margin: 22px 0 8px;
+  font-family: Georgia, serif;
   font-size: 22px;
 }
 
-.info-card p {
-  margin: 0;
+.highlight-card p {
+  margin: 0 0 20px;
   color: var(--home-muted);
   font-size: 13px;
   line-height: 1.8;
 }
 
-/* 15. CARDS DE HABILIDADES */
-
-.skill-card {
-  min-height: 200px;
-  padding: 30px;
-
-  background: var(--home-card);
-  border: 1px solid var(--home-border);
-  border-radius: 23px;
-
-  box-shadow: var(--home-shadow);
-  transition: transform .25s ease;
-}
-
-.skill-card:hover {
-  transform: translateY(-5px);
-}
-
-.skill-card h3 {
-  margin: 0 0 12px;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 23px;
-}
-
-.skill-card p {
-  margin: 0;
-  color: var(--home-muted);
-  font-size: 13px;
-}
-
-/* 16. ETIQUETAS DE TECNOLOGIAS */
-
-.chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  margin: 5px 5px 5px 0;
-  padding: 8px 15px;
-
-  background: var(--home-soft);
-  border: 1px solid var(--home-border);
-  border-radius: 999px;
-
+.highlight-link {
+  margin-top: auto;
   color: var(--home-pink);
   font-size: 12px;
-  font-weight: 700;
-
-  transition: .2s ease;
+  font-weight: 800;
 }
 
-.chip:hover {
-  background: var(--home-pink);
-  color: white;
-  border-color: var(--home-pink);
-}
+/* RODAPÉ */
 
-/* 17. RODAPÉ */
-
-.contact {
-  width: 100%;
-  min-height: 115px;
-  padding: 35px 24px;
-
+.home-footer {
+  padding: 45px 24px 30px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 30px;
-
+  gap: 25px;
   background: var(--home-soft);
   border-top: 1px solid var(--home-border);
 }
 
-.contact a {
+.footer-brand strong {
+  font-family: Georgia, serif;
+  font-size: 21px;
+}
+
+.footer-brand p {
+  color: var(--home-muted);
+  font-size: 12px;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.footer-social a {
   color: var(--home-pink);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   text-decoration: none;
 }
 
-.contact a:hover {
-  color: var(--home-pink-dark);
+.footer-social a:hover {
   text-decoration: underline;
 }
 
-/* 18. ACESSIBILIDADE */
-
-.landing-page a:focus-visible,
-.landing-page button:focus-visible {
-  outline: 3px solid var(--home-pink);
-  outline-offset: 4px;
+.footer-copy {
+  width: 100%;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--home-border);
+  color: var(--home-muted);
+  font-size: 11px;
+  text-align: center;
 }
 
-/* 19. RESPONSIVIDADE - TABLETS */
+/* TABLETS */
 
 @media (max-width: 950px) {
-  .nv {
-    justify-content: center;
+  .home-header {
+    flex-wrap: wrap;
     padding: 20px 0;
-    gap: 18px;
   }
 
-  .lg {
+  .home-nav {
+    order: 3;
     width: 100%;
-    margin: 0;
-    text-align: center;
+    flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
-  .landing-hero {
+  .hero-section {
     grid-template-columns: 1fr;
-    gap: 40px;
     text-align: center;
+    gap: 45px;
     border-radius: 35px 75px;
   }
 
-  .landing-hero > div:first-child {
+  .hero-content {
     margin: auto;
   }
 
-  .lead {
+  .hero-description {
     margin-left: auto;
     margin-right: auto;
   }
 
-  .actions {
+  .hero-actions {
     justify-content: center;
   }
 
-  .arch {
-    width: min(330px, 85%);
+  .highlights-section {
+    border-radius: 35px 75px;
   }
 }
 
-/* 20. RESPONSIVIDADE - CELULARES */
+/* CELULARES */
 
 @media (max-width: 650px) {
-  .nv {
+  .home-header,
+  .hero-section,
+  .stats-section,
+  .highlights-section {
     width: calc(100% - 28px);
-    gap: 14px;
   }
 
-  .nv a {
+  .home-header {
+    gap: 16px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .home-nav {
+    gap: 15px;
+  }
+
+  .home-nav a {
     font-size: 12px;
   }
 
-  .landing-main {
-    width: calc(100% - 28px);
-    padding-top: 15px;
-  }
-
-  .landing-hero {
-    min-height: auto;
-    margin: 12px auto 45px;
+  .hero-section {
     padding: 40px 22px;
-    border-radius: 30px 65px;
+    margin-top: 10px;
   }
 
-  .landing-hero h1 {
+  .hero-content h1 {
     font-size: clamp(36px, 10vw, 48px);
   }
 
-  .lead {
+  .hero-description {
     font-size: 14px;
   }
 
-  .arch {
+  .photo-decoration {
     width: min(270px, 85%);
   }
 
-  .stats-row {
+  .stats-section {
+    margin: 65px auto;
+  }
+
+  .stats-grid,
+  .highlights-grid {
     grid-template-columns: 1fr;
-    margin-bottom: 55px;
   }
 
   .stat-card {
     min-height: 145px;
   }
 
-  .grid.g2 {
-    grid-template-columns: 1fr;
+  .highlights-section {
+    margin-bottom: 60px;
+    padding: 35px 20px;
   }
 
-  .about-panel,
-  .goals-panel {
-    padding: 28px 22px;
-    margin-bottom: 45px;
-  }
-
-  .formation-grid,
-  .experience-grid,
-  .skills-grid {
-    margin-bottom: 45px;
-  }
-
-  .info-card,
-  .skill-card {
-    padding: 24px;
-  }
-
-  .contact {
+  .home-footer {
     flex-direction: column;
-    gap: 18px;
-    text-align: center;
+    align-items: flex-start;
+  }
+
+  .footer-copy {
+    text-align: left;
   }
 }
-
-/* 21. REDUÇÃO DE MOVIMENTO */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
     transition-duration: .01ms !important;
   }
 }
