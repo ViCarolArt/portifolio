@@ -18,29 +18,60 @@ const main = renderShell({
 });
 
 // ==========================================
-// 2. FUNÇÕES AUXILIARES
+// 2. CAMINHOS DAS IMAGENS
+// ==========================================
+
+const IMG = '/assets/sobre-mim/';
+
+const images = {
+  perfil: `${IMG}foto-perfil.jpeg`,
+  china: `${IMG}china.jpg`,
+  doramas: `${IMG}doramas.jpg`,
+  fenui: `${IMG}fenui.jpeg`,
+  robotica: `${IMG}robotica.jpeg`,
+  magneticos: `${IMG}magneticos.jpeg`,
+  personagens: `${IMG}personagens.png`,
+
+  // Arquivos ainda não associados a uma seção:
+  perfilAlternativo: `${IMG}perfil.jpeg`,
+  fotoExtra: `${IMG}Foto1-310-1200x609-1.jpg`,
+  download: `${IMG}download.png`
+};
+
+// ==========================================
+// 3. FUNÇÕES AUXILIARES
 // ==========================================
 
 function createSection(label, title, description) {
   return el(
     'section',
     { class: 'about-section' },
-    el('span', { class: 'about-eyebrow', text: label }),
+    el('span', {
+      class: 'about-eyebrow',
+      text: label
+    }),
     el('h2', { text: title }),
     el('p', { text: description })
   );
 }
 
 function createCard(image, alt, title, description, tags = []) {
+  const img = el('img', {
+    src: image,
+    alt,
+    loading: 'lazy'
+  });
+
+  // Mostra uma mensagem no console caso a imagem não seja encontrada.
+  img.addEventListener('error', () => {
+    console.error('Não foi possível carregar a imagem:', image);
+  });
+
   return el(
     'article',
     { class: 'about-card' },
 
-    el('img', {
-      src: image,
-      alt,
-      loading: 'lazy'
-    }),
+    img,
 
     el(
       'div',
@@ -83,8 +114,18 @@ function createTimeline(icon, title, description) {
 }
 
 // ==========================================
-// 3. APRESENTAÇÃO
+// 4. APRESENTAÇÃO
 // ==========================================
+
+const profileImage = el('img', {
+  class: 'about-photo',
+  src: images.perfil,
+  alt: 'Foto de Vitória Caroline'
+});
+
+profileImage.addEventListener('error', () => {
+  console.error('Erro ao carregar a foto de perfil:', images.perfil);
+});
 
 const hero = el(
   'section',
@@ -128,15 +169,11 @@ const hero = el(
     })
   ),
 
-  el('img', {
-    class: 'about-photo',
-    src: '/assets/sobre-mim/perfil.jpg',
-    alt: 'Foto de Vitória Caroline'
-  })
+  profileImage
 );
 
 // ==========================================
-// 4. MINHA HISTÓRIA COM A ARTE
+// 5. MINHA HISTÓRIA COM A ARTE
 // ==========================================
 
 const art = createSection(
@@ -151,15 +188,15 @@ art.append(
     { class: 'about-grid' },
 
     createCard(
-      '/assets/sobre-mim/desenho.jpg',
-      'Desenhos e pinturas',
+      images.fotoExtra,
+      'Imagem relacionada à minha trajetória artística',
       'Uma paixão desde a infância',
       'O desenho e a pintura fazem parte da minha história. Sempre gostei de transformar ideias em imagens, explorar diferentes estilos e colocar um pouco da minha personalidade em cada criação.',
       ['Arte', 'Desenho', 'Pintura']
     ),
 
     createCard(
-      '/assets/sobre-mim/fenui.jpg',
+      images.fenui,
       'Conquistas no concurso FENUI',
       'Minhas conquistas no FENUI',
       'No 2º ano do Ensino Fundamental, conquistei o 1º lugar no concurso FENUI de desenho. No ano seguinte, no 3º ano, conquistei o 3º lugar. Foram experiências muito especiais que marcaram minha trajetória.',
@@ -169,7 +206,7 @@ art.append(
 );
 
 // ==========================================
-// 5. MINHA HISTÓRIA COM A TECNOLOGIA
+// 6. MINHA HISTÓRIA COM A TECNOLOGIA
 // ==========================================
 
 const robotics = createSection(
@@ -184,7 +221,7 @@ robotics.append(
     { class: 'about-grid' },
 
     createCard(
-      '/assets/sobre-mim/robotica.jpg',
+      images.robotica,
       'Robótica educacional',
       'Meu primeiro contato com robótica',
       'No 6º ano do Ensino Fundamental, participei de atividades de robótica. Foi uma oportunidade de conhecer desafios que envolviam lógica, criatividade, construção e tecnologia.',
@@ -192,7 +229,7 @@ robotics.append(
     ),
 
     createCard(
-      '/assets/sobre-mim/magneticos.jpg',
+      images.magneticos,
       'Equipe Magnéticos na FIRST LEGO League',
       'FIRST LEGO League — Equipe Magnéticos',
       'Participei da FIRST LEGO League com a equipe Magnéticos, patrocinada pela John Deere. Essa experiência me aproximou ainda mais da tecnologia e mostrou a importância da colaboração, da criatividade e da resolução de problemas.',
@@ -202,7 +239,7 @@ robotics.append(
 );
 
 // ==========================================
-// 6. MEU LADO PESSOAL
+// 7. MEU LADO PESSOAL
 // ==========================================
 
 const interests = createSection(
@@ -217,7 +254,7 @@ interests.append(
     { class: 'about-grid' },
 
     createCard(
-      '/assets/sobre-mim/china.jpg',
+      images.china,
       'Cultura chinesa',
       'Cultura chinesa e idiomas',
       'Tenho muito interesse pela cultura chinesa e gosto de estudar sobre sua história, tradições, costumes e língua. Também tenho o objetivo de aprofundar meus conhecimentos em mandarim e conhecer mais de perto esse universo cultural.',
@@ -225,7 +262,7 @@ interests.append(
     ),
 
     createCard(
-      '/assets/sobre-mim/doramas.jpg',
+      images.doramas,
       'Dramas asiáticos',
       'Doramas e histórias',
       'Gosto de assistir a doramas e conhecer diferentes narrativas, personagens e culturas. É um dos meus momentos de lazer e uma forma divertida de entrar em contato com outras perspectivas.',
@@ -233,7 +270,7 @@ interests.append(
     ),
 
     createCard(
-      '/assets/sobre-mim/personagens.jpg',
+      images.personagens,
       'Personagens fofinhos',
       'Meu lado mais fofo',
       'Também adoro personagens fofinhos e cheios de personalidade! Pikachu, Hello Kitty e Kuromi estão entre meus favoritos. Gosto desse universo colorido, divertido e criativo.',
@@ -243,7 +280,7 @@ interests.append(
 );
 
 // ==========================================
-// 7. LINHA DO TEMPO
+// 8. LINHA DO TEMPO
 // ==========================================
 
 const timeline = createSection(
@@ -290,7 +327,7 @@ timeline.append(
 );
 
 // ==========================================
-// 8. MEUS OBJETIVOS
+// 9. MEUS OBJETIVOS
 // ==========================================
 
 const goals = createSection(
@@ -332,7 +369,7 @@ goals.append(
 );
 
 // ==========================================
-// 9. FRASE FINAL
+// 10. FRASE FINAL
 // ==========================================
 
 const quote = el(
@@ -349,7 +386,7 @@ const quote = el(
 );
 
 // ==========================================
-// 10. EXIBIR A PÁGINA
+// 11. EXIBIR A PÁGINA
 // ==========================================
 
 const page = el(
