@@ -488,14 +488,16 @@ async function init() {
               class: 'btn small',
               type: 'button',
               text: 'Aprovar',
-              style: 'background: #10b981; color: white; border: none;', // Verde para destaque
+              style: 'background: #10b981; color: white; border: none; font-weight: bold;', // Verde para destaque
               onclick: async () => {
+                btnAprovar.disabled = true;
                 try {
                   await api(`/users/${u._id}/approve`, { method: 'PATCH' });
-                  toast('Usuário aprovado!');
+                  toast('Usuário aprovado com sucesso!');
                   await carregar();
                 } catch (e) {
                   toast(msg(e));
+                  btnAprovar.disabled = false;
                 }
               }
             });
@@ -531,7 +533,7 @@ async function init() {
                 )
               ),
               el('div', { class: 'row-actions' },
-                u.status === 'pending' ? btnAprovar : null, // <-- Adicionado aqui
+                (u.status === 'pending' || u.status === 'PENDING') ? btnAprovar : null, // Só mostra se estiver pendente
                 btnSenha,
                 btnExcluir
               )
