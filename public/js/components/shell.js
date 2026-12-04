@@ -62,22 +62,16 @@ const NAV = [
     group: 'Portfólio',
     items: [
       ['Projetos', 'folder', null],
-      ['Projeto Integrador', 'code', '/pi'], // <-- Corrigido para /pi
+      ['Projeto Integrador', 'code', '/pi'],
       ['Artigos científicos', 'file', null],
       ['Cursos e conhecimentos', 'book', null],
       ['Blog', 'file', null]
     ]
   },
   {
-    group: 'Redes profissionais',
-    items: [
-      ['Minhas Redes', 'link', '/redes'] // <-- Link interno
-    ]
-  },
-  {
     group: 'Outros',
     items: [
-      ['Contato', 'mail', null],
+      ['Contato', 'mail', '/contatos'], // <-- Agora aponta para a nova página
       ['Configurações', 'settings', null],
       ['Painel administrativo', 'chart', '/admin']
     ]
