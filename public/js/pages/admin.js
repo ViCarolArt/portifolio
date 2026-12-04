@@ -483,6 +483,23 @@ async function init() {
               }
             });
 
+            // BOTÃO APROVAR (Só aparece se o status for pending)
+            const btnAprovar = el('button', {
+              class: 'btn small',
+              type: 'button',
+              text: 'Aprovar',
+              style: 'background: #10b981; color: white; border: none;', // Verde para destaque
+              onclick: async () => {
+                try {
+                  await api(`/users/${u._id}/approve`, { method: 'PATCH' });
+                  toast('Usuário aprovado!');
+                  await carregar();
+                } catch (e) {
+                  toast(msg(e));
+                }
+              }
+            });
+
             const btnExcluir = el('button', {
               class: 'btn small danger',
               type: 'button',
@@ -514,6 +531,7 @@ async function init() {
                 )
               ),
               el('div', { class: 'row-actions' },
+                u.status === 'pending' ? btnAprovar : null, // <-- Adicionado aqui
                 btnSenha,
                 btnExcluir
               )
