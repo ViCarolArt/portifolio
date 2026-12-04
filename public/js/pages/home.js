@@ -182,6 +182,14 @@ async function init() {
           text: 'Ver minhas matérias'
         }),
 
+        // ===== NOVO BOTÃO DO CALENDÁRIO =====
+        el('a', {
+          class: 'btn',
+          href: '/calendario.html',
+          text: 'Calendário Acadêmico'
+        }),
+        // ====================================
+
         // ===== BOTÃO COM A PATA =====
         el('a', {
           class: 'btn',
