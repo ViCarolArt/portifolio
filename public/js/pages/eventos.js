@@ -7,6 +7,8 @@ import { renderShell } from '../components/shell.js';
 // 1. DADOS DOS EVENTOS
 // ==========================================
 
+const PASTA_IMAGENS = '/assets/eventos/';
+
 const eventos = [
   {
     id: 'mtvghs37ey2is5',
@@ -15,7 +17,7 @@ const eventos = [
     categoria: 'Visita técnica',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à fábrica da Ypê.',
     avaliacao: 'Foi muito divertido e ganhamos várias lembranças.',
-    imagem: '/eventos/ype.jpeg',
+    imagem: `${PASTA_IMAGENS}ype.jpeg`,
     link: ''
   },
   {
@@ -25,7 +27,7 @@ const eventos = [
     categoria: 'Evento acadêmico',
     resumo: 'No FIEC Portas Abertas, colocamos em prática nosso TCC e apresentamos nossa cafeteria COFFEE GEEK.',
     avaliacao: 'Foi muito divertido e lucramos bastante.',
-    imagem: '/eventos/fiec.png',
+    imagem: `${PASTA_IMAGENS}fiec.png`,
     link: 'https://canva.link/k3iialppi8vw09h'
   },
   {
@@ -35,7 +37,7 @@ const eventos = [
     categoria: 'Hackathon',
     resumo: 'Os cursos matutinos foram mesclados e divididos em pequenos grupos. Cada grupo recebeu um tema de um setor público, pesquisou o problema e desenvolveu um sistema para auxiliar em desafios do dia a dia.',
     avaliacao: 'Foi divertido trabalhar com outros cursos, com pessoas com interesses e divisões diferentes do nosso de DSM.',
-    imagem: '/eventos/hackton.jpeg',
+    imagem: `${PASTA_IMAGENS}hackton.jpeg`,
     link: ''
   },
   {
@@ -45,7 +47,7 @@ const eventos = [
     categoria: 'Empreendedorismo',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à Feira de Empreendedorismo SEBRAE, onde conhecemos diversas empresas de diferentes ramos.',
     avaliacao: 'Foi muito divertido, por ser uma feira organizada pelo SEBRAE, com recepção calorosa, divertida e uma gastronomia deliciosa.',
-    imagem: '/eventos/sebrae.jpeg',
+    imagem: `${PASTA_IMAGENS}sebrae.jpeg`,
     link: ''
   },
   {
@@ -55,7 +57,7 @@ const eventos = [
     categoria: 'Empreendedorismo',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à Feira EXPO EMPREENDEDOR em São Paulo, onde tivemos a chance de conhecer várias empresas.',
     avaliacao: 'Por sermos estudantes, muitas empresas não deram nem bola pra gente.',
-    imagem: '/eventos/expo.jpeg',
+    imagem: `${PASTA_IMAGENS}expo.jpeg`,
     link: ''
   },
   {
@@ -155,7 +157,9 @@ const toolbar = el(
     'div',
     { class: 'events-toolbar-heading' },
 
-    el('div', {},
+    el(
+      'div',
+      {},
 
       el('span', {
         class: 'events-eyebrow',
@@ -192,10 +196,9 @@ const campoBusca = el('input', {
 
 searchWrapper.append(campoBusca);
 
-const filtros = el(
-  'div',
-  { class: 'events-filters' }
-);
+const filtros = el('div', {
+  class: 'events-filters'
+});
 
 const categorias = [
   'Todos',
@@ -269,7 +272,7 @@ function criarCard(evento, index) {
     class: 'event-card'
   });
 
-  // Área da imagem
+  // Imagem
   const imagemArea = el('div', {
     class: 'event-image-area'
   });
@@ -299,7 +302,7 @@ function criarCard(evento, index) {
 
   imagemArea.append(numero);
 
-  // Conteúdo do cartão
+  // Conteúdo
   const conteudo = el('div', {
     class: 'event-content'
   });
@@ -357,7 +360,7 @@ function criarCard(evento, index) {
     );
   }
 
-  // Link externo
+  // Apresentação externa
   if (evento.link) {
     const link = el('a', {
       class: 'event-link',
