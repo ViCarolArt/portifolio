@@ -1,42 +1,337 @@
+
 import { api } from '../core/api.js';
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
-import { renderShell } from '../components/shell.js';
+import { toggleTheme, currentTheme } from '../core/theme.js';
+
+// ==========================================
+// 1. USUÁRIO E TEMA
+// ==========================================
 
 const user = await getUser();
-const main = renderShell({ root: document.getElementById('root'), title: 'Dashboard', user, active: '/dashboard' });
 
-const first = user ? user.nome.split(' ')[0] : null;
-main.append(el('section', { class: 'card hero' },
-  el('div', { class: 'script', text: 'Início › Dashboard' }),
-  el('h2', { text: first ? `Olá, ${first}! 💗` : 'Olá! Seja bem-vinda(o)' }),
-  el('p', { text: 'Continue construindo sua jornada acadêmica.' })));
+const themeBtn = el('button', {
+  class: 'icon-btn',
+  type: 'button',
+  title: 'Alternar tema',
+  'aria-label': 'Alternar entre modo claro e escuro',
+  text: currentTheme() === 'dark' ? '☀' : '☾'
+});
 
-const body = el('div', { 'aria-live': 'polite' }, el('p', { class: 'muted', text: 'Carregando…' }));
-main.append(body);
+themeBtn.addEventListener('click', async () => {
+  const theme = await toggleTheme(Boolean(user));
+  themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
+});
 
-try {
-  const [stats, subjects] = await Promise.all([api('/stats'), api('/subjects')]);
-  const stat = (k, v, accent) => el('div', { class: `card stat${accent ? ' accent' : ''}` }, el('span', { class: 'k', text: k }), el('span', { class: 'v', text: String(v) }));
-  const max = Math.max(1, ...stats.porMateria.map((m) => m.aulas));
+// ==========================================
+// 2. ESTATÍSTICAS DO PORTFÓLIO
+// ==========================================
 
-  const chart = el('div', { class: 'card' }, el('h3', { text: 'Aulas por matéria' }), el('p', { class: 'muted', text: 'Contagem real das aulas publicadas' }));
-  if (!stats.porMateria.length) chart.append(el('div', { class: 'empty', text: 'Nenhuma aula publicada ainda.' }));
-  for (const m of stats.porMateria) {
-    const fill = el('div', { class: 'bar-fill' });
-    fill.style.width = `${(m.aulas / max) * 100}%`;
-    chart.append(el('div', { class: 'bar' },
-      el('div', { class: 'bar-top' }, el('span', { text: m.sigla || m.nome }), el('b', { text: `${m.aulas} ${m.aulas === 1 ? 'aula' : 'aulas'}` })),
-      el('div', { class: 'bar-track' }, fill)));
-  }
+const stats = el('section', {
+  class: 'stats stats-row',
+  'aria-label': 'Números do portfólio'
+});
 
-  const list = el('div', { class: 'card' }, el('h3', { text: 'Matérias' }));
-  if (!subjects.itens.length) list.append(el('div', { class: 'empty', text: 'Nenhuma matéria publicada ainda.' }));
-  else list.append(el('ul', { class: 'list' }, subjects.itens.map((s) => el('li', {}, el('a', { href: `/materias?s=${encodeURIComponent(s.slug)}`, text: s.nome }), s.sigla ? el('span', { class: 'chip', text: s.sigla }) : null))));
+api('/stats')
+  .then((s) => {
+    if (!s) return;
 
-  body.replaceChildren(
-    el('div', { class: 'grid g4' }, stat('Matérias', stats.materias, true), stat('Aulas', stats.aulas), stat('Atividades', stats.atividades)),
-    el('div', { class: 'grid g2' }, chart, list));
-} catch (e) {
-  body.replaceChildren(el('div', { class: 'empty', role: 'alert', text: 'Não foi possível carregar os dados. Tente novamente em instantes.' }));
+    const card = (value, label) =>
+      el(
+        'div',
+        { class: 'card stat stat-card' },
+        el('span', {
+          class: 'v',
+          text: String(value || 0)
+        }),
+        el('span', {
+          class: 'k',
+          text: label
+        })
+      );
+
+    stats.replaceChildren(
+      card(s.materias, 'matérias'),
+      card(s.aulas, 'aulas registradas'),
+      card(s.atividades, 'atividades')
+    );
+  })
+  .catch((error) => {
+    console.error('Não foi possível carregar as estatísticas:', error);
+    stats.style.display = 'none';
+  });
+
+// ==========================================
+// 3. NAVEGAÇÃO
+// ==========================================
+
+const navigation = el(
+  'nav',
+  {
+    class: 'nv',
+    'aria-label': 'Navegação principal'
+  },
+
+  el('span', {
+    class: 'lg',
+    text: 'Vitória Caroline'
+  }),
+
+  el('a', {
+    href: '/materias',
+    text: 'Matérias'
+  }),
+
+  el('a', {
+    href: '/sobre-mim',
+    text: 'Sobre mim'
+  }),
+
+  el('a', {
+    href: '/dashboard',
+    text: 'Dashboard'
+  }),
+
+  themeBtn,
+
+  user
+    ? el('a', {
+        class: 'btn primary',
+        href: '/dashboard',
+        text: 'Meu painel'
+      })
+    : el('a', {
+        class: 'btn primary',
+        href: '/login',
+        text: 'Entrar'
+      })
+);
+
+// ==========================================
+// 4. FOTO DE PERFIL
+// ==========================================
+
+const profileImage = el('img', {
+  src: '/assets/foto-perfil.jpeg',
+  alt: 'Fotografia de perfil de Vitória Caroline',
+  loading: 'eager'
+});
+
+profileImage.addEventListener('error', () => {
+  profileImage.replaceWith(
+    el('span', {
+      class: 'muted',
+      style: 'padding: 20px; text-align: center; font-size: 14px;',
+      text: 'Adicione sua foto em public/assets/foto-perfil.jpeg'
+    })
+  );
+});
+
+const photoFrame = el(
+  'div',
+  { class: 'arch' },
+  profileImage
+);
+
+// ==========================================
+// 5. APRESENTAÇÃO PRINCIPAL
+// ==========================================
+
+const hero = el(
+  'section',
+  {
+    class: 'hr landing-hero',
+    'aria-label': 'Apresentação'
+  },
+
+  el(
+    'div',
+    {},
+
+    el('span', {
+      class: 'kicker',
+      text: 'Olá, eu sou Vitória Caroline'
+    }),
+
+    el(
+      'h1',
+      {},
+      'Transformando ideias em ',
+      el('em', {
+        text: 'experiências'
+      }),
+      ' digitais'
+    ),
+
+    el('p', {
+      class: 'lead',
+      text: 'Estudante de tecnologia, apaixonada por desenvolvimento de software, criatividade, inovação e aprendizado contínuo.'
+    }),
+
+    el(
+      'div',
+      { class: 'actions' },
+
+      el('a', {
+        class: 'btn primary',
+        href: '/materias',
+        text: 'Ver minhas matérias'
+      }),
+
+      el('a', {
+        class: 'btn',
+        href: '/sobre-mim',
+        text: 'Conheça minha história'
+      })
+    )
+  ),
+
+  photoFrame
+);
+
+// ==========================================
+// 6. REDES PROFISSIONAIS
+// ==========================================
+
+const socialLinks = el(
+  'section',
+  {
+    class: 'social-section',
+    'aria-label': 'Redes profissionais'
+  },
+
+  el('span', {
+    class: 'kicker',
+    text: 'CONECTE-SE COMIGO'
+  }),
+
+  el('h2', {
+    text: 'Vamos nos conectar?'
+  }),
+
+  el('p', {
+    class: 'social-description',
+    text: 'Acompanhe minha trajetória profissional, meus estudos e meus projetos de desenvolvimento.'
+  }),
+
+  el(
+    'div',
+    { class: 'social-links' },
+
+    // LINKEDIN
+    el(
+      'a',
+      {
+        class: 'social-card linkedin-card',
+        href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': 'Acessar meu LinkedIn'
+      },
+
+      el('span', {
+        class: 'social-icon',
+        text: 'in'
+      }),
+
+      el('span', {
+        class: 'social-name',
+        text: 'LinkedIn'
+      }),
+
+      el('small', {
+        text: 'Minha trajetória profissional'
+      }),
+
+      el('span', {
+        class: 'social-arrow',
+        text: '↗'
+      })
+    ),
+
+    // GITHUB
+    el(
+      'a',
+      {
+        class: 'social-card github-card',
+        href: 'https://github.com/ViCarolArt',
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        'aria-label': 'Acessar meu GitHub'
+      },
+
+      el('span', {
+        class: 'social-icon',
+        text: '</>'
+      }),
+
+      el('span', {
+        class: 'social-name',
+        text: 'GitHub'
+      }),
+
+      el('small', {
+        text: 'Meus projetos e códigos'
+      }),
+
+      el('span', {
+        class: 'social-arrow',
+        text: '↗'
+      })
+    )
+  )
+);
+
+// ==========================================
+// 7. RODAPÉ E CONTATOS
+// ==========================================
+
+const footer = el(
+  'footer',
+  { class: 'contact' },
+
+  el('a', {
+    href: 'mailto:carolineestudando@gmail.com',
+    text: 'carolineestudando@gmail.com'
+  }),
+
+  el('a', {
+    href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: 'LinkedIn'
+  }),
+
+  el('a', {
+    href: 'https://github.com/ViCarolArt',
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    text: 'GitHub'
+  })
+);
+
+// ==========================================
+// 8. RENDERIZAR A PÁGINA INICIAL
+// ==========================================
+
+const root = document.getElementById('root');
+
+if (!root) {
+  throw new Error('Elemento #root não encontrado.');
 }
+
+root.classList.add('landing-page');
+
+root.replaceChildren(
+  navigation,
+
+  el(
+    'main',
+    { class: 'landing-main' },
+    hero,
+    stats,
+    socialLinks
+  ),
+
+  footer
+);
