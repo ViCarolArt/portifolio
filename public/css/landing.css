@@ -282,26 +282,30 @@ html[data-theme='light'] #root.landing-page {
 }
 
 /* =========================================
-   CORREÇÃO DO BOTÃO DA PATA (NOVO)
+   CORREÇÃO DO BOTÃO DA PATA (FORÇANDO O TAMANHO)
    ========================================= */
 #root .landing-page .btn.btn-paw {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  white-space: nowrap !important; /* Impede o texto de quebrar */
+  white-space: nowrap !important;
+  position: relative !important;
+  padding-right: 50px !important; /* Abre espaço na direita para a pata */
 }
 
 #root .landing-page .btn.btn-paw::after {
   content: "" !important;
-  display: inline-block !important;
-  width: 18px !important;
-  height: 18px !important;
-  margin-left: 8px !important;
+  position: absolute !important;
+  right: 20px !important; /* Distância da borda direita */
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 20px !important;
+  height: 20px !important;
   background-image: url('/assets/logo/pata.png') !important;
   background-size: contain !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
-  flex-shrink: 0 !important;
+  display: block !important;
 }
 
 /* =========================================
