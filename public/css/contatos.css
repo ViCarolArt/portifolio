@@ -1,0 +1,99 @@
+.contact-hero {
+  max-width: 800px;
+  margin: 40px auto 50px;
+  text-align: center;
+}
+
+.contact-eyebrow {
+  color: var(--primary, #ec4899);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.contact-hero h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  color: var(--text);
+  margin: 0 0 16px;
+}
+
+.contact-description {
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Grid de Cards */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+}
+
+@media (max-width: 850px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Estilo dos Cards */
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 40px 30px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface, var(--card));
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s;
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow, 0 12px 28px rgba(70, 35, 70, .10));
+  border-color: var(--primary, #ec4899);
+}
+
+/* Ícones */
+.contact-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  background: rgba(236, 72, 153, 0.1);
+  color: var(--primary, #ec4899);
+}
+
+/* Textos do Card */
+.contact-card h3 {
+  color: var(--text);
+  font-size: 1.4rem;
+  margin: 0 0 10px;
+}
+
+.contact-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 24px;
+  flex: 1; /* Empurra o botão para baixo */
+}
+
+.contact-link {
+  color: var(--primary, #ec4899);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
