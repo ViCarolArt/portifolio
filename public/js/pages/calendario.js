@@ -5,10 +5,12 @@ import { el } from '../core/dom.js';
 async function init() {
   const root = document.getElementById('root');
   
+  // Pega o usuário logado (se houver)
   let user = null;
   try { user = await getUser(); } catch (e) {}
 
-  // Monta a estrutura (menu lateral + topo)
+  // Monta o layout padrão (menu lateral + topo)
+  // Passamos '/calendario.html' na propriedade 'active' para o menu saber qual aba está ativa
   const content = renderShell({
     root,
     title: 'Calendário Acadêmico',
@@ -35,6 +37,7 @@ async function init() {
           el('li', {}, el('strong', { text: 'Julho' }), ' - Início do 2º Semestre de 2026'),
           el('li', {}, el('strong', { text: 'Dezembro' }), ' - Encerramento do ano letivo')
         ),
+        // Link para o PDF que você acabou de salvar
         el('a', {
           href: '/assets/docs/calendario-2026.pdf',
           target: '_blank',
@@ -51,6 +54,7 @@ async function init() {
     )
   );
 
+  // Adiciona o conteúdo dentro da área principal do shell
   content.append(page);
 }
 
