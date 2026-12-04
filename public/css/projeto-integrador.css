@@ -3,6 +3,8 @@
   padding-bottom: 50px;
 }
 
+/* CAPA */
+
 .pi-hero {
   position: relative;
   overflow: hidden;
@@ -66,6 +68,8 @@
   font-size: .85rem;
 }
 
+/* SEÇÕES */
+
 .pi-section {
   margin: 35px 28px;
   padding: 30px;
@@ -89,9 +93,17 @@
   line-height: 1.7;
 }
 
+/* TECNOLOGIAS */
+
 .pi-technologies {
   margin-top: 30px;
 }
+
+.pi-tech-list {
+  margin-top: 15px;
+}
+
+/* DOCUMENTAÇÃO */
 
 .pi-material-card {
   display: flex;
@@ -135,6 +147,8 @@
   gap: 10px;
 }
 
+/* BOTÕES */
+
 .pi-button {
   display: inline-flex;
   min-height: 42px;
@@ -147,6 +161,7 @@
   font-weight: 700;
   text-decoration: none;
   transition: .2s ease;
+  cursor: pointer;
 }
 
 .pi-button:hover {
@@ -164,6 +179,8 @@
   color: var(--text);
 }
 
+/* VISUALIZADOR PDF */
+
 .pi-pdf-viewer {
   display: block;
   width: 100%;
@@ -173,6 +190,8 @@
   border-radius: 14px;
   background: white;
 }
+
+/* APRESENTAÇÃO E SITE */
 
 .pi-feature-card {
   display: flex;
@@ -203,10 +222,21 @@
   font-weight: 900;
 }
 
-.pi-pending {
+/* RODAPÉ */
+
+.pi-footer {
+  margin: 40px 28px 0;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.pi-footer p {
   color: var(--muted);
   font-size: .85rem;
 }
+
+/* RESPONSIVIDADE */
 
 @media (max-width: 700px) {
   .pi-hero {
@@ -235,5 +265,9 @@
 
   .pi-pdf-viewer {
     height: 520px;
+  }
+
+  .pi-footer {
+    margin: 30px 16px 0;
   }
 }
