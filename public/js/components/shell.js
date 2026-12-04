@@ -2,10 +2,6 @@ import { el } from '../core/dom.js';
 import { toggleTheme, currentTheme } from '../core/theme.js';
 import { logout } from '../core/session.js';
 
-// ==========================================
-// 1. ÍCONES
-// ==========================================
-
 const ICONS = {
   home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
@@ -29,10 +25,6 @@ const ICONS = {
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>'
 };
 
-// ==========================================
-// 2. FUNÇÃO DOS ÍCONES
-// ==========================================
-
 function icon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('class', 'i');
@@ -47,10 +39,6 @@ function icon(name) {
   svg.innerHTML = ICONS[name] || ICONS.file;
   return svg;
 }
-
-// ==========================================
-// 3. NAVEGAÇÃO
-// ==========================================
 
 const NAV = [
   {
@@ -74,7 +62,7 @@ const NAV = [
     group: 'Portfólio',
     items: [
       ['Projetos', 'folder', null],
-      ['Projeto Integrador', 'code', '/projeto-integrador'], // Adicionado link do PI
+      ['Projeto Integrador', 'code', '/pi'], // <-- Corrigido para /pi
       ['Artigos científicos', 'file', null],
       ['Cursos e conhecimentos', 'book', null],
       ['Blog', 'file', null]
@@ -83,8 +71,7 @@ const NAV = [
   {
     group: 'Redes profissionais',
     items: [
-      // Links externos substituídos pela página interna
-      ['Minhas Redes', 'link', '/redes'] 
+      ['Minhas Redes', 'link', '/redes'] // <-- Link interno
     ]
   },
   {
@@ -97,13 +84,8 @@ const NAV = [
   }
 ];
 
-// ==========================================
-// 4. CRIAR ITEM DO MENU
-// ==========================================
-
 function createNavItem(item, active, closeMenu) {
   const [label, iconName, href] = item;
-
   const external = Boolean(href && /^https:\/\//i.test(href));
 
   const link = el(href ? 'a' : 'button', {
@@ -130,27 +112,16 @@ function createNavItem(item, active, closeMenu) {
   return link;
 }
 
-// ==========================================
-// 5. ESTRUTURA PRINCIPAL
-// ==========================================
-
 export function renderShell({ root, title, user, active }) {
-  if (!root) {
-    throw new Error('Elemento #root não encontrado.');
-  }
+  if (!root) throw new Error('Elemento #root não encontrado.');
 
   const shell = el('div', { class: 'shell' });
-
-  // ========================================
-  // 6. MENU LATERAL
-  // ========================================
 
   const sidebar = el('aside', {
     class: 'sidebar',
     'aria-label': 'Menu principal'
   });
 
-  // Marca / logotipo
   const brand = el(
     'div',
     { class: 'brand' },
@@ -164,10 +135,6 @@ export function renderShell({ root, title, user, active }) {
   );
 
   sidebar.append(brand);
-
-  // ========================================
-  // 7. BOTÃO DO MENU MOBILE
-  // ========================================
 
   const menuButton = el(
     'button',
@@ -197,61 +164,35 @@ export function renderShell({ root, title, user, active }) {
     menuButton.replaceChildren(icon('menu'));
   };
 
-  // ========================================
-  // 8. GRUPOS DE NAVEGAÇÃO
-  // ========================================
-
   NAV.forEach(section => {
     sidebar.append(el('div', { class: 'group', text: section.group }));
-
     section.items.forEach(item => {
       sidebar.append(createNavItem(item, active, closeMenu));
     });
   });
 
-  // ========================================
-  // 9. ESPAÇAMENTO DO MENU
-  // ========================================
-
   sidebar.append(el('div', { class: 'spacer' }));
-
-  // ========================================
-  // 10. INFORMAÇÕES DA CONTA
-  // ========================================
 
   if (user) {
     const userName = user.nome || user.email || 'Usuário';
-
     sidebar.append(el('div', { class: 'group', text: 'Conta' }));
-
     sidebar.append(
       el(
         'div',
         { class: 'nav-item account-item', title: userName },
-        el('span', {
-          class: 'account-avatar',
-          text: userName.charAt(0).toUpperCase()
-        }),
+        el('span', { class: 'account-avatar', text: userName.charAt(0).toUpperCase() }),
         el('span', { class: 'label', text: userName })
       )
     );
 
     const logoutButton = el(
       'button',
-      {
-        class: 'nav-item logout-btn',
-        type: 'button',
-        title: 'Sair da conta',
-        'aria-label': 'Sair da conta'
-      },
+      { class: 'nav-item logout-btn', type: 'button', title: 'Sair da conta', 'aria-label': 'Sair da conta' },
       icon('logout'),
       el('span', { class: 'label', text: 'Sair da conta' })
     );
 
-    logoutButton.addEventListener('click', () => {
-      logout();
-    });
-
+    logoutButton.addEventListener('click', () => logout());
     sidebar.append(logoutButton);
   } else {
     sidebar.append(
@@ -264,15 +205,7 @@ export function renderShell({ root, title, user, active }) {
     );
   }
 
-  // ========================================
-  // 11. ÁREA PRINCIPAL
-  // ========================================
-
   const content = el('div', { class: 'main' });
-
-  // ========================================
-  // 12. BOTÃO DE TEMA
-  // ========================================
 
   const themeButton = el('button', {
     class: 'icon-btn',
@@ -300,10 +233,6 @@ export function renderShell({ root, title, user, active }) {
     }
   });
 
-  // ========================================
-  // 13. TOPBAR
-  // ========================================
-
   const topbar = el(
     'header',
     { class: 'topbar' },
@@ -311,10 +240,6 @@ export function renderShell({ root, title, user, active }) {
     el('h1', { text: title || 'Meu espaço' }),
     themeButton
   );
-
-  // ========================================
-  // 14. AVATAR DO USUÁRIO
-  // ========================================
 
   if (user) {
     const initials = (user.nome || user.email || 'VC')
@@ -333,10 +258,6 @@ export function renderShell({ root, title, user, active }) {
       })
     );
   }
-
-  // ========================================
-  // 15. MONTAGEM FINAL
-  // ========================================
 
   content.append(topbar);
   shell.append(sidebar, content);
