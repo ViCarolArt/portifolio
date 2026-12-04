@@ -2,25 +2,32 @@
 import { api } from '../core/api.js';
 import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
-import { toggleTheme, currentTheme } from '../core/theme.js';
+import { renderShell } from '../components/shell.js';
 
 // ==========================================
-// 1. USUÁRIO E TEMA
+// 1. INTEGRAÇÃO COM O LAYOUT PRINCIPAL
 // ==========================================
 
 const user = await getUser();
 
-const themeBtn = el('button', {
-  class: 'icon-btn',
-  type: 'button',
-  'aria-label': 'Alternar entre modo claro e escuro',
-  text: currentTheme() === 'dark' ? '☀' : '☾'
+const root = document.getElementById('root');
+
+if (!root) {
+  throw new Error('Elemento #root não encontrado.');
+}
+
+// Utiliza o mesmo menu lateral e cabeçalho
+// das demais páginas do portal.
+
+const main = renderShell({
+  root,
+  title: 'Início',
+  user,
+  active: '/dashboard'
 });
 
-themeBtn.addEventListener('click', async () => {
-  const theme = await toggleTheme(Boolean(user));
-  themeBtn.textContent = theme === 'dark' ? '☀' : '☾';
-});
+// Identifica o conteúdo exclusivo da página inicial.
+main.classList.add('home-page');
 
 // ==========================================
 // 2. ESTATÍSTICAS DO PORTFÓLIO
@@ -31,16 +38,21 @@ const stats = el('section', {
   'aria-label': 'Números do portfólio'
 });
 
+// Busca os dados da API.
+
 api('/stats')
   .then((s) => {
+
     const card = (value, label) =>
       el(
         'div',
         { class: 'card stat stat-card' },
+
         el('span', {
           class: 'v',
           text: String(value)
         }),
+
         el('span', {
           class: 'k',
           text: label
@@ -52,14 +64,20 @@ api('/stats')
       card(s.aulas, 'aulas registradas'),
       card(s.atividades, 'atividades')
     );
+
   })
   .catch((error) => {
-    console.error('Não foi possível carregar as estatísticas:', error);
+    console.error(
+      'Não foi possível carregar as estatísticas:',
+      error
+    );
   });
 
 // ==========================================
 // 3. FUNÇÕES AUXILIARES
 // ==========================================
+
+// Criar etiquetas.
 
 const createTag = (name) =>
   el('span', {
@@ -67,30 +85,40 @@ const createTag = (name) =>
     text: name
   });
 
+// Criar cards informativos.
+
 const createCard = (category, title, description) =>
   el(
     'article',
     { class: 'card info-card' },
+
     el('span', {
       class: 'kicker',
       text: category
     }),
+
     el('h3', {}, title),
+
     el('p', {
       class: 'muted',
       text: description
     })
   );
 
+// Criar cards de habilidades.
+
 const createSkillCard = (title, description, skills) =>
   el(
     'article',
     { class: 'card skill-card' },
+
     el('h3', {}, title),
+
     el('p', {
       class: 'muted',
       text: description
     }),
+
     el(
       'div',
       { class: 'actions' },
@@ -99,64 +127,10 @@ const createSkillCard = (title, description, skills) =>
   );
 
 // ==========================================
-// 4. NAVEGAÇÃO
+// 4. APRESENTAÇÃO PRINCIPAL
 // ==========================================
 
-const navigation = el(
-  'nav',
-  {
-    class: 'nv',
-    'aria-label': 'Navegação principal'
-  },
-
-  el('span', {
-    class: 'lg',
-    text: 'Vitória Caroline'
-  }),
-
-  el('a', {
-    href: '/materias',
-    text: 'Matérias'
-  }),
-
-  el('a', {
-    href: '#sobre',
-    text: 'Sobre mim'
-  }),
-
-  el('a', {
-    href: '#formacao',
-    text: 'Formação'
-  }),
-
-  el('a', {
-    href: '#habilidades',
-    text: 'Habilidades'
-  }),
-
-  el('a', {
-    href: '/dashboard',
-    text: 'Dashboard'
-  }),
-
-  themeBtn,
-
-  user
-    ? el('a', {
-        class: 'btn primary',
-        href: '/dashboard',
-        text: 'Meu painel'
-      })
-    : el('a', {
-        class: 'btn primary',
-        href: '/login',
-        text: 'Entrar'
-      })
-);
-
-// ==========================================
-// 5. APRESENTAÇÃO PRINCIPAL
-// ==========================================
+// Fotografia de perfil.
 
 const profileImage = el('img', {
   src: '/assets/foto-perfil.jpeg',
@@ -165,18 +139,24 @@ const profileImage = el('img', {
 });
 
 profileImage.addEventListener('error', () => {
+
   profileImage.replaceWith(
     el('span', {
       text: 'Adicione sua foto em public/assets/foto-perfil.jpeg'
     })
   );
+
 });
+
+// Moldura da fotografia.
 
 const photoFrame = el(
   'div',
   { class: 'arch' },
   profileImage
 );
+
+// Apresentação.
 
 const hero = el(
   'section',
@@ -198,9 +178,11 @@ const hero = el(
       'h1',
       {},
       'Transformando ideias em ',
+
       el('em', {
         text: 'experiências'
       }),
+
       ' digitais'
     ),
 
@@ -231,7 +213,7 @@ const hero = el(
 );
 
 // ==========================================
-// 6. SOBRE MIM
+// 5. SOBRE MIM
 // ==========================================
 
 const aboutSection = el(
@@ -279,7 +261,7 @@ const aboutSection = el(
 );
 
 // ==========================================
-// 7. FORMAÇÃO ACADÊMICA
+// 6. FORMAÇÃO ACADÊMICA
 // ==========================================
 
 const formationSection = el(
@@ -334,7 +316,7 @@ const formationSection = el(
 );
 
 // ==========================================
-// 8. EXPERIÊNCIAS E PARTICIPAÇÕES
+// 7. EXPERIÊNCIAS E PARTICIPAÇÕES
 // ==========================================
 
 const experiencesSection = el(
@@ -358,7 +340,7 @@ const experiencesSection = el(
 );
 
 // ==========================================
-// 9. TECNOLOGIAS E HABILIDADES
+// 8. TECNOLOGIAS E HABILIDADES
 // ==========================================
 
 const skillsSection = el(
@@ -439,7 +421,7 @@ const skillsSection = el(
 );
 
 // ==========================================
-// 10. OBJETIVOS PROFISSIONAIS
+// 9. OBJETIVOS PROFISSIONAIS
 // ==========================================
 
 const goalsSection = el(
@@ -470,7 +452,7 @@ const goalsSection = el(
 );
 
 // ==========================================
-// 11. RODAPÉ E CONTATOS
+// 10. RODAPÉ E CONTATOS
 // ==========================================
 
 const footer = el(
@@ -498,32 +480,19 @@ const footer = el(
 );
 
 // ==========================================
-// 12. RENDERIZAR A PÁGINA
+// 11. RENDERIZAR A PÁGINA
 // ==========================================
 
-const root = document.getElementById('root');
+// O shell já criou o menu lateral e o cabeçalho.
+// Adicionamos somente o conteúdo da página inicial.
 
-if (!root) {
-  throw new Error('Elemento #root não encontrado.');
-}
-
-root.classList.add('landing-page');
-
-root.replaceChildren(
-  navigation,
-
-  el(
-    'main',
-    { class: 'landing-main' },
-
-    hero,
-    stats,
-    aboutSection,
-    formationSection,
-    experiencesSection,
-    skillsSection,
-    goalsSection
-  ),
-
+main.append(
+  hero,
+  stats,
+  aboutSection,
+  formationSection,
+  experiencesSection,
+  skillsSection,
+  goalsSection,
   footer
 );
