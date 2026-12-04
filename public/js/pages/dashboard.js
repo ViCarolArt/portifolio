@@ -28,10 +28,9 @@ async function init() {
 
   if (!user) {
     window.location.replace('/login');
-    return; // Em vez de throw, apenas retorna (já redirecionou)
+    return; // Já redirecionou, não continua
   }
 
-  // Utiliza o mesmo cabeçalho e estrutura da página Sobre mim.
   const main = renderShell({
     root,
     title: 'Meu painel',
@@ -40,7 +39,7 @@ async function init() {
   });
 
   // ==========================================
-  // 2. ESTATÍSTICAS (COM TRATAMENTO DE ERRO)
+  // 2. ESTATÍSTICAS
   // ==========================================
 
   let statsData = {
@@ -61,7 +60,7 @@ async function init() {
     }
   } catch (error) {
     console.error('Erro ao carregar estatísticas:', error);
-    // Não quebra a página — segue com os valores zerados
+    // Não quebra a página — segue com valores zerados
   }
 
   // ==========================================
