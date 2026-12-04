@@ -93,8 +93,6 @@ async function init() {
       text: 'Vitória Caroline'
     }),
 
-    // (Os links Matérias, Sobre mim e Dashboard foram REMOVIDOS daqui)
-
     themeBtn,
 
     // Botão na direita
@@ -190,20 +188,21 @@ async function init() {
         }),
         // ====================================
 
-        // ===== BOTÃO COM A PATA =====
+        // ===== BOTÃO COM A PATA (CORRIGIDO) =====
         el('a', {
           class: 'btn',
           href: '/sobre-mim',
-          style: 'display: inline-flex; align-items: center; justify-content: center; gap: 8px;'
+          style: 'display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;'
         },
           'Conheça minha história',
           el('img', {
             src: '/assets/logo/pata.png',
             alt: 'Pata de urso',
-            style: 'width: 20px; height: 20px; object-fit: contain;'
+            class: 'paw-icon',
+            style: 'width: 20px !important; height: 20px !important; max-width: 20px !important; max-height: 20px !important; object-fit: contain; flex-shrink: 0;'
           })
         )
-        // ============================
+        // ========================================
       )
     ),
 
@@ -223,7 +222,6 @@ async function init() {
       text: 'carolineestudando@gmail.com'
     }),
 
-    // LinkedIn atualizado
     el('a', {
       href: 'https://www.linkedin.com/in/vitoria-caroline-20532b269/',
       target: '_blank',
@@ -231,7 +229,6 @@ async function init() {
       text: 'LinkedIn'
     }),
 
-    // Instagram substituído por GitHub
     el('a', {
       href: 'https://github.com/ViCarolArt',
       target: '_blank',
