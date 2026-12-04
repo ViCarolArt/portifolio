@@ -182,11 +182,20 @@ async function init() {
           text: 'Ver minhas matérias'
         }),
 
+        // ===== BOTÃO COM A PATA =====
         el('a', {
           class: 'btn',
           href: '/sobre-mim',
-          text: 'Conheça minha história'
-        })
+          style: 'display: inline-flex; align-items: center; justify-content: center; gap: 8px;'
+        },
+          'Conheça minha história',
+          el('img', {
+            src: '/assets/logo/pata.png',
+            alt: 'Pata de urso',
+            style: 'width: 20px; height: 20px; object-fit: contain;'
+          })
+        )
+        // ============================
       )
     ),
 
