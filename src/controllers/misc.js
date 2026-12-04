@@ -66,11 +66,11 @@ const setUserStatus = asyncHandler(async (req, res) => {
 
 // ---- Solicitações de professores (somente ADMIN)
 
-// Lista professores aguardando aprovação
+// Lista TODOS os professores (independente do status, para o admin gerenciar)
 const listPendingTeachers = asyncHandler(async (_req, res) => {
   const professores = await User.find({
     role: 'TEACHER',
-    status: 'PENDING', // <-- CORRIGIDO PARA MAIÚSCULO
+    // Removemos o filtro de status para listar todos os professores
   }).sort({ createdAt: -1 });
 
   res.json({ itens: professores });
@@ -82,10 +82,9 @@ const approveTeacher = asyncHandler(async (req, res) => {
     {
       _id: req.params.id,
       role: 'TEACHER',
-      status: 'PENDING', // <-- CORRIGIDO PARA MAIÚSCULO
     },
     {
-      $set: { status: 'ACTIVE' }, // <-- CORRIGIDO PARA MAIÚSCULO (ou 'APPROVED')
+      $set: { status: 'active' }, // <-- Forçando minúsculo para bater com o banco
     },
     {
       new: true,
@@ -94,7 +93,7 @@ const approveTeacher = asyncHandler(async (req, res) => {
   );
 
   if (!professor) {
-    throw new ApiError(404, 'Solicitação não encontrada ou já analisada.');
+    throw new ApiError(404, 'Professor não encontrado.');
   }
 
   res.json({
@@ -109,10 +108,9 @@ const rejectTeacher = asyncHandler(async (req, res) => {
     {
       _id: req.params.id,
       role: 'TEACHER',
-      status: 'PENDING', // <-- CORRIGIDO PARA MAIÚSCULO
     },
     {
-      $set: { status: 'BLOCKED' }, // <-- CORRIGIDO PARA MAIÚSCULO
+      $set: { status: 'blocked' }, // <-- Forçando minúsculo
     },
     {
       new: true,
@@ -121,7 +119,7 @@ const rejectTeacher = asyncHandler(async (req, res) => {
   );
 
   if (!professor) {
-    throw new ApiError(404, 'Solicitação não encontrada ou já analisada.');
+    throw new ApiError(404, 'Professor não encontrado.');
   }
 
   res.json({
