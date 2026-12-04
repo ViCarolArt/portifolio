@@ -55,7 +55,7 @@ const NAV = [
       ['Matérias', 'bookOpen', '/materias'],
       ['Aulas', 'file', null],
       ['Atividades', 'calendar', null],
-      ['Calendário acadêmico', 'calendar', null]
+      ['Calendário acadêmico', 'calendar', '/calendario.html'] // <-- ALTERADO AQUI
     ]
   },
   {
@@ -71,7 +71,7 @@ const NAV = [
   {
     group: 'Outros',
     items: [
-      ['Contato', 'mail', '/contatos'], // <-- Agora aponta para a nova página
+      ['Contato', 'mail', '/contatos'],
       ['Configurações', 'settings', null],
       ['Painel administrativo', 'chart', '/admin']
     ]
