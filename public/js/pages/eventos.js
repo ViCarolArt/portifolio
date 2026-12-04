@@ -3,7 +3,10 @@ import { getUser } from '../core/session.js';
 import { el } from '../core/dom.js';
 import { renderShell } from '../components/shell.js';
 
-// Dados dos eventos recuperados do seu antigo portal
+// ==========================================
+// 1. DADOS DOS EVENTOS
+// ==========================================
+
 const eventos = [
   {
     id: 'mtvghs37ey2is5',
@@ -12,6 +15,7 @@ const eventos = [
     categoria: 'Visita técnica',
     resumo: 'Na FIEC, os cursos Técnico de Administração realizaram uma visita na fábrica da Ypê.',
     avaliacao: 'Foi muito divertido e ganhamos várias lembranças.',
+    imagem: '/assets/eventos/visita-ype.jpg',
     link: ''
   },
   {
@@ -21,6 +25,7 @@ const eventos = [
     categoria: 'Evento acadêmico',
     resumo: 'No FIEC Portas Abertas, colocamos em prática nosso TCC e apresentamos nossa cafeteria COFFEE GEEK.',
     avaliacao: 'Foi muito divertido e lucramos bastante.',
+    imagem: '/assets/eventos/fiec-portas-abertas.jpg',
     link: 'https://canva.link/k3iialppi8vw09h'
   },
   {
@@ -30,24 +35,27 @@ const eventos = [
     categoria: 'Hackathon',
     resumo: 'Os cursos matutinos foram mesclados e divididos em pequenos grupos. Cada grupo recebeu um tema de um setor público, pesquisou o problema e desenvolveu um sistema para auxiliar em desafios do dia a dia.',
     avaliacao: 'Foi divertido trabalhar com outros cursos, com pessoas com interesses e divisões diferentes do nosso de DSM.',
+    imagem: '/assets/eventos/hackathon-fatec.jpg',
     link: ''
   },
   {
     id: 'mtvfugitqx6y3c',
     titulo: 'FEIRA SEBRAE 2023',
     data: '18/10/2023',
-    categoria: 'Feira de empreendedorismo',
+    categoria: 'Empreendedorismo',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à Feira de Empreendedorismo SEBRAE, onde conhecemos diversas empresas de diferentes ramos.',
     avaliacao: 'Foi muito divertido, por ser uma feira organizada pelo SEBRAE, com recepção calorosa, divertida e uma gastronomia deliciosa.',
+    imagem: '/assets/eventos/feira-sebrae.jpg',
     link: ''
   },
   {
     id: 'mtvfpbxa7ao0la',
     titulo: 'EXPO EMPREENDEDOR 2023',
     data: '11/08/2023',
-    categoria: 'Feira de empreendedorismo',
+    categoria: 'Empreendedorismo',
     resumo: 'Na FIEC, o curso Técnico de Administração realizou uma visita à Feira EXPO EMPREENDEDOR em São Paulo, onde tivemos a chance de conhecer várias empresas.',
     avaliacao: 'Por sermos estudantes, muitas empresas não deram nem bola pra gente.',
+    imagem: '/assets/eventos/expo-empreendedor.jpg',
     link: ''
   },
   {
@@ -57,11 +65,15 @@ const eventos = [
     categoria: 'Evento acadêmico',
     resumo: 'No FATEC Portas Abertas, apresentamos a faculdade e o nosso curso de DSM (Desenvolvimento de Software Multiplataforma), compartilhando um pouco sobre o curso e nossa experiência.',
     avaliacao: '',
+    imagem: '/assets/eventos/fatec-portas-abertas.jpg',
     link: ''
   }
 ];
 
-// Monta o layout padrão
+// ==========================================
+// 2. CONFIGURAÇÃO DA PÁGINA
+// ==========================================
+
 const user = await getUser();
 
 const main = renderShell({
@@ -71,85 +83,268 @@ const main = renderShell({
   active: '/eventos'
 });
 
-// Cabeçalho
-const introducao = el('section', { class: 'card' },
-  el('span', {
-    class: 'muted',
-    text: 'MINHA TRAJETÓRIA'
-  }),
-  el('h2', {
-    text: 'Eventos e experiências'
-  }),
-  el('p', {
-    text: 'Um registro das minhas experiências acadêmicas, visitas técnicas, feiras, empreendedorismo e atividades na FATEC.'
-  }),
-  el('p', {
-    class: 'muted',
-    text: `${eventos.length} experiências registradas`
+// ==========================================
+// 3. CABEÇALHO
+// ==========================================
+
+const hero = el(
+  'section',
+  { class: 'events-hero' },
+
+  el(
+    'div',
+    { class: 'events-hero-content' },
+
+    el('span', {
+      class: 'events-eyebrow',
+      text: 'MINHA TRAJETÓRIA'
+    }),
+
+    el('h2', {
+      text: 'Experiências que fazem parte da minha história ✨'
+    }),
+
+    el('p', {
+      text: 'Cada evento representa uma oportunidade de aprender, conhecer pessoas, desenvolver habilidades e descobrir novas possibilidades.'
+    }),
+
+    el(
+      'div',
+      { class: 'events-hero-stats' },
+
+      el(
+        'div',
+        { class: 'events-stat' },
+        el('strong', { text: String(eventos.length) }),
+        el('span', { text: 'Experiências' })
+      ),
+
+      el(
+        'div',
+        { class: 'events-stat' },
+        el('strong', { text: 'FIEC' }),
+        el('span', { text: 'Minha trajetória' })
+      ),
+
+      el(
+        'div',
+        { class: 'events-stat' },
+        el('strong', { text: 'FATEC' }),
+        el('span', { text: 'Minha formação' })
+      )
+    )
+  ),
+
+  el('div', {
+    class: 'events-hero-decoration',
+    text: '✦'
   })
 );
 
-main.append(introducao);
+main.append(hero);
 
-// Campo de pesquisa
-const pesquisa = el('section', { class: 'card' });
+// ==========================================
+// 4. PESQUISA E FILTROS
+// ==========================================
 
-const campoBusca = el('input', {
-  type: 'search',
-  placeholder: 'Pesquisar por nome ou categoria...'
-});
+const toolbar = el(
+  'section',
+  { class: 'events-toolbar' },
 
-pesquisa.append(
-  el('h3', { text: 'Pesquisar eventos' }),
-  campoBusca
+  el(
+    'div',
+    { class: 'events-toolbar-heading' },
+
+    el('div', {},
+
+      el('span', {
+        class: 'events-eyebrow',
+        text: 'EXPLORE'
+      }),
+
+      el('h2', {
+        text: 'Minhas experiências'
+      }),
+
+      el('p', {
+        text: 'Encontre um evento ou explore minha trajetória.'
+      })
+    )
+  )
 );
 
-main.append(pesquisa);
+const searchWrapper = el(
+  'div',
+  { class: 'events-search-wrapper' },
 
-// Grade de cartões
-const grade = el('section', {
-  class: 'grid g3'
+  el('span', {
+    class: 'events-search-icon',
+    text: '⌕'
+  })
+);
+
+const campoBusca = el('input', {
+  class: 'events-search',
+  type: 'search',
+  placeholder: 'Pesquisar por evento, categoria ou experiência...',
+  'aria-label': 'Pesquisar eventos'
 });
 
-main.append(grade);
+searchWrapper.append(campoBusca);
 
-// Cria um cartão
-function criarCard(evento) {
+const filtros = el(
+  'div',
+  { class: 'events-filters' }
+);
+
+const categorias = [
+  'Todos',
+  'Visita técnica',
+  'Evento acadêmico',
+  'Hackathon',
+  'Empreendedorismo'
+];
+
+let categoriaSelecionada = 'Todos';
+
+const botoesFiltro = [];
+
+categorias.forEach(categoria => {
+  const botao = el('button', {
+    class: categoria === 'Todos'
+      ? 'events-filter active'
+      : 'events-filter',
+    type: 'button',
+    text: categoria
+  });
+
+  botao.addEventListener('click', () => {
+    categoriaSelecionada = categoria;
+
+    botoesFiltro.forEach(item => {
+      item.classList.toggle(
+        'active',
+        item.dataset.category === categoria
+      );
+    });
+
+    atualizarEventos();
+  });
+
+  botao.dataset.category = categoria;
+  botoesFiltro.push(botao);
+  filtros.append(botao);
+});
+
+toolbar.append(searchWrapper, filtros);
+main.append(toolbar);
+
+// ==========================================
+// 5. CONTADOR E GRADE
+// ==========================================
+
+const resultadoInfo = el('div', {
+  class: 'events-result-info'
+});
+
+const contador = el('span', {
+  class: 'events-counter'
+});
+
+resultadoInfo.append(contador);
+
+const grade = el('section', {
+  class: 'events-grid'
+});
+
+main.append(resultadoInfo, grade);
+
+// ==========================================
+// 6. CRIAR CARTÃO
+// ==========================================
+
+function criarCard(evento, index) {
   const card = el('article', {
-    class: 'card'
+    class: 'event-card'
+  });
+
+  // Imagem do evento
+  const imagemArea = el('div', {
+    class: 'event-image-area'
+  });
+
+  const imagem = el('img', {
+    class: 'event-image',
+    src: evento.imagem,
+    alt: `Imagem do evento ${evento.titulo}`,
+    loading: 'lazy'
+  });
+
+  // Caso a imagem não exista, esconde apenas a imagem.
+  imagem.addEventListener('error', () => {
+    imagemArea.classList.add('event-image-missing');
+    imagem.remove();
+  });
+
+  imagemArea.append(imagem);
+
+  const numero = el('span', {
+    class: 'event-number',
+    text: String(index + 1).padStart(2, '0')
+  });
+
+  imagemArea.append(numero);
+
+  // Conteúdo
+  const conteudo = el('div', {
+    class: 'event-content'
   });
 
   const categoria = el('span', {
-    class: 'badge',
+    class: 'event-category',
     text: evento.categoria
   });
 
+  const data = el(
+    'div',
+    { class: 'event-date' },
+
+    el('span', {
+      text: '◷'
+    }),
+
+    el('span', {
+      text: evento.data
+    })
+  );
+
   const titulo = el('h3', {
+    class: 'event-title',
     text: evento.titulo
   });
 
-  const data = el('p', {
-    class: 'muted small',
-    text: evento.data
-  });
-
   const descricao = el('p', {
+    class: 'event-description',
     text: evento.resumo
   });
 
-  card.append(
+  conteudo.append(
     categoria,
-    titulo,
     data,
+    titulo,
     descricao
   );
 
   if (evento.avaliacao) {
-    card.append(
-      el('div', { class: 'mt' },
+    conteudo.append(
+      el(
+        'div',
+        { class: 'event-experience' },
+
         el('strong', {
           text: 'Minha experiência'
         }),
+
         el('p', {
           text: evento.avaliacao
         })
@@ -159,55 +354,94 @@ function criarCard(evento) {
 
   if (evento.link) {
     const link = el('a', {
-      class: 'btn primary mt',
+      class: 'event-link',
       href: evento.link,
       target: '_blank',
-      rel: 'noopener noreferrer',
-      text: 'Ver apresentação'
+      rel: 'noopener noreferrer'
     });
 
-    card.append(link);
+    link.append(
+      el('span', {
+        text: 'Ver apresentação'
+      }),
+
+      el('span', {
+        text: '↗'
+      })
+    );
+
+    conteudo.append(link);
   }
+
+  card.append(imagemArea, conteudo);
 
   return card;
 }
 
-// Mostra os eventos
-function mostrarEventos(lista) {
-  grade.replaceChildren();
+// ==========================================
+// 7. FILTRAR E EXIBIR EVENTOS
+// ==========================================
 
-  if (lista.length === 0) {
-    grade.append(
-      el('div', {
-        class: 'card empty',
-        text: 'Nenhum evento encontrado.'
-      })
-    );
-
-    return;
-  }
-
-  lista.forEach(evento => {
-    grade.append(criarCard(evento));
-  });
-}
-
-// Pesquisa
-campoBusca.addEventListener('input', () => {
+function atualizarEventos() {
   const termo = campoBusca.value
     .trim()
     .toLowerCase();
 
   const filtrados = eventos.filter(evento => {
-    return (
-      evento.titulo.toLowerCase().includes(termo) ||
-      evento.categoria.toLowerCase().includes(termo) ||
-      evento.resumo.toLowerCase().includes(termo)
-    );
+    const correspondeCategoria =
+      categoriaSelecionada === 'Todos' ||
+      evento.categoria === categoriaSelecionada;
+
+    const textoPesquisa = [
+      evento.titulo,
+      evento.categoria,
+      evento.resumo,
+      evento.avaliacao,
+      evento.data
+    ].join(' ').toLowerCase();
+
+    const correspondePesquisa =
+      textoPesquisa.includes(termo);
+
+    return correspondeCategoria && correspondePesquisa;
   });
 
-  mostrarEventos(filtrados);
-});
+  grade.replaceChildren();
+
+  contador.textContent =
+    `${filtrados.length} ${filtrados.length === 1 ? 'experiência encontrada' : 'experiências encontradas'}`;
+
+  if (filtrados.length === 0) {
+    grade.append(
+      el(
+        'div',
+        { class: 'events-empty' },
+
+        el('span', {
+          class: 'events-empty-icon',
+          text: '⌕'
+        }),
+
+        el('h3', {
+          text: 'Nenhum evento encontrado'
+        }),
+
+        el('p', {
+          text: 'Tente pesquisar por outro nome ou selecionar outra categoria.'
+        })
+      )
+    );
+
+    return;
+  }
+
+  filtrados.forEach((evento, index) => {
+    grade.append(criarCard(evento, index));
+  });
+}
+
+// Pesquisa em tempo real
+campoBusca.addEventListener('input', atualizarEventos);
 
 // Exibição inicial
-mostrarEventos(eventos);
+atualizarEventos();
